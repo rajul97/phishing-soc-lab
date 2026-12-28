@@ -1,0 +1,191 @@
+{
+ "totals": {
+  "total": 979,
+  "passed": 979,
+  "failed": 0,
+  "skipped": 0,
+  "wall_seconds": 11.9
+ },
+ "suites": [
+  {
+   "suite": "Module 1: header analysis",
+   "kind": "Unit",
+   "file": "tests/unit/test_m01_headers.py",
+   "exit_code": 0,
+   "total": 63,
+   "passed": 63,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.19,
+   "failures": []
+  },
+  {
+   "suite": "Module 2: sender reputation",
+   "kind": "Unit",
+   "file": "tests/unit/test_m02_sender.py",
+   "exit_code": 0,
+   "total": 61,
+   "passed": 61,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.12,
+   "failures": []
+  },
+  {
+   "suite": "Module 3: URL and domain",
+   "kind": "Unit",
+   "file": "tests/unit/test_m03_urls.py",
+   "exit_code": 0,
+   "total": 136,
+   "passed": 136,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.2,
+   "failures": []
+  },
+  {
+   "suite": "Module 4: attachments",
+   "kind": "Unit",
+   "file": "tests/unit/test_m04_attachments.py",
+   "exit_code": 0,
+   "total": 63,
+   "passed": 63,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.11,
+   "failures": []
+  },
+  {
+   "suite": "Module 5: threat intelligence",
+   "kind": "Unit",
+   "file": "tests/unit/test_m05_intel.py",
+   "exit_code": 0,
+   "total": 79,
+   "passed": 79,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.28,
+   "failures": []
+  },
+  {
+   "suite": "Module 6: detection engine",
+   "kind": "Unit",
+   "file": "tests/unit/test_m06_engine.py",
+   "exit_code": 0,
+   "total": 118,
+   "passed": 118,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.24,
+   "failures": []
+  },
+  {
+   "suite": "Module 7: SOC workflow",
+   "kind": "Unit",
+   "file": "tests/unit/test_m07_workflow.py",
+   "exit_code": 0,
+   "total": 69,
+   "passed": 69,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.31,
+   "failures": []
+  },
+  {
+   "suite": "Module 8: false positives",
+   "kind": "Integration",
+   "file": "tests/integration/test_m08_evaluation.py",
+   "exit_code": 0,
+   "total": 59,
+   "passed": 59,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.61,
+   "failures": []
+  },
+  {
+   "suite": "Module 9: dashboard",
+   "kind": "Dashboard",
+   "file": "tests/dashboard/test_dashboard.py",
+   "exit_code": 0,
+   "total": 11,
+   "passed": 11,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 5.79,
+   "failures": []
+  },
+  {
+   "suite": "Module 10: reports",
+   "kind": "Integration",
+   "file": "tests/integration/test_m10_reports.py",
+   "exit_code": 0,
+   "total": 63,
+   "passed": 63,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 5.12,
+   "failures": []
+  },
+  {
+   "suite": "Module 9: every incident page",
+   "kind": "Dashboard",
+   "file": "tests/dashboard/test_every_incident.py",
+   "exit_code": 0,
+   "total": 62,
+   "passed": 62,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 9.54,
+   "failures": []
+  },
+  {
+   "suite": "SQLite database",
+   "kind": "Integration",
+   "file": "tests/integration/test_database.py",
+   "exit_code": 0,
+   "total": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.55,
+   "failures": []
+  },
+  {
+   "suite": "Dataset rules",
+   "kind": "Data validation",
+   "file": "tests/data_validation/test_datasets.py",
+   "exit_code": 0,
+   "total": 33,
+   "passed": 33,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.2,
+   "failures": []
+  },
+  {
+   "suite": "M365 scenario",
+   "kind": "End to end",
+   "file": "tests/end_to_end/test_scenario.py",
+   "exit_code": 0,
+   "total": 18,
+   "passed": 18,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.19,
+   "failures": []
+  },
+  {
+   "suite": "Regression lock",
+   "kind": "Regression",
+   "file": "tests/regression/test_regression.py",
+   "exit_code": 0,
+   "total": 140,
+   "passed": 140,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 0.4,
+   "failures": []
+  }
+ ]
+}

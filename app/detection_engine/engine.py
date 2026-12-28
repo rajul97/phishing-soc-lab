@@ -55,7 +55,7 @@ def deduplicate(results: dict[str, list[ModuleResult]]) -> list[Finding]:
     if codes & {"ATT_KNOWN_BAD_HASH", "DOMAIN_BAD_REPUTATION", "SENDER_BAD_REPUTATION"}:
         dup = [f for f in out if f.code in ("DOMAIN_BAD_REPUTATION", "SENDER_BAD_REPUTATION", "ATT_KNOWN_BAD_HASH")]
         intel_values = " ".join(f.evidence for f in out if f.family == "intel" and f.strength != INFO)
-        out = [f for f in out if f not in dup or f.evidence.split("...")[0].split(" [")[0] not in intel_values]
+        out = [f for f in out if f not in dup or f.evidence.split(" [")[0] not in intel_values]
     return out
 
 

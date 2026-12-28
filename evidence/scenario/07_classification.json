@@ -1,0 +1,9 @@
+{
+  "notice": "SIMULATED LAB INCIDENT. All people, organisations, addresses and indicators are synthetic.",
+  "content": {
+    "classification": "phishing",
+    "severity": "Critical",
+    "decision": "Escalate to Tier 2",
+    "reasoning": "Phishing is confirmed and the user interacted with it (clicked link), so the account or device may be compromised"
+  }
+}

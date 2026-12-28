@@ -1,0 +1,85 @@
+{
+  "notice": "SIMULATED LAB INCIDENT. All people, organisations, addresses and indicators are synthetic.",
+  "content": [
+    {
+      "indicator": "security-alert@micros0ft.example",
+      "type": "email",
+      "verdict": "unknown",
+      "verification": "unknown",
+      "confidence": "none",
+      "threat_category": "",
+      "source": "no local record",
+      "seen_in": "From"
+    },
+    {
+      "indicator": "micros0ft.example",
+      "type": "domain",
+      "verdict": "malicious",
+      "verification": "simulated",
+      "confidence": "high",
+      "threat_category": "credential phishing",
+      "source": "Harbourline Lab Intel (synthetic)",
+      "seen_in": "From"
+    },
+    {
+      "indicator": "m365.helpdesk@webmail.example",
+      "type": "email",
+      "verdict": "malicious",
+      "verification": "simulated",
+      "confidence": "high",
+      "threat_category": "phishing reply mailbox",
+      "source": "Harbourline Lab Intel (synthetic)",
+      "seen_in": "Reply-To"
+    },
+    {
+      "indicator": "bounce@aged-hijack.example",
+      "type": "email",
+      "verdict": "unknown",
+      "verification": "unknown",
+      "confidence": "none",
+      "threat_category": "",
+      "source": "no local record",
+      "seen_in": "Return-Path"
+    },
+    {
+      "indicator": "203.0.113.66",
+      "type": "ip",
+      "verdict": "malicious",
+      "verification": "simulated",
+      "confidence": "high",
+      "threat_category": "phishing sender",
+      "source": "Harbourline Lab Intel (synthetic)",
+      "seen_in": "Received"
+    },
+    {
+      "indicator": "https://secure-docs-login.example/m365",
+      "type": "url",
+      "verdict": "malicious",
+      "verification": "simulated",
+      "confidence": "high",
+      "threat_category": "credential phishing",
+      "source": "Harbourline Lab Intel (synthetic)",
+      "seen_in": "Body link"
+    },
+    {
+      "indicator": "secure-docs-login.example",
+      "type": "domain",
+      "verdict": "malicious",
+      "verification": "simulated",
+      "confidence": "high",
+      "threat_category": "credential phishing",
+      "source": "Harbourline Lab Intel (synthetic)",
+      "seen_in": "Body link"
+    },
+    {
+      "indicator": "943fcbaf355ee7805eba6f0bd0baa75c10ef72c111190f85fb35c10f5ac673ae",
+      "type": "hash",
+      "verdict": "malicious",
+      "verification": "simulated",
+      "confidence": "high",
+      "threat_category": "credential phishing form",
+      "source": "Harbourline Lab Intel (synthetic)",
+      "seen_in": "Attachment"
+    }
+  ]
+}

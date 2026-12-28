@@ -1,0 +1,137 @@
+{
+  "notice": "SIMULATED LAB INCIDENT. All people, organisations, addresses and indicators are synthetic.",
+  "content": [
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 1,
+      "stage": "Alert received",
+      "timestamp": "2026-11-30T09:18:00+00:00",
+      "action": "User report from Finance",
+      "outcome": "Case INC-2026-9001 opened for SCN-M365",
+      "evidence_ids": []
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 2,
+      "stage": "Initial triage",
+      "timestamp": "2026-11-30T09:22:00+00:00",
+      "action": "Checked user action and asset",
+      "outcome": "User action: clicked link. Asset: standard",
+      "evidence_ids": []
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 3,
+      "stage": "Email analysis",
+      "timestamp": "2026-11-30T09:27:00+00:00",
+      "action": "Read the message as text and saved the headers",
+      "outcome": "Asks the reader to sign in, verify or re-enter credentials; Uses time pressure; Threatens a loss of access, money or legal action",
+      "evidence_ids": [
+        "EVD-2026-9001-01"
+      ]
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 4,
+      "stage": "Header investigation",
+      "timestamp": "2026-11-30T09:32:00+00:00",
+      "action": "Checked authentication, routing and sender identity",
+      "outcome": "The sender domain imitates microsoft.example (typosquat); The display name claims to be Microsoft but the domain is not theirs; The sending IP is not authorised by the envelope domain; Neither SPF nor DKIM passed in alignment with the visible From domain; Replies go to a different organisation from the visible sender; The sender domain was registered 9 days before the record; The delivering server introduced itself with a generic or invalid name; The envelope sender belongs to a different organisation; The mailbox name looks machine-generated or stacks security words; The message is unsigned",
+      "evidence_ids": [
+        "EVD-2026-9001-02",
+        "EVD-2026-9001-03"
+      ]
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 5,
+      "stage": "URL investigation",
+      "timestamp": "2026-11-30T09:39:00+00:00",
+      "action": "Analysed 1 link(s) without visiting them",
+      "outcome": "The domain is recorded as malicious; The visible link text shows a different site from the real destination; The domain was registered 16 days before the record",
+      "evidence_ids": [
+        "EVD-2026-9001-04"
+      ]
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 6,
+      "stage": "Attachment investigation",
+      "timestamp": "2026-11-30T09:45:00+00:00",
+      "action": "Analysed 1 attachment(s) from metadata",
+      "outcome": "The hash matches a known-bad record: credential phishing form; The name poses as .pdf but the real type is .html; HTML attachments can show a local sign-in page or build a file in the browser",
+      "evidence_ids": [
+        "EVD-2026-9001-05"
+      ]
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 7,
+      "stage": "IOC correlation",
+      "timestamp": "2026-11-30T09:51:00+00:00",
+      "action": "Looked up 8 indicator(s) in local intelligence",
+      "outcome": "6 match(es), 2 unknown",
+      "evidence_ids": [
+        "EVD-2026-9001-06",
+        "EVD-2026-9001-07",
+        "EVD-2026-9001-08",
+        "EVD-2026-9001-09",
+        "EVD-2026-9001-10",
+        "EVD-2026-9001-11"
+      ]
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 8,
+      "stage": "Evidence collection",
+      "timestamp": "2026-11-30T09:57:00+00:00",
+      "action": "Hashed and numbered the evidence",
+      "outcome": "12 items recorded with SHA-256",
+      "evidence_ids": [
+        "EVD-2026-9001-01",
+        "EVD-2026-9001-02",
+        "EVD-2026-9001-03",
+        "EVD-2026-9001-04",
+        "EVD-2026-9001-05",
+        "EVD-2026-9001-06",
+        "EVD-2026-9001-07",
+        "EVD-2026-9001-08",
+        "EVD-2026-9001-09",
+        "EVD-2026-9001-10",
+        "EVD-2026-9001-11",
+        "EVD-2026-9001-12"
+      ]
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 9,
+      "stage": "Risk assessment",
+      "timestamp": "2026-11-30T10:02:00+00:00",
+      "action": "Scored the combined evidence",
+      "outcome": "Phishing, 100/100, severity Critical, confidence 100/100",
+      "evidence_ids": [
+        "EVD-2026-9001-12"
+      ]
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 10,
+      "stage": "Escalation decision",
+      "timestamp": "2026-11-30T10:08:00+00:00",
+      "action": "Escalate to Tier 2",
+      "outcome": "Phishing is confirmed and the user interacted with it (clicked link), so the account or device may be compromised",
+      "evidence_ids": [
+        "EVD-2026-9001-12"
+      ]
+    },
+    {
+      "incident_id": "INC-2026-9001",
+      "step": 11,
+      "stage": "Incident closure",
+      "timestamp": "2026-11-30T10:16:00+00:00",
+      "action": "Escalated",
+      "outcome": "Not closed. Handed to Tier 2 with all evidence",
+      "evidence_ids": []
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+-r requirements.txt
+# only for scripts/take_screenshots.py, which also needs Google Chrome
+playwright==1.66.1

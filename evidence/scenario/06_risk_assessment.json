@@ -1,0 +1,29 @@
+{
+  "notice": "SIMULATED LAB INCIDENT. All people, organisations, addresses and indicators are synthetic.",
+  "content": {
+    "score": 100,
+    "family_points": {
+      "header": 30,
+      "sender": 45,
+      "url": 18.0,
+      "domain": 25,
+      "attachment": 40,
+      "intel": 30.0,
+      "content": 20
+    },
+    "supporting_families": [
+      "header",
+      "sender",
+      "url",
+      "domain",
+      "attachment",
+      "intel",
+      "content"
+    ],
+    "confidence": 100,
+    "notes": [
+      "Correlation +14: New domain asks for credentials",
+      "Correlation +10: Impersonated brand with an account or payment link"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "notice": "SIMULATED LAB INCIDENT. All people, organisations, addresses and indicators are synthetic.",
+  "content": {
+    "urls": [
+      {
+        "module": "url",
+        "risk": "medium",
+        "data": {
+          "url": "https://secure-docs-login.example/m365",
+          "link_text": "https://login.microsoft.example/verify",
+          "redirect_chain": [],
+          "host": "secure-docs-login.example",
+          "registered_domain": "secure-docs-login.example",
+          "scheme": "https",
+          "port": null,
+          "path": "/m365",
+          "query": ""
+        },
+        "findings": [
+          {
+            "code": "URL_LINK_TEXT_MISMATCH",
+            "detail": "The visible link text shows a different site from the real destination",
+            "evidence": "shown=login.microsoft.example real=secure-docs-login.example",
+            "family": "url",
+            "strength": "moderate"
+          }
+        ]
+      }
+    ],
+    "domains": [
+      {
+        "module": "domain",
+        "risk": "high",
+        "data": {
+          "host": "secure-docs-login.example",
+          "registered_domain": "secure-docs-login.example",
+          "unicode": "secure-docs-login.example",
+          "intel": {
+            "domain": "secure-docs-login.example",
+            "reputation": "malicious",
+            "source": "Harbourline Lab Intel (synthetic)",
+            "verification": "simulated",
+            "age_days": 16
+          }
+        },
+        "findings": [
+          {
+            "code": "DOMAIN_BAD_REPUTATION",
+            "detail": "The domain is recorded as malicious",
+            "evidence": "secure-docs-login.example [simulated: Harbourline Lab Intel (synthetic)]",
+            "family": "domain",
+            "strength": "strong"
+          },
+          {
+            "code": "DOMAIN_NEW",
+            "detail": "The domain was registered 16 days before the record",
+            "evidence": "secure-docs-login.example [simulated: Harbourline Lab Intel (synthetic)]",
+            "family": "domain",
+            "strength": "moderate"
+          }
+        ]
+      }
+    ]
+  }
+}

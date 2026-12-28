@@ -1,0 +1,39 @@
+{
+  "notice": "SIMULATED LAB INCIDENT. All people, organisations, addresses and indicators are synthetic.",
+  "content": [
+    {
+      "module": "attachment",
+      "risk": "high",
+      "data": {
+        "filename": "M365_Verification_Form.pdf.html",
+        "mime_type": "text/html",
+        "size": 24188,
+        "sha256": "943fcbaf355ee7805eba6f0bd0baa75c10ef72c111190f85fb35c10f5ac673ae",
+        "extension": "html"
+      },
+      "findings": [
+        {
+          "code": "ATT_DOUBLE_EXTENSION",
+          "detail": "The name poses as .pdf but the real type is .html",
+          "evidence": "M365_Verification_Form.pdf.html",
+          "family": "attachment",
+          "strength": "strong"
+        },
+        {
+          "code": "ATT_HTML",
+          "detail": "HTML attachments can show a local sign-in page or build a file in the browser",
+          "evidence": "M365_Verification_Form.pdf.html",
+          "family": "attachment",
+          "strength": "moderate"
+        },
+        {
+          "code": "ATT_KNOWN_BAD_HASH",
+          "detail": "The hash matches a known-bad record: credential phishing form",
+          "evidence": "943fcbaf355ee7805eba6f0bd0baa75c10ef72c111190f85fb35c10f5ac673ae [simulated: Harbourline Lab Intel (synthetic)]",
+          "family": "attachment",
+          "strength": "strong"
+        }
+      ]
+    }
+  ]
+}

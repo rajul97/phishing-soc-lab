@@ -1,0 +1,118 @@
+{
+  "notice": "SIMULATED LAB INCIDENT. All people, organisations, addresses and indicators are synthetic.",
+  "content": {
+    "headers": {
+      "from": "\"Microsoft 365 Security\" <security-alert@micros0ft.example>",
+      "from_name": "Microsoft 365 Security",
+      "from_address": "security-alert@micros0ft.example",
+      "from_domain": "micros0ft.example",
+      "from_count": 1,
+      "to": "j.mercer@harbourline.example",
+      "subject": "Action required: verify your Microsoft 365 account",
+      "reply_to": "m365.helpdesk@webmail.example",
+      "return_path": "bounce@aged-hijack.example",
+      "message_id": "<91711147015940@micros0ft.example>",
+      "date": "2026-11-30 09:12:00+00:00",
+      "spf": "fail",
+      "dkim": "none",
+      "dmarc": "fail",
+      "dkim_domain": "",
+      "mailfrom": "aged-hijack.example",
+      "untrusted_authserv": [],
+      "sender_ip": "203.0.113.66",
+      "received": [
+        {
+          "from": "localhost",
+          "by": "mx.harbourline.example",
+          "ip": "203.0.113.66",
+          "date": "2026-11-30 09:12:00+00:00"
+        }
+      ],
+      "list_id": "",
+      "list_unsubscribe": false,
+      "precedence": ""
+    },
+    "findings": [
+      {
+        "code": "SENDER_LOOKALIKE",
+        "detail": "The sender domain imitates microsoft.example (typosquat)",
+        "evidence": "micros0ft.example",
+        "family": "sender",
+        "strength": "strong",
+        "points": 24
+      },
+      {
+        "code": "BRAND_IMPERSONATION",
+        "detail": "The display name claims to be Microsoft but the domain is not theirs",
+        "evidence": "Microsoft 365 Security <security-alert@micros0ft.example>",
+        "family": "sender",
+        "strength": "strong",
+        "points": 20
+      },
+      {
+        "code": "SPF_FAIL",
+        "detail": "The sending IP is not authorised by the envelope domain",
+        "evidence": "spf=fail ip=203.0.113.66",
+        "family": "header",
+        "strength": "moderate",
+        "points": 14
+      },
+      {
+        "code": "DMARC_FAIL",
+        "detail": "Neither SPF nor DKIM passed in alignment with the visible From domain",
+        "evidence": "dmarc=fail",
+        "family": "header",
+        "strength": "moderate",
+        "points": 14
+      },
+      {
+        "code": "REPLY_TO_MISMATCH",
+        "detail": "Replies go to a different organisation from the visible sender",
+        "evidence": "from=micros0ft.example reply-to=m365.helpdesk@webmail.example",
+        "family": "header",
+        "strength": "moderate",
+        "points": 12
+      },
+      {
+        "code": "SENDER_NEW_DOMAIN",
+        "detail": "The sender domain was registered 9 days before the record",
+        "evidence": "micros0ft.example [simulated: Harbourline Lab Intel (synthetic)]",
+        "family": "sender",
+        "strength": "moderate",
+        "points": 12
+      },
+      {
+        "code": "SUSPICIOUS_HELO",
+        "detail": "The delivering server introduced itself with a generic or invalid name",
+        "evidence": "localhost",
+        "family": "header",
+        "strength": "weak",
+        "points": 5
+      },
+      {
+        "code": "RETURN_PATH_MISMATCH",
+        "detail": "The envelope sender belongs to a different organisation",
+        "evidence": "from=micros0ft.example return-path=bounce@aged-hijack.example",
+        "family": "header",
+        "strength": "weak",
+        "points": 4
+      },
+      {
+        "code": "SENDER_LOCAL_PATTERN",
+        "detail": "The mailbox name looks machine-generated or stacks security words",
+        "evidence": "security-alert",
+        "family": "sender",
+        "strength": "weak",
+        "points": 4
+      },
+      {
+        "code": "DKIM_NONE",
+        "detail": "The message is unsigned",
+        "evidence": "dkim=none",
+        "family": "header",
+        "strength": "weak",
+        "points": 3
+      }
+    ]
+  }
+}

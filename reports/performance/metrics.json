@@ -1,0 +1,3316 @@
+{
+ "note": "Computed from engine predictions on synthetic data. Not an estimate of real-world performance.",
+ "scoring_baseline": {
+  "emails/dev": {
+   "n": 45,
+   "phishing_verdict": {
+    "n": 45,
+    "tp": 9,
+    "fp": 0,
+    "fn": 11,
+    "tn": 25,
+    "accuracy": 0.7556,
+    "precision": 1.0,
+    "recall": 0.45,
+    "f1": 0.6207,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 45,
+    "tp": 23,
+    "fp": 1,
+    "fn": 5,
+    "tn": 16,
+    "accuracy": 0.8667,
+    "precision": 0.9583,
+    "recall": 0.8214,
+    "f1": 0.8846,
+    "false_positive_rate": 0.0588
+   },
+   "four_class_accuracy": 0.6444,
+   "confusion": {
+    "phishing": {
+     "phishing": 9,
+     "suspicious": 10,
+     "spam": 0,
+     "legitimate": 1
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 4,
+     "spam": 0,
+     "legitimate": 4
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 1,
+     "spam": 6,
+     "legitimate": 0
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 10
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-002",
+     "scenario": "hr_policy",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 48,
+     "confidence": 72,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Imitates the internal HR team"
+    },
+    {
+     "record_id": "EML-004",
+     "scenario": "voicemail_html",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 55,
+     "confidence": 70,
+     "codes": [
+      "INTEL_MEDIUM",
+      "ATT_HTML",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "SENDER_YOUNG_DOMAIN",
+      "ATT_SUSPICIOUS_NAME",
+      "DMARC_NONE"
+     ],
+     "reasoning": "HTML sign-in form on the bad-hash list"
+    },
+    {
+     "record_id": "EML-005",
+     "scenario": "compromised_supplier",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 37,
+     "confidence": 72,
+     "codes": [
+      "ATT_MACRO",
+      "CONTENT_PAYMENT_CHANGE",
+      "REPLY_TO_MISMATCH",
+      "ATT_SUSPICIOUS_NAME",
+      "MESSAGE_ID_MISMATCH"
+     ],
+     "reasoning": "Genuine supplier account, so authentication passes, but replies are diverted"
+    },
+    {
+     "record_id": "EML-007",
+     "scenario": "reply_elsewhere",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 23,
+     "confidence": 62,
+     "codes": [
+      "REPLY_TO_MISMATCH",
+      "SPF_SOFTFAIL",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Business replies to webmail; needs a call back"
+    },
+    {
+     "record_id": "EML-009",
+     "scenario": "old_invoice_html",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 29,
+     "confidence": 56,
+     "codes": [
+      "ATT_HTML",
+      "SPF_SOFTFAIL",
+      "ATT_SUSPICIOUS_NAME",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "HTML statement from a small practice"
+    },
+    {
+     "record_id": "EML-012",
+     "scenario": "new_domain_share",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 28,
+     "confidence": 62,
+     "codes": [
+      "URL_EXECUTABLE_DOWNLOAD",
+      "SENDER_NEW_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Twelve-day-old sharing site"
+    },
+    {
+     "record_id": "EML-019",
+     "scenario": "exe_invoice",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 59,
+     "confidence": 51,
+     "codes": [
+      "ATT_EXECUTABLE",
+      "ATT_DOUBLE_EXTENSION",
+      "SPF_SOFTFAIL",
+      "CONTENT_URGENCY",
+      "CONTENT_THREAT",
+      "ATT_SUSPICIOUS_NAME",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Program posing as a PDF"
+    },
+    {
+     "record_id": "EML-021",
+     "scenario": "pharmacy",
+     "split": "dev",
+     "expected": "spam",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 55,
+     "codes": [
+      "SENDER_SUSPICIOUS_REPUTATION",
+      "INTEL_LOW",
+      "SPF_NONE",
+      "DKIM_NONE",
+      "URL_NOT_HTTPS",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Pharmacy spam"
+    },
+    {
+     "record_id": "EML-024",
+     "scenario": "payroll_update",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 50,
+     "confidence": 65,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Payroll look-alike"
+    },
+    {
+     "record_id": "EML-039",
+     "scenario": "qr_benefits",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 32,
+     "confidence": 62,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain aimed at staff"
+    },
+    {
+     "record_id": "EML-046",
+     "scenario": "quiet_compromised_account",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 24,
+     "confidence": 66,
+     "codes": [
+      "INTEL_MEDIUM",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Real contact's account; the only clue is the link"
+    },
+    {
+     "record_id": "EML-056",
+     "scenario": "shared_file",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 54,
+     "confidence": 66,
+     "codes": [
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "URL_RECIPIENT_IN_LINK"
+     ],
+     "reasoning": "Brand claim from a new domain"
+    },
+    {
+     "record_id": "EML-060",
+     "scenario": "parcel_fee",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 55,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN"
+     ],
+     "reasoning": "New look-alike domain, not yet listed"
+    },
+    {
+     "record_id": "EML-065",
+     "scenario": "unknown_supplier_macro",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 19,
+     "confidence": 66,
+     "codes": [
+      "ATT_MACRO",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Macro file from an unknown but plausible supplier"
+    },
+    {
+     "record_id": "EML-069",
+     "scenario": "homograph_vendor",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 49,
+     "confidence": 66,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "CONTENT_URGENCY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Cyrillic letter in the name and the domain"
+    },
+    {
+     "record_id": "EML-070",
+     "scenario": "tax_refund",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 39,
+     "confidence": 69,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "DOMAIN_RANDOM",
+      "SPF_NONE",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Generated two-day-old domain"
+    }
+   ]
+  },
+  "emails/holdout": {
+   "n": 39,
+   "phishing_verdict": {
+    "n": 39,
+    "tp": 7,
+    "fp": 0,
+    "fn": 9,
+    "tn": 23,
+    "accuracy": 0.7692,
+    "precision": 1.0,
+    "recall": 0.4375,
+    "f1": 0.6087,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 39,
+    "tp": 16,
+    "fp": 0,
+    "fn": 7,
+    "tn": 16,
+    "accuracy": 0.8205,
+    "precision": 1.0,
+    "recall": 0.6957,
+    "f1": 0.8205,
+    "false_positive_rate": 0.0
+   },
+   "four_class_accuracy": 0.6154,
+   "confusion": {
+    "phishing": {
+     "phishing": 7,
+     "suspicious": 7,
+     "spam": 0,
+     "legitimate": 2
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 5
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 5,
+     "legitimate": 1
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 10
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-015",
+     "scenario": "rtlo_cv",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 43,
+     "confidence": 63,
+     "codes": [
+      "ATT_EXECUTABLE",
+      "ATT_RTLO",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Hidden reversed file name"
+    },
+    {
+     "record_id": "EML-016",
+     "scenario": "fake_update",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 50,
+     "confidence": 70,
+     "codes": [
+      "INTEL_MEDIUM",
+      "URL_EXECUTABLE_DOWNLOAD",
+      "CONTENT_URGENCY",
+      "SPF_NONE",
+      "SENDER_LOCAL_PATTERN",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Malware download"
+    },
+    {
+     "record_id": "EML-017",
+     "scenario": "ip_camera_notice",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 28,
+     "confidence": 57,
+     "codes": [
+      "URL_IP_HOST",
+      "SPF_NONE",
+      "DKIM_NONE",
+      "URL_NOT_HTTPS",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Raw IP link may be a real device"
+    },
+    {
+     "record_id": "EML-018",
+     "scenario": "vip_wire",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 50,
+     "confidence": 70,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "CONTENT_PAYMENT_CHANGE",
+      "SENDER_YOUNG_DOMAIN",
+      "CONTENT_SECRECY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Finance director impersonation"
+    },
+    {
+     "record_id": "EML-030",
+     "scenario": "thread_hijack",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 72,
+     "codes": [
+      "ATT_ENCRYPTED_ARCHIVE",
+      "ATT_ARCHIVE"
+     ],
+     "reasoning": "Reply-chain hijack from a genuine account: little evidence"
+    },
+    {
+     "record_id": "EML-033",
+     "scenario": "teams_message",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 44,
+     "confidence": 69,
+     "codes": [
+      "BRAND_IMPERSONATION",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DOMAIN_MANY_HYPHENS",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Brand claim from an unknown host"
+    },
+    {
+     "record_id": "EML-034",
+     "scenario": "benefits_info",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 14,
+     "confidence": 76,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain, no request for data"
+    },
+    {
+     "record_id": "EML-041",
+     "scenario": "forged_results",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 26,
+     "confidence": 59,
+     "codes": [
+      "UNTRUSTED_AUTH_RESULTS",
+      "AUTH_MISSING",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Untrusted authentication results"
+    },
+    {
+     "record_id": "EML-051",
+     "scenario": "macro_timesheet",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 25,
+     "confidence": 60,
+     "codes": [
+      "ATT_MACRO",
+      "SPF_SOFTFAIL",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Macro file from an unverified sender"
+    },
+    {
+     "record_id": "EML-053",
+     "scenario": "crypto_statement",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 49,
+     "confidence": 76,
+     "codes": [
+      "INTEL_MEDIUM",
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "CONTENT_THREAT",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Listed investment fraud host"
+    },
+    {
+     "record_id": "EML-057",
+     "scenario": "open_redirect",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 58,
+     "confidence": 67,
+     "codes": [
+      "BRAND_IMPERSONATION",
+      "URL_LINK_TEXT_MISMATCH",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_OPEN_REDIRECT",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Genuine site used to forward to a raw IP"
+    },
+    {
+     "record_id": "EML-058",
+     "scenario": "conference_blast",
+     "split": "holdout",
+     "expected": "spam",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 72,
+     "codes": [
+      "SENDER_SUSPICIOUS_REPUTATION",
+      "INTEL_LOW"
+     ],
+     "reasoning": "Bulk invitation without classic spam words"
+    },
+    {
+     "record_id": "EML-063",
+     "scenario": "supplier_hijack_link",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 42,
+     "confidence": 72,
+     "codes": [
+      "INTEL_HIGH",
+      "DOMAIN_NEW"
+     ],
+     "reasoning": "Approved supplier's account was taken over"
+    },
+    {
+     "record_id": "EML-080",
+     "scenario": "voicemail_link",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 13,
+     "confidence": 77,
+     "codes": [
+      "URL_CREDENTIAL_PATH",
+      "SENDER_YOUNG_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Young domain asks for a sign-in"
+    },
+    {
+     "record_id": "EML-084",
+     "scenario": "plain_callback",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 7,
+     "confidence": 78,
+     "codes": [
+      "CONTENT_URGENCY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Callback scam with no link or file: hard to detect from metadata"
+    }
+   ]
+  },
+  "false_positives/dev": {
+   "n": 26,
+   "phishing_verdict": {
+    "n": 26,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 26,
+    "accuracy": 1.0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 26,
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "tn": 24,
+    "accuracy": 0.9231,
+    "precision": 0.0,
+    "recall": null,
+    "f1": 0.0,
+    "false_positive_rate": 0.0769
+   },
+   "four_class_accuracy": 0.9231,
+   "confusion": {
+    "phishing": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 24
+    }
+   },
+   "errors": [
+    {
+     "record_id": "FPS-034",
+     "scenario": "list_with_link",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 35,
+     "confidence": 60,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "SENDER_YOUNG_DOMAIN",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "List post from a young personal site"
+    },
+    {
+     "record_id": "FPS-050",
+     "scenario": "list_digest",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 55,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "Mailing list rewrote the message"
+    }
+   ]
+  },
+  "false_positives/holdout": {
+   "n": 26,
+   "phishing_verdict": {
+    "n": 26,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 26,
+    "accuracy": 1.0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 26,
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "tn": 24,
+    "accuracy": 0.9231,
+    "precision": 0.0,
+    "recall": null,
+    "f1": 0.0,
+    "false_positive_rate": 0.0769
+   },
+   "four_class_accuracy": 0.9231,
+   "confusion": {
+    "phishing": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 24
+    }
+   },
+   "errors": [
+    {
+     "record_id": "FPS-026",
+     "scenario": "list_exec_post",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 57,
+     "confidence": 58,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "RETURN_PATH_MISMATCH",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Director posts to a hobby list"
+    },
+    {
+     "record_id": "FPS-036",
+     "scenario": "list_patch_thread",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 50,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "List traffic with broken authentication"
+    }
+   ]
+  },
+  "combined/dev": {
+   "n": 71,
+   "phishing_verdict": {
+    "n": 71,
+    "tp": 9,
+    "fp": 0,
+    "fn": 11,
+    "tn": 51,
+    "accuracy": 0.8451,
+    "precision": 1.0,
+    "recall": 0.45,
+    "f1": 0.6207,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 71,
+    "tp": 23,
+    "fp": 3,
+    "fn": 5,
+    "tn": 40,
+    "accuracy": 0.8873,
+    "precision": 0.8846,
+    "recall": 0.8214,
+    "f1": 0.8519,
+    "false_positive_rate": 0.0698
+   },
+   "four_class_accuracy": 0.7465,
+   "confusion": {
+    "phishing": {
+     "phishing": 9,
+     "suspicious": 10,
+     "spam": 0,
+     "legitimate": 1
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 4,
+     "spam": 0,
+     "legitimate": 4
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 1,
+     "spam": 6,
+     "legitimate": 0
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 34
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-002",
+     "scenario": "hr_policy",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 48,
+     "confidence": 72,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Imitates the internal HR team"
+    },
+    {
+     "record_id": "EML-004",
+     "scenario": "voicemail_html",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 55,
+     "confidence": 70,
+     "codes": [
+      "INTEL_MEDIUM",
+      "ATT_HTML",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "SENDER_YOUNG_DOMAIN",
+      "ATT_SUSPICIOUS_NAME",
+      "DMARC_NONE"
+     ],
+     "reasoning": "HTML sign-in form on the bad-hash list"
+    },
+    {
+     "record_id": "EML-005",
+     "scenario": "compromised_supplier",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 37,
+     "confidence": 72,
+     "codes": [
+      "ATT_MACRO",
+      "CONTENT_PAYMENT_CHANGE",
+      "REPLY_TO_MISMATCH",
+      "ATT_SUSPICIOUS_NAME",
+      "MESSAGE_ID_MISMATCH"
+     ],
+     "reasoning": "Genuine supplier account, so authentication passes, but replies are diverted"
+    },
+    {
+     "record_id": "EML-007",
+     "scenario": "reply_elsewhere",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 23,
+     "confidence": 62,
+     "codes": [
+      "REPLY_TO_MISMATCH",
+      "SPF_SOFTFAIL",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Business replies to webmail; needs a call back"
+    },
+    {
+     "record_id": "EML-009",
+     "scenario": "old_invoice_html",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 29,
+     "confidence": 56,
+     "codes": [
+      "ATT_HTML",
+      "SPF_SOFTFAIL",
+      "ATT_SUSPICIOUS_NAME",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "HTML statement from a small practice"
+    },
+    {
+     "record_id": "EML-012",
+     "scenario": "new_domain_share",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 28,
+     "confidence": 62,
+     "codes": [
+      "URL_EXECUTABLE_DOWNLOAD",
+      "SENDER_NEW_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Twelve-day-old sharing site"
+    },
+    {
+     "record_id": "EML-019",
+     "scenario": "exe_invoice",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 59,
+     "confidence": 51,
+     "codes": [
+      "ATT_EXECUTABLE",
+      "ATT_DOUBLE_EXTENSION",
+      "SPF_SOFTFAIL",
+      "CONTENT_URGENCY",
+      "CONTENT_THREAT",
+      "ATT_SUSPICIOUS_NAME",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Program posing as a PDF"
+    },
+    {
+     "record_id": "EML-021",
+     "scenario": "pharmacy",
+     "split": "dev",
+     "expected": "spam",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 55,
+     "codes": [
+      "SENDER_SUSPICIOUS_REPUTATION",
+      "INTEL_LOW",
+      "SPF_NONE",
+      "DKIM_NONE",
+      "URL_NOT_HTTPS",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Pharmacy spam"
+    },
+    {
+     "record_id": "EML-024",
+     "scenario": "payroll_update",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 50,
+     "confidence": 65,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Payroll look-alike"
+    },
+    {
+     "record_id": "EML-039",
+     "scenario": "qr_benefits",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 32,
+     "confidence": 62,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain aimed at staff"
+    },
+    {
+     "record_id": "EML-046",
+     "scenario": "quiet_compromised_account",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 24,
+     "confidence": 66,
+     "codes": [
+      "INTEL_MEDIUM",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Real contact's account; the only clue is the link"
+    },
+    {
+     "record_id": "EML-056",
+     "scenario": "shared_file",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 54,
+     "confidence": 66,
+     "codes": [
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "URL_RECIPIENT_IN_LINK"
+     ],
+     "reasoning": "Brand claim from a new domain"
+    },
+    {
+     "record_id": "EML-060",
+     "scenario": "parcel_fee",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 55,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN"
+     ],
+     "reasoning": "New look-alike domain, not yet listed"
+    },
+    {
+     "record_id": "EML-065",
+     "scenario": "unknown_supplier_macro",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 19,
+     "confidence": 66,
+     "codes": [
+      "ATT_MACRO",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Macro file from an unknown but plausible supplier"
+    },
+    {
+     "record_id": "EML-069",
+     "scenario": "homograph_vendor",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 49,
+     "confidence": 66,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "CONTENT_URGENCY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Cyrillic letter in the name and the domain"
+    },
+    {
+     "record_id": "EML-070",
+     "scenario": "tax_refund",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 39,
+     "confidence": 69,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "DOMAIN_RANDOM",
+      "SPF_NONE",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Generated two-day-old domain"
+    },
+    {
+     "record_id": "FPS-034",
+     "scenario": "list_with_link",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 35,
+     "confidence": 60,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "SENDER_YOUNG_DOMAIN",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "List post from a young personal site"
+    },
+    {
+     "record_id": "FPS-050",
+     "scenario": "list_digest",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 55,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "Mailing list rewrote the message"
+    }
+   ]
+  },
+  "combined/holdout": {
+   "n": 65,
+   "phishing_verdict": {
+    "n": 65,
+    "tp": 7,
+    "fp": 0,
+    "fn": 9,
+    "tn": 49,
+    "accuracy": 0.8615,
+    "precision": 1.0,
+    "recall": 0.4375,
+    "f1": 0.6087,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 65,
+    "tp": 16,
+    "fp": 2,
+    "fn": 7,
+    "tn": 40,
+    "accuracy": 0.8615,
+    "precision": 0.8889,
+    "recall": 0.6957,
+    "f1": 0.7805,
+    "false_positive_rate": 0.0476
+   },
+   "four_class_accuracy": 0.7385,
+   "confusion": {
+    "phishing": {
+     "phishing": 7,
+     "suspicious": 7,
+     "spam": 0,
+     "legitimate": 2
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 5
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 5,
+     "legitimate": 1
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 34
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-015",
+     "scenario": "rtlo_cv",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 43,
+     "confidence": 63,
+     "codes": [
+      "ATT_EXECUTABLE",
+      "ATT_RTLO",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Hidden reversed file name"
+    },
+    {
+     "record_id": "EML-016",
+     "scenario": "fake_update",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 50,
+     "confidence": 70,
+     "codes": [
+      "INTEL_MEDIUM",
+      "URL_EXECUTABLE_DOWNLOAD",
+      "CONTENT_URGENCY",
+      "SPF_NONE",
+      "SENDER_LOCAL_PATTERN",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Malware download"
+    },
+    {
+     "record_id": "EML-017",
+     "scenario": "ip_camera_notice",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 28,
+     "confidence": 57,
+     "codes": [
+      "URL_IP_HOST",
+      "SPF_NONE",
+      "DKIM_NONE",
+      "URL_NOT_HTTPS",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Raw IP link may be a real device"
+    },
+    {
+     "record_id": "EML-018",
+     "scenario": "vip_wire",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 50,
+     "confidence": 70,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "CONTENT_PAYMENT_CHANGE",
+      "SENDER_YOUNG_DOMAIN",
+      "CONTENT_SECRECY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Finance director impersonation"
+    },
+    {
+     "record_id": "EML-030",
+     "scenario": "thread_hijack",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 72,
+     "codes": [
+      "ATT_ENCRYPTED_ARCHIVE",
+      "ATT_ARCHIVE"
+     ],
+     "reasoning": "Reply-chain hijack from a genuine account: little evidence"
+    },
+    {
+     "record_id": "EML-033",
+     "scenario": "teams_message",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 44,
+     "confidence": 69,
+     "codes": [
+      "BRAND_IMPERSONATION",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DOMAIN_MANY_HYPHENS",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Brand claim from an unknown host"
+    },
+    {
+     "record_id": "EML-034",
+     "scenario": "benefits_info",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 14,
+     "confidence": 76,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain, no request for data"
+    },
+    {
+     "record_id": "EML-041",
+     "scenario": "forged_results",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 26,
+     "confidence": 59,
+     "codes": [
+      "UNTRUSTED_AUTH_RESULTS",
+      "AUTH_MISSING",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Untrusted authentication results"
+    },
+    {
+     "record_id": "EML-051",
+     "scenario": "macro_timesheet",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 25,
+     "confidence": 60,
+     "codes": [
+      "ATT_MACRO",
+      "SPF_SOFTFAIL",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Macro file from an unverified sender"
+    },
+    {
+     "record_id": "EML-053",
+     "scenario": "crypto_statement",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 49,
+     "confidence": 76,
+     "codes": [
+      "INTEL_MEDIUM",
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "CONTENT_THREAT",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Listed investment fraud host"
+    },
+    {
+     "record_id": "EML-057",
+     "scenario": "open_redirect",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 58,
+     "confidence": 67,
+     "codes": [
+      "BRAND_IMPERSONATION",
+      "URL_LINK_TEXT_MISMATCH",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_OPEN_REDIRECT",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Genuine site used to forward to a raw IP"
+    },
+    {
+     "record_id": "EML-058",
+     "scenario": "conference_blast",
+     "split": "holdout",
+     "expected": "spam",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 72,
+     "codes": [
+      "SENDER_SUSPICIOUS_REPUTATION",
+      "INTEL_LOW"
+     ],
+     "reasoning": "Bulk invitation without classic spam words"
+    },
+    {
+     "record_id": "EML-063",
+     "scenario": "supplier_hijack_link",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 42,
+     "confidence": 72,
+     "codes": [
+      "INTEL_HIGH",
+      "DOMAIN_NEW"
+     ],
+     "reasoning": "Approved supplier's account was taken over"
+    },
+    {
+     "record_id": "EML-080",
+     "scenario": "voicemail_link",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 13,
+     "confidence": 77,
+     "codes": [
+      "URL_CREDENTIAL_PATH",
+      "SENDER_YOUNG_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Young domain asks for a sign-in"
+    },
+    {
+     "record_id": "EML-084",
+     "scenario": "plain_callback",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 7,
+     "confidence": 78,
+     "codes": [
+      "CONTENT_URGENCY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Callback scam with no link or file: hard to detect from metadata"
+    },
+    {
+     "record_id": "FPS-026",
+     "scenario": "list_exec_post",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 57,
+     "confidence": 58,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "RETURN_PATH_MISMATCH",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Director posts to a hobby list"
+    },
+    {
+     "record_id": "FPS-036",
+     "scenario": "list_patch_thread",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 50,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "List traffic with broken authentication"
+    }
+   ]
+  },
+  "combined/all": {
+   "n": 136,
+   "phishing_verdict": {
+    "n": 136,
+    "tp": 16,
+    "fp": 0,
+    "fn": 20,
+    "tn": 100,
+    "accuracy": 0.8529,
+    "precision": 1.0,
+    "recall": 0.4444,
+    "f1": 0.6154,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 136,
+    "tp": 39,
+    "fp": 5,
+    "fn": 12,
+    "tn": 80,
+    "accuracy": 0.875,
+    "precision": 0.8864,
+    "recall": 0.7647,
+    "f1": 0.8211,
+    "false_positive_rate": 0.0588
+   },
+   "four_class_accuracy": 0.7426,
+   "confusion": {
+    "phishing": {
+     "phishing": 16,
+     "suspicious": 17,
+     "spam": 0,
+     "legitimate": 3
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 6,
+     "spam": 0,
+     "legitimate": 9
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 1,
+     "spam": 11,
+     "legitimate": 1
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 4,
+     "spam": 0,
+     "legitimate": 68
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-002",
+     "scenario": "hr_policy",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 48,
+     "confidence": 72,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Imitates the internal HR team"
+    },
+    {
+     "record_id": "EML-004",
+     "scenario": "voicemail_html",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 55,
+     "confidence": 70,
+     "codes": [
+      "INTEL_MEDIUM",
+      "ATT_HTML",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "SENDER_YOUNG_DOMAIN",
+      "ATT_SUSPICIOUS_NAME",
+      "DMARC_NONE"
+     ],
+     "reasoning": "HTML sign-in form on the bad-hash list"
+    },
+    {
+     "record_id": "EML-005",
+     "scenario": "compromised_supplier",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 37,
+     "confidence": 72,
+     "codes": [
+      "ATT_MACRO",
+      "CONTENT_PAYMENT_CHANGE",
+      "REPLY_TO_MISMATCH",
+      "ATT_SUSPICIOUS_NAME",
+      "MESSAGE_ID_MISMATCH"
+     ],
+     "reasoning": "Genuine supplier account, so authentication passes, but replies are diverted"
+    },
+    {
+     "record_id": "EML-007",
+     "scenario": "reply_elsewhere",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 23,
+     "confidence": 62,
+     "codes": [
+      "REPLY_TO_MISMATCH",
+      "SPF_SOFTFAIL",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Business replies to webmail; needs a call back"
+    },
+    {
+     "record_id": "EML-009",
+     "scenario": "old_invoice_html",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 29,
+     "confidence": 56,
+     "codes": [
+      "ATT_HTML",
+      "SPF_SOFTFAIL",
+      "ATT_SUSPICIOUS_NAME",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "HTML statement from a small practice"
+    },
+    {
+     "record_id": "EML-012",
+     "scenario": "new_domain_share",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 28,
+     "confidence": 62,
+     "codes": [
+      "URL_EXECUTABLE_DOWNLOAD",
+      "SENDER_NEW_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Twelve-day-old sharing site"
+    },
+    {
+     "record_id": "EML-019",
+     "scenario": "exe_invoice",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 59,
+     "confidence": 51,
+     "codes": [
+      "ATT_EXECUTABLE",
+      "ATT_DOUBLE_EXTENSION",
+      "SPF_SOFTFAIL",
+      "CONTENT_URGENCY",
+      "CONTENT_THREAT",
+      "ATT_SUSPICIOUS_NAME",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Program posing as a PDF"
+    },
+    {
+     "record_id": "EML-021",
+     "scenario": "pharmacy",
+     "split": "dev",
+     "expected": "spam",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 55,
+     "codes": [
+      "SENDER_SUSPICIOUS_REPUTATION",
+      "INTEL_LOW",
+      "SPF_NONE",
+      "DKIM_NONE",
+      "URL_NOT_HTTPS",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Pharmacy spam"
+    },
+    {
+     "record_id": "EML-024",
+     "scenario": "payroll_update",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 50,
+     "confidence": 65,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Payroll look-alike"
+    },
+    {
+     "record_id": "EML-039",
+     "scenario": "qr_benefits",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 32,
+     "confidence": 62,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain aimed at staff"
+    },
+    {
+     "record_id": "EML-046",
+     "scenario": "quiet_compromised_account",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 24,
+     "confidence": 66,
+     "codes": [
+      "INTEL_MEDIUM",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Real contact's account; the only clue is the link"
+    },
+    {
+     "record_id": "EML-056",
+     "scenario": "shared_file",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 54,
+     "confidence": 66,
+     "codes": [
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "URL_RECIPIENT_IN_LINK"
+     ],
+     "reasoning": "Brand claim from a new domain"
+    },
+    {
+     "record_id": "EML-060",
+     "scenario": "parcel_fee",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 55,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN"
+     ],
+     "reasoning": "New look-alike domain, not yet listed"
+    },
+    {
+     "record_id": "EML-065",
+     "scenario": "unknown_supplier_macro",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 19,
+     "confidence": 66,
+     "codes": [
+      "ATT_MACRO",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Macro file from an unknown but plausible supplier"
+    },
+    {
+     "record_id": "EML-069",
+     "scenario": "homograph_vendor",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 49,
+     "confidence": 66,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "CONTENT_URGENCY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Cyrillic letter in the name and the domain"
+    },
+    {
+     "record_id": "EML-070",
+     "scenario": "tax_refund",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 39,
+     "confidence": 69,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "DOMAIN_RANDOM",
+      "SPF_NONE",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Generated two-day-old domain"
+    },
+    {
+     "record_id": "EML-015",
+     "scenario": "rtlo_cv",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 43,
+     "confidence": 63,
+     "codes": [
+      "ATT_EXECUTABLE",
+      "ATT_RTLO",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Hidden reversed file name"
+    },
+    {
+     "record_id": "EML-016",
+     "scenario": "fake_update",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 50,
+     "confidence": 70,
+     "codes": [
+      "INTEL_MEDIUM",
+      "URL_EXECUTABLE_DOWNLOAD",
+      "CONTENT_URGENCY",
+      "SPF_NONE",
+      "SENDER_LOCAL_PATTERN",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Malware download"
+    },
+    {
+     "record_id": "EML-017",
+     "scenario": "ip_camera_notice",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 28,
+     "confidence": 57,
+     "codes": [
+      "URL_IP_HOST",
+      "SPF_NONE",
+      "DKIM_NONE",
+      "URL_NOT_HTTPS",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Raw IP link may be a real device"
+    },
+    {
+     "record_id": "EML-018",
+     "scenario": "vip_wire",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 50,
+     "confidence": 70,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "CONTENT_PAYMENT_CHANGE",
+      "SENDER_YOUNG_DOMAIN",
+      "CONTENT_SECRECY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Finance director impersonation"
+    },
+    {
+     "record_id": "EML-030",
+     "scenario": "thread_hijack",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 72,
+     "codes": [
+      "ATT_ENCRYPTED_ARCHIVE",
+      "ATT_ARCHIVE"
+     ],
+     "reasoning": "Reply-chain hijack from a genuine account: little evidence"
+    },
+    {
+     "record_id": "EML-033",
+     "scenario": "teams_message",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 44,
+     "confidence": 69,
+     "codes": [
+      "BRAND_IMPERSONATION",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DOMAIN_MANY_HYPHENS",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Brand claim from an unknown host"
+    },
+    {
+     "record_id": "EML-034",
+     "scenario": "benefits_info",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 14,
+     "confidence": 76,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain, no request for data"
+    },
+    {
+     "record_id": "EML-041",
+     "scenario": "forged_results",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 26,
+     "confidence": 59,
+     "codes": [
+      "UNTRUSTED_AUTH_RESULTS",
+      "AUTH_MISSING",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Untrusted authentication results"
+    },
+    {
+     "record_id": "EML-051",
+     "scenario": "macro_timesheet",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 25,
+     "confidence": 60,
+     "codes": [
+      "ATT_MACRO",
+      "SPF_SOFTFAIL",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Macro file from an unverified sender"
+    },
+    {
+     "record_id": "EML-053",
+     "scenario": "crypto_statement",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 49,
+     "confidence": 76,
+     "codes": [
+      "INTEL_MEDIUM",
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "CONTENT_THREAT",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Listed investment fraud host"
+    },
+    {
+     "record_id": "EML-057",
+     "scenario": "open_redirect",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 58,
+     "confidence": 67,
+     "codes": [
+      "BRAND_IMPERSONATION",
+      "URL_LINK_TEXT_MISMATCH",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_OPEN_REDIRECT",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Genuine site used to forward to a raw IP"
+    },
+    {
+     "record_id": "EML-058",
+     "scenario": "conference_blast",
+     "split": "holdout",
+     "expected": "spam",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 72,
+     "codes": [
+      "SENDER_SUSPICIOUS_REPUTATION",
+      "INTEL_LOW"
+     ],
+     "reasoning": "Bulk invitation without classic spam words"
+    },
+    {
+     "record_id": "EML-063",
+     "scenario": "supplier_hijack_link",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 42,
+     "confidence": 72,
+     "codes": [
+      "INTEL_HIGH",
+      "DOMAIN_NEW"
+     ],
+     "reasoning": "Approved supplier's account was taken over"
+    },
+    {
+     "record_id": "EML-080",
+     "scenario": "voicemail_link",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 13,
+     "confidence": 77,
+     "codes": [
+      "URL_CREDENTIAL_PATH",
+      "SENDER_YOUNG_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Young domain asks for a sign-in"
+    },
+    {
+     "record_id": "EML-084",
+     "scenario": "plain_callback",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 7,
+     "confidence": 78,
+     "codes": [
+      "CONTENT_URGENCY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Callback scam with no link or file: hard to detect from metadata"
+    },
+    {
+     "record_id": "FPS-034",
+     "scenario": "list_with_link",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 35,
+     "confidence": 60,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "SENDER_YOUNG_DOMAIN",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "List post from a young personal site"
+    },
+    {
+     "record_id": "FPS-050",
+     "scenario": "list_digest",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 55,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "Mailing list rewrote the message"
+    },
+    {
+     "record_id": "FPS-026",
+     "scenario": "list_exec_post",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 57,
+     "confidence": 58,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "RETURN_PATH_MISMATCH",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Director posts to a hobby list"
+    },
+    {
+     "record_id": "FPS-036",
+     "scenario": "list_patch_thread",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 30,
+     "confidence": 50,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "List traffic with broken authentication"
+    }
+   ]
+  },
+  "confidence_bands": [
+   {
+    "band": "0-59",
+    "n": 12,
+    "correct": 3
+   },
+   {
+    "band": "60-69",
+    "n": 28,
+    "correct": 14
+   },
+   {
+    "band": "70-79",
+    "n": 33,
+    "correct": 21
+   },
+   {
+    "band": "80-100",
+    "n": 63,
+    "correct": 63
+   }
+  ]
+ },
+ "scoring": {
+  "emails/dev": {
+   "n": 45,
+   "phishing_verdict": {
+    "n": 45,
+    "tp": 17,
+    "fp": 0,
+    "fn": 3,
+    "tn": 25,
+    "accuracy": 0.9333,
+    "precision": 1.0,
+    "recall": 0.85,
+    "f1": 0.9189,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 45,
+    "tp": 27,
+    "fp": 0,
+    "fn": 1,
+    "tn": 17,
+    "accuracy": 0.9778,
+    "precision": 1.0,
+    "recall": 0.9643,
+    "f1": 0.9818,
+    "false_positive_rate": 0.0
+   },
+   "four_class_accuracy": 0.9111,
+   "confusion": {
+    "phishing": {
+     "phishing": 17,
+     "suspicious": 3,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 7,
+     "spam": 0,
+     "legitimate": 1
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 7,
+     "legitimate": 0
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 10
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-007",
+     "scenario": "reply_elsewhere",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 23,
+     "confidence": 57,
+     "codes": [
+      "REPLY_TO_MISMATCH",
+      "SPF_SOFTFAIL",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Business replies to webmail; needs a call back"
+    },
+    {
+     "record_id": "EML-039",
+     "scenario": "qr_benefits",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 46,
+     "confidence": 64,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain aimed at staff"
+    },
+    {
+     "record_id": "EML-046",
+     "scenario": "quiet_compromised_account",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 25,
+     "confidence": 55,
+     "codes": [
+      "INTEL_MEDIUM",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Real contact's account; the only clue is the link"
+    },
+    {
+     "record_id": "EML-060",
+     "scenario": "parcel_fee",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 40,
+     "confidence": 65,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN"
+     ],
+     "reasoning": "New look-alike domain, not yet listed"
+    }
+   ]
+  },
+  "emails/holdout": {
+   "n": 39,
+   "phishing_verdict": {
+    "n": 39,
+    "tp": 12,
+    "fp": 1,
+    "fn": 4,
+    "tn": 22,
+    "accuracy": 0.8718,
+    "precision": 0.9231,
+    "recall": 0.75,
+    "f1": 0.8276,
+    "false_positive_rate": 0.0435
+   },
+   "flagged_for_analyst": {
+    "n": 39,
+    "tp": 19,
+    "fp": 0,
+    "fn": 4,
+    "tn": 16,
+    "accuracy": 0.8974,
+    "precision": 1.0,
+    "recall": 0.8261,
+    "f1": 0.9048,
+    "false_positive_rate": 0.0
+   },
+   "four_class_accuracy": 0.7949,
+   "confusion": {
+    "phishing": {
+     "phishing": 12,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 2
+    },
+    "suspicious": {
+     "phishing": 1,
+     "suspicious": 4,
+     "spam": 0,
+     "legitimate": 2
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 5,
+     "legitimate": 1
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 10
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-015",
+     "scenario": "rtlo_cv",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 43,
+     "confidence": 57,
+     "codes": [
+      "ATT_EXECUTABLE",
+      "ATT_RTLO",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Hidden reversed file name"
+    },
+    {
+     "record_id": "EML-030",
+     "scenario": "thread_hijack",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 67,
+     "codes": [
+      "ATT_ENCRYPTED_ARCHIVE",
+      "ATT_ARCHIVE"
+     ],
+     "reasoning": "Reply-chain hijack from a genuine account: little evidence"
+    },
+    {
+     "record_id": "EML-034",
+     "scenario": "benefits_info",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 14,
+     "confidence": 71,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain, no request for data"
+    },
+    {
+     "record_id": "EML-054",
+     "scenario": "partner_reply_elsewhere",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "phishing",
+     "score": 53,
+     "confidence": 58,
+     "codes": [
+      "CONTENT_PAYMENT_CHANGE",
+      "REPLY_TO_MISMATCH",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Needs a call back to a known number"
+    },
+    {
+     "record_id": "EML-058",
+     "scenario": "conference_blast",
+     "split": "holdout",
+     "expected": "spam",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 67,
+     "codes": [
+      "SENDER_SUSPICIOUS_REPUTATION",
+      "INTEL_LOW"
+     ],
+     "reasoning": "Bulk invitation without classic spam words"
+    },
+    {
+     "record_id": "EML-063",
+     "scenario": "supplier_hijack_link",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 42,
+     "confidence": 68,
+     "codes": [
+      "INTEL_HIGH",
+      "DOMAIN_NEW"
+     ],
+     "reasoning": "Approved supplier's account was taken over"
+    },
+    {
+     "record_id": "EML-080",
+     "scenario": "voicemail_link",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 13,
+     "confidence": 72,
+     "codes": [
+      "URL_CREDENTIAL_PATH",
+      "SENDER_YOUNG_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Young domain asks for a sign-in"
+    },
+    {
+     "record_id": "EML-084",
+     "scenario": "plain_callback",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 7,
+     "confidence": 73,
+     "codes": [
+      "CONTENT_URGENCY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Callback scam with no link or file: hard to detect from metadata"
+    }
+   ]
+  },
+  "false_positives/dev": {
+   "n": 26,
+   "phishing_verdict": {
+    "n": 26,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 26,
+    "accuracy": 1.0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 26,
+    "tp": 0,
+    "fp": 3,
+    "fn": 0,
+    "tn": 23,
+    "accuracy": 0.8846,
+    "precision": 0.0,
+    "recall": null,
+    "f1": 0.0,
+    "false_positive_rate": 0.1154
+   },
+   "four_class_accuracy": 0.8846,
+   "confusion": {
+    "phishing": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 3,
+     "spam": 0,
+     "legitimate": 23
+    }
+   },
+   "errors": [
+    {
+     "record_id": "FPS-013",
+     "scenario": "personal_exec",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 27,
+     "confidence": 52,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "A director's genuine personal account"
+    },
+    {
+     "record_id": "FPS-028",
+     "scenario": "marketing_agency_brand",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 25,
+     "confidence": 55,
+     "codes": [
+      "BRAND_IMPERSONATION"
+     ],
+     "reasoning": "Approved supplier uses a brand name in its display name"
+    },
+    {
+     "record_id": "FPS-034",
+     "scenario": "list_with_link",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 26,
+     "confidence": 56,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "SENDER_YOUNG_DOMAIN",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "List post from a young personal site"
+    }
+   ]
+  },
+  "false_positives/holdout": {
+   "n": 26,
+   "phishing_verdict": {
+    "n": 26,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 26,
+    "accuracy": 1.0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 26,
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "tn": 24,
+    "accuracy": 0.9231,
+    "precision": 0.0,
+    "recall": null,
+    "f1": 0.0,
+    "false_positive_rate": 0.0769
+   },
+   "four_class_accuracy": 0.9231,
+   "confusion": {
+    "phishing": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 24
+    }
+   },
+   "errors": [
+    {
+     "record_id": "FPS-021",
+     "scenario": "colleague_external",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 27,
+     "confidence": 52,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Real manager on a personal account"
+    },
+    {
+     "record_id": "FPS-026",
+     "scenario": "list_exec_post",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 45,
+     "confidence": 60,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "RETURN_PATH_MISMATCH",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Director posts to a hobby list"
+    }
+   ]
+  },
+  "combined/dev": {
+   "n": 71,
+   "phishing_verdict": {
+    "n": 71,
+    "tp": 17,
+    "fp": 0,
+    "fn": 3,
+    "tn": 51,
+    "accuracy": 0.9577,
+    "precision": 1.0,
+    "recall": 0.85,
+    "f1": 0.9189,
+    "false_positive_rate": 0.0
+   },
+   "flagged_for_analyst": {
+    "n": 71,
+    "tp": 27,
+    "fp": 3,
+    "fn": 1,
+    "tn": 40,
+    "accuracy": 0.9437,
+    "precision": 0.9,
+    "recall": 0.9643,
+    "f1": 0.931,
+    "false_positive_rate": 0.0698
+   },
+   "four_class_accuracy": 0.9014,
+   "confusion": {
+    "phishing": {
+     "phishing": 17,
+     "suspicious": 3,
+     "spam": 0,
+     "legitimate": 0
+    },
+    "suspicious": {
+     "phishing": 0,
+     "suspicious": 7,
+     "spam": 0,
+     "legitimate": 1
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 7,
+     "legitimate": 0
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 3,
+     "spam": 0,
+     "legitimate": 33
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-007",
+     "scenario": "reply_elsewhere",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 23,
+     "confidence": 57,
+     "codes": [
+      "REPLY_TO_MISMATCH",
+      "SPF_SOFTFAIL",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Business replies to webmail; needs a call back"
+    },
+    {
+     "record_id": "EML-039",
+     "scenario": "qr_benefits",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 46,
+     "confidence": 64,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain aimed at staff"
+    },
+    {
+     "record_id": "EML-046",
+     "scenario": "quiet_compromised_account",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 25,
+     "confidence": 55,
+     "codes": [
+      "INTEL_MEDIUM",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Real contact's account; the only clue is the link"
+    },
+    {
+     "record_id": "EML-060",
+     "scenario": "parcel_fee",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 40,
+     "confidence": 65,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN"
+     ],
+     "reasoning": "New look-alike domain, not yet listed"
+    },
+    {
+     "record_id": "FPS-013",
+     "scenario": "personal_exec",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 27,
+     "confidence": 52,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "A director's genuine personal account"
+    },
+    {
+     "record_id": "FPS-028",
+     "scenario": "marketing_agency_brand",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 25,
+     "confidence": 55,
+     "codes": [
+      "BRAND_IMPERSONATION"
+     ],
+     "reasoning": "Approved supplier uses a brand name in its display name"
+    },
+    {
+     "record_id": "FPS-034",
+     "scenario": "list_with_link",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 26,
+     "confidence": 56,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "SENDER_YOUNG_DOMAIN",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "List post from a young personal site"
+    }
+   ]
+  },
+  "combined/holdout": {
+   "n": 65,
+   "phishing_verdict": {
+    "n": 65,
+    "tp": 12,
+    "fp": 1,
+    "fn": 4,
+    "tn": 48,
+    "accuracy": 0.9231,
+    "precision": 0.9231,
+    "recall": 0.75,
+    "f1": 0.8276,
+    "false_positive_rate": 0.0204
+   },
+   "flagged_for_analyst": {
+    "n": 65,
+    "tp": 19,
+    "fp": 2,
+    "fn": 4,
+    "tn": 40,
+    "accuracy": 0.9077,
+    "precision": 0.9048,
+    "recall": 0.8261,
+    "f1": 0.8636,
+    "false_positive_rate": 0.0476
+   },
+   "four_class_accuracy": 0.8462,
+   "confusion": {
+    "phishing": {
+     "phishing": 12,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 2
+    },
+    "suspicious": {
+     "phishing": 1,
+     "suspicious": 4,
+     "spam": 0,
+     "legitimate": 2
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 5,
+     "legitimate": 1
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 2,
+     "spam": 0,
+     "legitimate": 34
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-015",
+     "scenario": "rtlo_cv",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 43,
+     "confidence": 57,
+     "codes": [
+      "ATT_EXECUTABLE",
+      "ATT_RTLO",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Hidden reversed file name"
+    },
+    {
+     "record_id": "EML-030",
+     "scenario": "thread_hijack",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 67,
+     "codes": [
+      "ATT_ENCRYPTED_ARCHIVE",
+      "ATT_ARCHIVE"
+     ],
+     "reasoning": "Reply-chain hijack from a genuine account: little evidence"
+    },
+    {
+     "record_id": "EML-034",
+     "scenario": "benefits_info",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 14,
+     "confidence": 71,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain, no request for data"
+    },
+    {
+     "record_id": "EML-054",
+     "scenario": "partner_reply_elsewhere",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "phishing",
+     "score": 53,
+     "confidence": 58,
+     "codes": [
+      "CONTENT_PAYMENT_CHANGE",
+      "REPLY_TO_MISMATCH",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Needs a call back to a known number"
+    },
+    {
+     "record_id": "EML-058",
+     "scenario": "conference_blast",
+     "split": "holdout",
+     "expected": "spam",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 67,
+     "codes": [
+      "SENDER_SUSPICIOUS_REPUTATION",
+      "INTEL_LOW"
+     ],
+     "reasoning": "Bulk invitation without classic spam words"
+    },
+    {
+     "record_id": "EML-063",
+     "scenario": "supplier_hijack_link",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 42,
+     "confidence": 68,
+     "codes": [
+      "INTEL_HIGH",
+      "DOMAIN_NEW"
+     ],
+     "reasoning": "Approved supplier's account was taken over"
+    },
+    {
+     "record_id": "EML-080",
+     "scenario": "voicemail_link",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 13,
+     "confidence": 72,
+     "codes": [
+      "URL_CREDENTIAL_PATH",
+      "SENDER_YOUNG_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Young domain asks for a sign-in"
+    },
+    {
+     "record_id": "EML-084",
+     "scenario": "plain_callback",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 7,
+     "confidence": 73,
+     "codes": [
+      "CONTENT_URGENCY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Callback scam with no link or file: hard to detect from metadata"
+    },
+    {
+     "record_id": "FPS-021",
+     "scenario": "colleague_external",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 27,
+     "confidence": 52,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Real manager on a personal account"
+    },
+    {
+     "record_id": "FPS-026",
+     "scenario": "list_exec_post",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 45,
+     "confidence": 60,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "RETURN_PATH_MISMATCH",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Director posts to a hobby list"
+    }
+   ]
+  },
+  "combined/all": {
+   "n": 136,
+   "phishing_verdict": {
+    "n": 136,
+    "tp": 29,
+    "fp": 1,
+    "fn": 7,
+    "tn": 99,
+    "accuracy": 0.9412,
+    "precision": 0.9667,
+    "recall": 0.8056,
+    "f1": 0.8788,
+    "false_positive_rate": 0.01
+   },
+   "flagged_for_analyst": {
+    "n": 136,
+    "tp": 46,
+    "fp": 5,
+    "fn": 5,
+    "tn": 80,
+    "accuracy": 0.9265,
+    "precision": 0.902,
+    "recall": 0.902,
+    "f1": 0.902,
+    "false_positive_rate": 0.0588
+   },
+   "four_class_accuracy": 0.875,
+   "confusion": {
+    "phishing": {
+     "phishing": 29,
+     "suspicious": 5,
+     "spam": 0,
+     "legitimate": 2
+    },
+    "suspicious": {
+     "phishing": 1,
+     "suspicious": 11,
+     "spam": 0,
+     "legitimate": 3
+    },
+    "spam": {
+     "phishing": 0,
+     "suspicious": 0,
+     "spam": 12,
+     "legitimate": 1
+    },
+    "legitimate": {
+     "phishing": 0,
+     "suspicious": 5,
+     "spam": 0,
+     "legitimate": 67
+    }
+   },
+   "errors": [
+    {
+     "record_id": "EML-007",
+     "scenario": "reply_elsewhere",
+     "split": "dev",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 23,
+     "confidence": 57,
+     "codes": [
+      "REPLY_TO_MISMATCH",
+      "SPF_SOFTFAIL",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Business replies to webmail; needs a call back"
+    },
+    {
+     "record_id": "EML-039",
+     "scenario": "qr_benefits",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 46,
+     "confidence": 64,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "URL_CREDENTIAL_PATH",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain aimed at staff"
+    },
+    {
+     "record_id": "EML-046",
+     "scenario": "quiet_compromised_account",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 25,
+     "confidence": 55,
+     "codes": [
+      "INTEL_MEDIUM",
+      "URL_CREDENTIAL_PATH"
+     ],
+     "reasoning": "Real contact's account; the only clue is the link"
+    },
+    {
+     "record_id": "EML-060",
+     "scenario": "parcel_fee",
+     "split": "dev",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 40,
+     "confidence": 65,
+     "codes": [
+      "SENDER_LOOKALIKE",
+      "BRAND_IMPERSONATION",
+      "SENDER_NEW_DOMAIN"
+     ],
+     "reasoning": "New look-alike domain, not yet listed"
+    },
+    {
+     "record_id": "EML-015",
+     "scenario": "rtlo_cv",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 43,
+     "confidence": 57,
+     "codes": [
+      "ATT_EXECUTABLE",
+      "ATT_RTLO",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Hidden reversed file name"
+    },
+    {
+     "record_id": "EML-030",
+     "scenario": "thread_hijack",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 67,
+     "codes": [
+      "ATT_ENCRYPTED_ARCHIVE",
+      "ATT_ARCHIVE"
+     ],
+     "reasoning": "Reply-chain hijack from a genuine account: little evidence"
+    },
+    {
+     "record_id": "EML-034",
+     "scenario": "benefits_info",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 14,
+     "confidence": 71,
+     "codes": [
+      "SENDER_NEW_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Six-day-old domain, no request for data"
+    },
+    {
+     "record_id": "EML-054",
+     "scenario": "partner_reply_elsewhere",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "phishing",
+     "score": 53,
+     "confidence": 58,
+     "codes": [
+      "CONTENT_PAYMENT_CHANGE",
+      "REPLY_TO_MISMATCH",
+      "CONTENT_CREDENTIAL_REQUEST",
+      "DKIM_NONE",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Needs a call back to a known number"
+    },
+    {
+     "record_id": "EML-058",
+     "scenario": "conference_blast",
+     "split": "holdout",
+     "expected": "spam",
+     "predicted": "legitimate",
+     "score": 18,
+     "confidence": 67,
+     "codes": [
+      "SENDER_SUSPICIOUS_REPUTATION",
+      "INTEL_LOW"
+     ],
+     "reasoning": "Bulk invitation without classic spam words"
+    },
+    {
+     "record_id": "EML-063",
+     "scenario": "supplier_hijack_link",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "suspicious",
+     "score": 42,
+     "confidence": 68,
+     "codes": [
+      "INTEL_HIGH",
+      "DOMAIN_NEW"
+     ],
+     "reasoning": "Approved supplier's account was taken over"
+    },
+    {
+     "record_id": "EML-080",
+     "scenario": "voicemail_link",
+     "split": "holdout",
+     "expected": "suspicious",
+     "predicted": "legitimate",
+     "score": 13,
+     "confidence": 72,
+     "codes": [
+      "URL_CREDENTIAL_PATH",
+      "SENDER_YOUNG_DOMAIN",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Young domain asks for a sign-in"
+    },
+    {
+     "record_id": "EML-084",
+     "scenario": "plain_callback",
+     "split": "holdout",
+     "expected": "phishing",
+     "predicted": "legitimate",
+     "score": 7,
+     "confidence": 73,
+     "codes": [
+      "CONTENT_URGENCY",
+      "DMARC_NONE"
+     ],
+     "reasoning": "Callback scam with no link or file: hard to detect from metadata"
+    },
+    {
+     "record_id": "FPS-013",
+     "scenario": "personal_exec",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 27,
+     "confidence": 52,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "A director's genuine personal account"
+    },
+    {
+     "record_id": "FPS-028",
+     "scenario": "marketing_agency_brand",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 25,
+     "confidence": 55,
+     "codes": [
+      "BRAND_IMPERSONATION"
+     ],
+     "reasoning": "Approved supplier uses a brand name in its display name"
+    },
+    {
+     "record_id": "FPS-034",
+     "scenario": "list_with_link",
+     "split": "dev",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 26,
+     "confidence": 56,
+     "codes": [
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "DKIM_FAIL",
+      "SENDER_YOUNG_DOMAIN",
+      "RETURN_PATH_MISMATCH"
+     ],
+     "reasoning": "List post from a young personal site"
+    },
+    {
+     "record_id": "FPS-021",
+     "scenario": "colleague_external",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 27,
+     "confidence": 52,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Real manager on a personal account"
+    },
+    {
+     "record_id": "FPS-026",
+     "scenario": "list_exec_post",
+     "split": "holdout",
+     "expected": "legitimate",
+     "predicted": "suspicious",
+     "score": 45,
+     "confidence": 60,
+     "codes": [
+      "VIP_IMPERSONATION",
+      "SPF_FAIL",
+      "DMARC_FAIL",
+      "REPLY_TO_MISMATCH",
+      "RETURN_PATH_MISMATCH",
+      "FREEMAIL_SENDER"
+     ],
+     "reasoning": "Director posts to a hobby list"
+    }
+   ]
+  },
+  "confidence_bands": [
+   {
+    "band": "0-59",
+    "n": 17,
+    "correct": 9
+   },
+   {
+    "band": "60-69",
+    "n": 33,
+    "correct": 27
+   },
+   {
+    "band": "70-79",
+    "n": 30,
+    "correct": 27
+   },
+   {
+    "band": "80-100",
+    "n": 56,
+    "correct": 56
+   }
+  ]
+ }
+}

@@ -82,5 +82,5 @@ def analyse_attachment(meta: dict, hash_lookup=None) -> ModuleResult:
         hit = hash_lookup(sha)
         if hit and hit["verdict"] == "malicious":
             r.add("ATT_KNOWN_BAD_HASH", f"The hash matches a known-bad record: {hit['threat_category']}",
-                  f"{sha[:16]}... [{hit['verification']}: {hit['source']}]")
+                  f"{sha} [{hit['verification']}: {hit['source']}]")
     return r

@@ -1,0 +1,47 @@
+Return-Path: <bounce@aged-hijack.example>
+Received: from localhost (localhost [203.0.113.66]) by mx.harbourline.example
+ with ESMTPS id lab51787828; Mon, 30 Nov 2026 09:12:00 +0000
+Authentication-Results: mx.harbourline.example; spf=fail
+ smtp.mailfrom=aged-hijack.example; dkim=none; dmarc=fail
+ header.from=micros0ft.example
+From: "Microsoft 365 Security" <security-alert@micros0ft.example>
+To: j.mercer@harbourline.example
+Subject: Action required: verify your Microsoft 365 account
+Date: Mon, 30 Nov 2026 09:12:00 +0000
+Reply-To: m365.helpdesk@webmail.example
+Message-ID: <91711147015940@micros0ft.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="lab-boundary-0"
+
+--lab-boundary-0
+Content-Type: multipart/alternative; boundary="lab-boundary-1"
+
+--lab-boundary-1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+We detected an unusual sign-in to your Microsoft 365 account. Verify your acc=
+ount within 24 hours or it will be suspended. Complete the attached form if t=
+he button does not work.
+
+--lab-boundary-1
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>We detected an unusual sign-in to your Microsoft 365 account. Verify your =
+account within 24 hours or it will be suspended. Complete the attached form i=
+f the button does not work.</p><p><a href=3D"https://secure-docs-login.exampl=
+e/m365">https://login.microsoft.example/verify</a></p>
+
+--lab-boundary-1--
+
+--lab-boundary-0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="M365_Verification_Form.pdf.html"
+MIME-Version: 1.0
+
+Harmless lab placeholder. This is not a form.
+
+--lab-boundary-0--
