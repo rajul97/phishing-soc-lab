@@ -45,7 +45,7 @@ It is a heuristic, not a probability. In this lab, verdicts with confidence of 8
 ## 3. Tuning
 
 The 136 labelled emails were split into development and holdout sets. Scoring was changed using development results only, then committed.
-The holdout set was scored for the first time after that commit (`bfdaf7e`).
+The holdout set was scored for the first time after that commit (`08faca5`).
 
 | Problem seen in development results | Change |
 | --- | --- |
