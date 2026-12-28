@@ -34,4 +34,4 @@ The holdout contains 16 phishing emails, so one email changes recall by about 6 
 | Live VirusTotal lookups | They need an API key. The code was tested with a stand-in, not with the real service |
 | macOS, Linux and other Python versions | Only Windows with Python 3.13 was tested |
 | Real-world detection performance | All data is synthetic |
-| Publishing to GitHub | Left for the owner to review and push |
+| Portfolio page and project post | Not written yet |
