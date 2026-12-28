@@ -1,0 +1,56 @@
+record_id,timestamp,display_name,address,reply_to,return_path,expected_findings,expected_classification,reasoning,test_labels,data_origin
+SND-001,2026-11-02T15:00:00+00:00,Microsoft Account Team,noreply@microsoft.example,,,,benign,Genuine vendor,sender;benign,synthetic
+SND-002,2026-11-02T22:00:00+00:00,Northwind Bank,service@northwindbank.example,,,,benign,Genuine bank,sender;benign,synthetic
+SND-003,2026-11-03T05:00:00+00:00,ParcelSwift,updates@parcelswift.example,,bounce@parcelswift.example,,benign,Genuine courier,sender;benign,synthetic
+SND-004,2026-11-03T12:00:00+00:00,SignFlow,envelopes@signflow.example,,,,benign,Genuine e-signature provider,sender;benign,synthetic
+SND-005,2026-11-03T19:00:00+00:00,PayLedger Payroll,payroll@payledger.example,,,,benign,Genuine payroll provider,sender;benign,synthetic
+SND-006,2026-11-04T02:00:00+00:00,Priya Raman,p.raman@harbourline.example,,,,benign,Senior employee on our domain,sender;benign,synthetic
+SND-007,2026-11-04T09:00:00+00:00,Marcus Adeyemi,marcus.adeyemi@harbourline.example,,,,benign,Senior employee on our domain,sender;benign,synthetic
+SND-008,2026-11-04T16:00:00+00:00,Harbourline IT,it@harbourline.example,,,,benign,Internal team,sender;benign,synthetic
+SND-009,2026-11-04T23:00:00+00:00,Oakfield Supplies,orders@oakfield-supplies.example,,,,benign,Approved supplier,sender;benign,synthetic
+SND-010,2026-11-05T06:00:00+00:00,Cedar Legal,matters@cedarlegal.example,,,,benign,Retained solicitors,sender;benign,synthetic
+SND-011,2026-11-05T13:00:00+00:00,Talent Bridge,hello@talentbridge.example,,,,benign,Recruitment agency,sender;benign,synthetic
+SND-012,2026-11-05T20:00:00+00:00,Willow Cafe,orders@willowcafe.example,,,,benign,Unknown reputation is not suspicious,sender;benign,synthetic
+SND-013,2026-11-06T03:00:00+00:00,,info@tidewater-plumbing.example,,,,benign,No display name,sender;benign,synthetic
+SND-014,2026-11-06T10:00:00+00:00,Fresh Ledger,team@freshledger.example,,,SENDER_YOUNG_DOMAIN,benign,Approved young supplier,sender;benign,synthetic
+SND-015,2026-11-06T17:00:00+00:00,Sam Okafor,sam.okafor@freemail.example,,,FREEMAIL_SENDER,benign,Job applicant using webmail,sender;benign,synthetic
+SND-016,2026-11-07T00:00:00+00:00,Event Loop,news@eventloop.example,,b-12@mailrelay.example,RETURN_PATH_MISMATCH,benign,Bulk platform handles bounces,sender;benign,synthetic
+SND-017,2026-11-07T07:00:00+00:00,DeskPilot,notify@deskpilot.example,ticket-441@support.deskpilot.example,,,benign,Reply-To on a subdomain of the same organisation,sender;benign,synthetic
+SND-018,2026-11-07T14:00:00+00:00,Dana (via BrightPath),courses@brightpath-training.example,dana@kestrelanalytics.example,,REPLY_TO_MISMATCH,suspicious,Partner replies elsewhere,sender;suspicious,synthetic
+SND-019,2026-11-07T21:00:00+00:00,Quick Quote,deals@quickquote-direct.example,,,SENDER_SUSPICIOUS_REPUTATION,suspicious,Known bulk source,sender;suspicious,synthetic
+SND-020,2026-11-08T04:00:00+00:00,Mega Prizes,winner@mega-prizes.example,claims@freemail.example,,REPLY_TO_MISMATCH;SENDER_SUSPICIOUS_REPUTATION,suspicious,Prize spam,sender;suspicious,synthetic
+SND-021,2026-11-08T11:00:00+00:00,Docs Preview,share@docs-preview.example,,,SENDER_NEW_DOMAIN,suspicious,Registered 12 days ago,sender;suspicious,synthetic
+SND-022,2026-11-08T18:00:00+00:00,Voice Note,vm@voicenote-access.example,,,SENDER_YOUNG_DOMAIN,suspicious,45 days old,sender;suspicious,synthetic
+SND-023,2026-11-09T01:00:00+00:00,Lumen Studio,hello@lumen-studio.example,,,SENDER_YOUNG_DOMAIN,suspicious,71 days old,sender;suspicious,synthetic
+SND-024,2026-11-09T08:00:00+00:00,Alerts,secure-update@kestrelanalytics.example,,,SENDER_LOCAL_PATTERN,suspicious,Stacked security words,sender;suspicious,synthetic
+SND-025,2026-11-09T15:00:00+00:00,Notifier,user8842019@kestrelanalytics.example,,,SENDER_LOCAL_PATTERN,suspicious,Long digit run,sender;suspicious,synthetic
+SND-026,2026-11-09T22:00:00+00:00,Service,xkqzvbnm@tidewater-plumbing.example,,,SENDER_LOCAL_PATTERN,suspicious,Unreadable mailbox name,sender;suspicious,synthetic
+SND-027,2026-11-10T05:00:00+00:00,Accounts,accounts@harlowprint.example,harlow.print@freemail.example,,REPLY_TO_MISMATCH,suspicious,Business replies to webmail,sender;suspicious,synthetic
+SND-028,2026-11-10T12:00:00+00:00,Benefits Hub,rewards@staff-benefits-hub.example,,,SENDER_NEW_DOMAIN,suspicious,Six days old,sender;suspicious,synthetic
+SND-029,2026-11-10T19:00:00+00:00,Microsoft 365 Support,admin@northgate-dental.example,,,BRAND_IMPERSONATION,malicious,Brand claim from an unrelated domain,sender;malicious,synthetic
+SND-030,2026-11-11T02:00:00+00:00,Microsoft Security,alert@micros0ft.example,,,BRAND_IMPERSONATION;SENDER_BAD_REPUTATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,Listed look-alike,sender;malicious,synthetic
+SND-031,2026-11-11T09:00:00+00:00,Office 365,no-reply@rnicrosoft.example,,,BRAND_IMPERSONATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,rn imitates m,sender;malicious,synthetic
+SND-032,2026-11-11T16:00:00+00:00,Outlook Team,outlook@freemail.example,,,BRAND_IMPERSONATION;FREEMAIL_SENDER,malicious,Brand claim from webmail,sender;malicious,synthetic
+SND-033,2026-11-11T23:00:00+00:00,OneDrive,share@fileportal-share.example,,,BRAND_IMPERSONATION;SENDER_NEW_DOMAIN,malicious,Brand claim from a new domain,sender;malicious,synthetic
+SND-034,2026-11-12T06:00:00+00:00,Northwind Bank Alerts,alerts@northwindbank-alerts.example,,,BRAND_IMPERSONATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,Brand joined to a lure word,sender;malicious,synthetic
+SND-035,2026-11-12T13:00:00+00:00,Northwind Bank,service@northwindbanc.example,,,BRAND_IMPERSONATION;SENDER_BAD_REPUTATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,Listed look-alike,sender;malicious,synthetic
+SND-036,2026-11-12T20:00:00+00:00,ParcelSwift Delivery,fee@parcelswift-redelivery.example,,,BRAND_IMPERSONATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,Redelivery fee lure,sender;malicious,synthetic
+SND-037,2026-11-13T03:00:00+00:00,Parcel Swift,notice@parce1swift.example,,,BRAND_IMPERSONATION;SENDER_BAD_REPUTATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,Listed look-alike,sender;malicious,synthetic
+SND-038,2026-11-13T10:00:00+00:00,SignFlow Documents,sign@signfl0w.example,,,BRAND_IMPERSONATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,Zero replaces o,sender;malicious,synthetic
+SND-039,2026-11-13T17:00:00+00:00,PayLedger,payslip@payledqer.example,,,BRAND_IMPERSONATION;SENDER_LOOKALIKE,malicious,q imitates g,sender;malicious,synthetic
+SND-040,2026-11-14T00:00:00+00:00,Harbourline HR,hr@harbourline-hr.example,,,BRAND_IMPERSONATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,Imitates our HR team,sender;malicious,synthetic
+SND-041,2026-11-14T07:00:00+00:00,IT Desk,it@harbour1ine.example,,,SENDER_BAD_REPUTATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,"Imitates our domain, no brand in the name",sender;malicious,synthetic
+SND-042,2026-11-14T14:00:00+00:00,Accounts Dept,ap@micorsoft.example,,,SENDER_LOOKALIKE,malicious,Look-alike domain with a neutral name,sender;malicious,synthetic
+SND-043,2026-11-14T21:00:00+00:00,Micrоsoft Billing,bill@kestrelanalytics.example,,,BRAND_IMPERSONATION,malicious,Cyrillic letter in the display name,sender;malicious,synthetic
+SND-044,2026-11-15T04:00:00+00:00,Eleanor Whitcombe,e.whitcombe.ceo@freemail.example,,,FREEMAIL_SENDER;VIP_IMPERSONATION,malicious,Chief executive's name on webmail,sender;malicious,synthetic
+SND-045,2026-11-15T11:00:00+00:00,Marcus Adeyemi,marcus@lumen-studio.example,,,SENDER_YOUNG_DOMAIN;VIP_IMPERSONATION,malicious,Finance director's name on an outside domain,sender;malicious,synthetic
+SND-046,2026-11-15T18:00:00+00:00,Tom Hargreaves,tom.h@webmail.example,tomh.private@freemail.example,,FREEMAIL_SENDER;REPLY_TO_MISMATCH;VIP_IMPERSONATION,malicious,Senior name with diverted replies,sender;malicious,synthetic
+SND-047,2026-11-16T01:00:00+00:00,PRIYA  RAMAN,office@tidewater-plumbing.example,,,VIP_IMPERSONATION,malicious,Case and spacing changes do not hide the name,sender;malicious,synthetic
+SND-048,2026-11-16T08:00:00+00:00,p.raman@harbourline.example,x91@kestrelanalytics.example,,,BRAND_IMPERSONATION;DISPLAY_ADDRESS_MISMATCH,malicious,Our address shown as the name,sender;malicious,synthetic
+SND-049,2026-11-16T15:00:00+00:00,billing@cedarlegal.example,billing@aged-hijack.example,,,DISPLAY_ADDRESS_MISMATCH;SENDER_BAD_REPUTATION,malicious,Supplier address shown as the name,sender;malicious,synthetic
+SND-050,2026-11-16T22:00:00+00:00,Mail Admin,quota@mailbox-quota.example,,,SENDER_BAD_REPUTATION;SENDER_NEW_DOMAIN,malicious,Listed phishing host,sender;malicious,synthetic
+SND-051,2026-11-17T05:00:00+00:00,Invoice Gateway,ap@invoice-gateway.example,,,SENDER_BAD_REPUTATION;SENDER_YOUNG_DOMAIN,malicious,Listed malware host,sender;malicious,synthetic
+SND-052,2026-11-17T12:00:00+00:00,Crypto Desk,vip@crypto-doubler.example,,,SENDER_BAD_REPUTATION;SENDER_NEW_DOMAIN,malicious,Listed fraud host,sender;malicious,synthetic
+SND-053,2026-11-17T19:00:00+00:00,System Update,account-security@update-center.example,,,SENDER_BAD_REPUTATION;SENDER_LOCAL_PATTERN,malicious,Listed host and stacked words,sender;malicious,synthetic
+SND-054,2026-11-18T02:00:00+00:00,Payledger Support,help@xn--pyledger-16g.example,,,BRAND_IMPERSONATION;SENDER_LOOKALIKE;SENDER_NEW_DOMAIN,malicious,Homograph sender domain,sender;malicious,synthetic
+SND-055,2026-11-18T09:00:00+00:00,Broken Sender,not-an-address,,,,suspicious,"Invalid input is reported, not guessed",sender;suspicious,synthetic

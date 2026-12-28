@@ -1,0 +1,19 @@
+# Lab environment. Every organisation, person and domain here is fictional.
+# Brand "official" domains are lab stand-ins on the reserved .example TLD.
+organisation:
+  name: Harbourline Ltd (fictional)
+  domains: [harbourline.example]
+  trusted_authserv_ids: [mx.harbourline.example]
+  vip_names: [Eleanor Whitcombe, Marcus Adeyemi, Priya Raman, Tom Hargreaves]
+brands:
+  Microsoft: {keywords: [microsoft, office 365, office365, m365, sharepoint, onedrive, outlook], domains: [microsoft.example]}
+  Northwind Bank: {keywords: [northwind bank, northwindbank], domains: [northwindbank.example]}
+  ParcelSwift: {keywords: [parcelswift, parcel swift], domains: [parcelswift.example]}
+  SignFlow: {keywords: [signflow, sign flow], domains: [signflow.example]}
+  PayLedger: {keywords: [payledger, pay ledger], domains: [payledger.example]}
+  Harbourline: {keywords: [harbourline], domains: [harbourline.example]}
+freemail_domains: [freemail.example, webmail.example, gmail.com, outlook.com, yahoo.com, hotmail.com, proton.me]
+shortener_domains: [short.example, lnk.example, bit.ly, tinyurl.com, t.co, ow.ly, is.gd]
+multi_part_suffixes: [co.uk, org.uk, gov.uk, ac.uk, com.au, co.nz, co.example]
+new_domain_days: 30
+young_domain_days: 90

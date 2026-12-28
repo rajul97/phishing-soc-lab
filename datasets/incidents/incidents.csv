@@ -1,0 +1,62 @@
+record_id,timestamp,email_id,alert_source,reported_by_team,user_action,asset_criticality,expected_decision,expected_classification,reasoning,test_labels,data_origin
+INC-2026-0001,2026-11-02T15:47:00+00:00,EML-001,Gateway alert,People,clicked link,standard,Escalate to Tier 2,phishing,Look-alike sender and deceptive long host,incident;clicked_link;standard,synthetic
+INC-2026-0002,2026-11-02T20:17:00+00:00,FPS-001,User report,Operations,none,standard,Close as benign,legitimate,Public service sign-in,incident;none;standard,synthetic
+INC-2026-0003,2026-11-02T23:34:00+00:00,EML-002,SIEM rule,Sales,none,standard,Contain and close,phishing,Imitates the internal HR team,incident;none;standard,synthetic
+INC-2026-0004,2026-11-03T08:34:00+00:00,FPS-002,User report,Legal,none,standard,Close as benign,legitimate,Wanted marketing,incident;none;standard,synthetic
+INC-2026-0005,2026-11-03T14:08:00+00:00,EML-004,Gateway alert,Facilities,none,standard,Contain and close,phishing,HTML sign-in form on the bad-hash list,incident;none;standard,synthetic
+INC-2026-0006,2026-11-03T20:51:00+00:00,FPS-003,User report,Finance,none,standard,Close as benign,legitimate,Owner uses webmail for replies,incident;none;standard,synthetic
+INC-2026-0007,2026-11-03T21:55:00+00:00,EML-005,SIEM rule,People,none,critical,Escalate to Tier 2,phishing,"Genuine supplier account, so authentication passes, but replies are diverted",incident;none;critical,synthetic
+INC-2026-0008,2026-11-04T05:42:00+00:00,EML-006,User report,Operations,replied,standard,Escalate to Tier 2,phishing,Internal spoof with a disguised short link,incident;replied;standard,synthetic
+INC-2026-0009,2026-11-04T08:08:00+00:00,FPS-004,Gateway alert,Sales,none,standard,Close as benign,legitimate,Genuine urgent signature request,incident;none;standard,synthetic
+INC-2026-0010,2026-11-04T13:29:00+00:00,EML-007,User report,Legal,none,standard,Analyst review,suspicious,Business replies to webmail; needs a call back,incident;none;standard,synthetic
+INC-2026-0011,2026-11-04T20:25:00+00:00,FPS-005,SIEM rule,Facilities,none,standard,Close as benign,legitimate,Non-delivery notice with an empty envelope sender,incident;none;standard,synthetic
+INC-2026-0012,2026-11-05T04:03:00+00:00,EML-009,User report,Finance,opened attachment,standard,Analyst review,suspicious,HTML statement from a small practice,incident;opened_attachment;standard,synthetic
+INC-2026-0013,2026-11-05T08:42:00+00:00,FPS-006,Gateway alert,People,none,standard,Close as benign,legitimate,Internal macro workbook,incident;none;standard,synthetic
+INC-2026-0014,2026-11-05T11:50:00+00:00,EML-010,User report,Operations,none,critical,Close as benign,spam,Loan spam,incident;none;critical,synthetic
+INC-2026-0015,2026-11-05T18:37:00+00:00,EML-011,SIEM rule,Sales,none,standard,Close as benign,spam,Unwanted marketing from a young domain,incident;none;standard,synthetic
+INC-2026-0016,2026-11-06T02:24:00+00:00,EML-012,User report,Legal,none,standard,Analyst review,suspicious,Twelve-day-old sharing site,incident;none;standard,synthetic
+INC-2026-0017,2026-11-06T10:11:00+00:00,EML-013,Gateway alert,Facilities,none,standard,Close as benign,spam,List seller,incident;none;standard,synthetic
+INC-2026-0018,2026-11-06T17:58:00+00:00,EML-014,User report,Finance,none,standard,Close as benign,spam,SEO spam,incident;none;standard,synthetic
+INC-2026-0019,2026-11-07T00:45:00+00:00,EML-015,SIEM rule,People,none,standard,Contain and close,phishing,Hidden reversed file name,incident;none;standard,synthetic
+INC-2026-0020,2026-11-07T08:32:00+00:00,EML-016,User report,Operations,none,standard,Contain and close,phishing,Malware download,incident;none;standard,synthetic
+INC-2026-0021,2026-11-07T16:19:00+00:00,EML-017,Gateway alert,Sales,none,critical,Analyst review,suspicious,Raw IP link may be a real device,incident;none;critical,synthetic
+INC-2026-0022,2026-11-07T23:06:00+00:00,EML-018,User report,Legal,none,standard,Contain and close,phishing,Finance director impersonation,incident;none;standard,synthetic
+INC-2026-0023,2026-11-08T06:53:00+00:00,EML-019,SIEM rule,Facilities,none,standard,Contain and close,phishing,Program posing as a PDF,incident;none;standard,synthetic
+INC-2026-0024,2026-11-08T14:40:00+00:00,EML-020,User report,Finance,none,standard,Contain and close,phishing,Imitates our own security team,incident;none;standard,synthetic
+INC-2026-0025,2026-11-09T13:01:00+00:00,EML-023,Gateway alert,People,none,standard,Analyst review,suspicious,Protected archive and failed SPF,incident;none;standard,synthetic
+INC-2026-0026,2026-11-09T20:48:00+00:00,EML-024,User report,Operations,replied,standard,Escalate to Tier 2,phishing,Payroll look-alike,incident;replied;standard,synthetic
+INC-2026-0027,2026-11-10T03:35:00+00:00,EML-025,SIEM rule,Sales,none,standard,Contain and close,phishing,Spoofed solicitor diverts a payment,incident;none;standard,synthetic
+INC-2026-0028,2026-11-10T11:22:00+00:00,EML-026,User report,Legal,none,critical,Escalate to Tier 2,phishing,Script loader,incident;none;critical,synthetic
+INC-2026-0029,2026-11-11T17:30:00+00:00,EML-030,Gateway alert,Facilities,none,standard,Contain and close,phishing,Reply-chain hijack from a genuine account: little evidence,incident;none;standard,synthetic
+INC-2026-0030,2026-11-12T15:51:00+00:00,EML-033,User report,Finance,none,standard,Contain and close,phishing,Brand claim from an unknown host,incident;none;standard,synthetic
+INC-2026-0031,2026-11-12T23:38:00+00:00,EML-034,SIEM rule,People,none,standard,Analyst review,suspicious,"Six-day-old domain, no request for data",incident;none;standard,synthetic
+INC-2026-0032,2026-11-13T07:25:00+00:00,EML-035,User report,Operations,none,standard,Contain and close,phishing,Spoofed solicitor with a listed archive,incident;none;standard,synthetic
+INC-2026-0033,2026-11-14T05:46:00+00:00,EML-038,Gateway alert,Sales,none,standard,Analyst review,suspicious,Plausible migration with odd details,incident;none;standard,synthetic
+INC-2026-0034,2026-11-14T12:33:00+00:00,EML-039,User report,Legal,none,standard,Contain and close,phishing,Six-day-old domain aimed at staff,incident;none;standard,synthetic
+INC-2026-0035,2026-11-14T20:20:00+00:00,EML-040,SIEM rule,Facilities,replied,critical,Escalate to Tier 2,phishing,Spoofed supplier with a disk image,incident;replied;critical,synthetic
+INC-2026-0036,2026-11-15T04:07:00+00:00,EML-041,User report,Finance,none,standard,Analyst review,suspicious,Untrusted authentication results,incident;none;standard,synthetic
+INC-2026-0037,2026-11-15T11:54:00+00:00,EML-042,Gateway alert,People,clicked link,standard,Escalate to Tier 2,phishing,"Look-alike sender, diverted replies and a link that shows a different site",incident;clicked_link;standard,synthetic
+INC-2026-0038,2026-11-16T17:02:00+00:00,EML-046,User report,Operations,none,standard,Contain and close,phishing,Real contact's account; the only clue is the link,incident;none;standard,synthetic
+INC-2026-0039,2026-11-17T00:49:00+00:00,EML-047,SIEM rule,Sales,none,standard,Analyst review,suspicious,"Young domain, unusual port and sign-in",incident;none;standard,synthetic
+INC-2026-0040,2026-11-18T06:57:00+00:00,EML-051,User report,Legal,none,standard,Analyst review,suspicious,Macro file from an unverified sender,incident;none;standard,synthetic
+INC-2026-0041,2026-11-18T21:31:00+00:00,EML-053,Gateway alert,Facilities,submitted credentials,standard,Escalate to Tier 2,phishing,Listed investment fraud host,incident;submitted_credentials;standard,synthetic
+INC-2026-0042,2026-11-19T05:18:00+00:00,EML-054,User report,Finance,none,critical,Analyst review,suspicious,Needs a call back to a known number,incident;none;critical,synthetic
+INC-2026-0043,2026-11-19T20:52:00+00:00,EML-056,SIEM rule,People,none,standard,Contain and close,phishing,Brand claim from a new domain,incident;none;standard,synthetic
+INC-2026-0044,2026-11-20T03:39:00+00:00,EML-057,User report,Operations,replied,standard,Escalate to Tier 2,phishing,Genuine site used to forward to a raw IP,incident;replied;standard,synthetic
+INC-2026-0045,2026-11-20T19:13:00+00:00,EML-059,Gateway alert,Sales,none,standard,Contain and close,phishing,Bank look-alike and deceptive host,incident;none;standard,synthetic
+INC-2026-0046,2026-11-21T02:00:00+00:00,EML-060,User report,Legal,clicked link,standard,Escalate to Tier 2,phishing,"New look-alike domain, not yet listed",incident;clicked_link;standard,synthetic
+INC-2026-0047,2026-11-21T09:47:00+00:00,EML-061,SIEM rule,Facilities,none,standard,Contain and close,phishing,Chief executive impersonation from webmail,incident;none;standard,synthetic
+INC-2026-0048,2026-11-22T01:21:00+00:00,EML-063,User report,Finance,none,standard,Contain and close,phishing,Approved supplier's account was taken over,incident;none;standard,synthetic
+INC-2026-0049,2026-11-22T08:08:00+00:00,EML-064,Gateway alert,People,none,critical,Escalate to Tier 2,phishing,Listed phishing host asks for a sign-in,incident;none;critical,synthetic
+INC-2026-0050,2026-11-22T15:55:00+00:00,EML-065,User report,Operations,none,standard,Analyst review,suspicious,Macro file from an unknown but plausible supplier,incident;none;standard,synthetic
+INC-2026-0051,2026-11-23T07:29:00+00:00,EML-067,SIEM rule,Sales,none,standard,Contain and close,phishing,Genuine name placed before @,incident;none;standard,synthetic
+INC-2026-0052,2026-11-23T14:16:00+00:00,EML-068,User report,Legal,none,standard,Contain and close,phishing,Exact-domain spoof with diverted replies,incident;none;standard,synthetic
+INC-2026-0053,2026-11-23T22:03:00+00:00,EML-069,Gateway alert,Facilities,replied,standard,Escalate to Tier 2,phishing,Cyrillic letter in the name and the domain,incident;replied;standard,synthetic
+INC-2026-0054,2026-11-24T05:50:00+00:00,EML-070,User report,Finance,none,standard,Contain and close,phishing,Generated two-day-old domain,incident;none;standard,synthetic
+INC-2026-0055,2026-11-25T04:11:00+00:00,EML-073,SIEM rule,People,clicked link,standard,Escalate to Tier 2,phishing,Sign-in page on a raw IP,incident;clicked_link;standard,synthetic
+INC-2026-0056,2026-11-25T18:45:00+00:00,EML-075,User report,Operations,none,critical,Escalate to Tier 2,phishing,Exact-domain spoof with an HTML form,incident;none;critical,synthetic
+INC-2026-0057,2026-11-26T10:19:00+00:00,EML-077,Gateway alert,Sales,none,standard,Analyst review,suspicious,Could be genuine; verify by phone,incident;none;standard,synthetic
+INC-2026-0058,2026-11-26T17:06:00+00:00,EML-078,User report,Legal,none,standard,Analyst review,suspicious,Hidden destination and a young domain,incident;none;standard,synthetic
+INC-2026-0059,2026-11-27T08:40:00+00:00,EML-080,SIEM rule,Facilities,submitted credentials,standard,Analyst review,suspicious,Young domain asks for a sign-in,incident;submitted_credentials;standard,synthetic
+INC-2026-0060,2026-11-27T23:14:00+00:00,EML-082,User report,Finance,none,standard,Contain and close,phishing,Listed courier look-alike,incident;none;standard,synthetic
+INC-2026-0061,2026-11-28T14:48:00+00:00,EML-084,Gateway alert,People,none,standard,Contain and close,phishing,Callback scam with no link or file: hard to detect from metadata,incident;none;standard,synthetic

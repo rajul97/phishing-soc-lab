@@ -1,0 +1,61 @@
+record_id,timestamp,domain,reputation,age_days,source,verification,expected_findings,expected_classification,reasoning,test_labels,data_origin
+DOM-001,2026-11-02T15:00:00+00:00,microsoft.example,benign,9800,Harbourline Lab Intel (synthetic),simulated,,benign,Lab stand-in for the genuine vendor,domain;benign,synthetic
+DOM-002,2026-11-02T22:00:00+00:00,northwindbank.example,benign,7400,Harbourline Lab Intel (synthetic),simulated,,benign,Genuine lab bank,domain;benign,synthetic
+DOM-003,2026-11-03T05:00:00+00:00,parcelswift.example,benign,5100,Harbourline Lab Intel (synthetic),simulated,,benign,Genuine lab courier,domain;benign,synthetic
+DOM-004,2026-11-03T12:00:00+00:00,signflow.example,benign,3300,Harbourline Lab Intel (synthetic),simulated,,benign,Genuine lab e-signature provider,domain;benign,synthetic
+DOM-005,2026-11-03T19:00:00+00:00,payledger.example,benign,4100,Harbourline Lab Intel (synthetic),simulated,,benign,Genuine lab payroll provider,domain;benign,synthetic
+DOM-006,2026-11-04T02:00:00+00:00,harbourline.example,benign,6200,Harbourline Lab Intel (synthetic),simulated,,benign,The organisation's own domain,domain;benign,synthetic
+DOM-007,2026-11-04T09:00:00+00:00,brightpath-training.example,benign,1500,Harbourline Lab Intel (synthetic),simulated,,benign,Approved training supplier,domain;benign,synthetic
+DOM-008,2026-11-04T16:00:00+00:00,oakfield-supplies.example,benign,2100,Harbourline Lab Intel (synthetic),simulated,,benign,Approved stationery supplier,domain;benign,synthetic
+DOM-009,2026-11-04T23:00:00+00:00,cedarlegal.example,benign,2900,Harbourline Lab Intel (synthetic),simulated,,benign,Retained solicitors,domain;benign,synthetic
+DOM-010,2026-11-05T06:00:00+00:00,mailrelay.example,benign,3600,Harbourline Lab Intel (synthetic),simulated,,benign,Bulk email platform used by many genuine senders,domain;benign,synthetic
+DOM-011,2026-11-05T13:00:00+00:00,eventloop.example,benign,1900,Harbourline Lab Intel (synthetic),simulated,,benign,Conference organiser,domain;benign,synthetic
+DOM-012,2026-11-05T20:00:00+00:00,deskpilot.example,benign,1700,Harbourline Lab Intel (synthetic),simulated,,benign,Help desk software provider,domain;benign,synthetic
+DOM-013,2026-11-06T03:00:00+00:00,cloudmeter.example,benign,2500,Harbourline Lab Intel (synthetic),simulated,,benign,Cloud monitoring provider,domain;benign,synthetic
+DOM-014,2026-11-06T10:00:00+00:00,lists.example,benign,4800,Harbourline Lab Intel (synthetic),simulated,,benign,Mailing list host,domain;benign,synthetic
+DOM-015,2026-11-06T17:00:00+00:00,freshledger.example,benign,58,Harbourline Lab Intel (synthetic),simulated,DOMAIN_YOUNG,benign,Approved start-up supplier that is still young,domain;benign,synthetic
+DOM-016,2026-11-07T00:00:00+00:00,rivermead-council.example,benign,6900,Harbourline Lab Intel (synthetic),simulated,,benign,Local authority,domain;benign,synthetic
+DOM-017,2026-11-07T07:00:00+00:00,talentbridge.example,benign,1300,Harbourline Lab Intel (synthetic),simulated,,benign,Recruitment agency under contract,domain;benign,synthetic
+DOM-018,2026-11-07T14:00:00+00:00,greenline-travel.example,benign,2200,Harbourline Lab Intel (synthetic),simulated,,benign,Corporate travel agent,domain;benign,synthetic
+DOM-019,2026-11-07T21:00:00+00:00,example.com,unknown,,IANA / RFC 2606,verified,,benign,IANA reserved documentation domain,domain;benign,synthetic
+DOM-020,2026-11-08T04:00:00+00:00,example.org,unknown,,IANA / RFC 2606,verified,,benign,IANA reserved documentation domain,domain;benign,synthetic
+DOM-021,2026-11-08T11:00:00+00:00,harlowprint.example,unknown,,none,unknown,,benign,Small printer with no history: unknown is not bad,domain;benign,synthetic
+DOM-022,2026-11-08T18:00:00+00:00,willowcafe.example,unknown,,none,unknown,,benign,Local caterer with no history,domain;benign,synthetic
+DOM-023,2026-11-09T01:00:00+00:00,tidewater-plumbing.example,unknown,,none,unknown,,benign,Local trade contractor with no history,domain;benign,synthetic
+DOM-024,2026-11-09T08:00:00+00:00,northgate-dental.example,unknown,,none,unknown,,benign,Private sender with no history,domain;benign,synthetic
+DOM-025,2026-11-09T15:00:00+00:00,kestrelanalytics.example,unknown,640,Harbourline Lab Intel (synthetic),simulated,,benign,Unrated but long registered,domain;benign,synthetic
+DOM-026,2026-11-09T22:00:00+00:00,lumen-studio.example,unknown,71,Harbourline Lab Intel (synthetic),simulated,DOMAIN_YOUNG,suspicious,Unrated and under 90 days old,domain;suspicious,synthetic
+DOM-027,2026-11-10T05:00:00+00:00,quickquote-direct.example,suspicious,200,Harbourline Lab Intel (synthetic),simulated,DOMAIN_SUSPICIOUS_REPUTATION,suspicious,Repeated bulk mail complaints,domain;suspicious,synthetic
+DOM-028,2026-11-10T12:00:00+00:00,bulkblast.example,suspicious,310,Harbourline Lab Intel (synthetic),simulated,DOMAIN_SUSPICIOUS_REPUTATION,suspicious,Unsolicited marketing source,domain;suspicious,synthetic
+DOM-029,2026-11-10T19:00:00+00:00,mega-prizes.example,suspicious,120,Harbourline Lab Intel (synthetic),simulated,DOMAIN_SUSPICIOUS_REPUTATION,suspicious,Prize promotion spam,domain;suspicious,synthetic
+DOM-030,2026-11-11T02:00:00+00:00,pillmart.example,suspicious,150,Harbourline Lab Intel (synthetic),simulated,DOMAIN_SUSPICIOUS_REPUTATION,suspicious,Pharmacy spam,domain;suspicious,synthetic
+DOM-031,2026-11-11T09:00:00+00:00,rankrocket.example,suspicious,260,Harbourline Lab Intel (synthetic),simulated,DOMAIN_SUSPICIOUS_REPUTATION,suspicious,SEO spam,domain;suspicious,synthetic
+DOM-032,2026-11-11T16:00:00+00:00,docs-preview.example,unknown,12,Harbourline Lab Intel (synthetic),simulated,DOMAIN_NEW,suspicious,Unrated and registered 12 days ago,domain;suspicious,synthetic
+DOM-033,2026-11-11T23:00:00+00:00,staff-benefits-hub.example,unknown,6,Harbourline Lab Intel (synthetic),simulated,DOMAIN_NEW,suspicious,"Unrated, new, and aimed at staff",domain;suspicious,synthetic
+DOM-034,2026-11-12T06:00:00+00:00,fileportal-share.example,unknown,21,Harbourline Lab Intel (synthetic),simulated,DOMAIN_NEW,suspicious,Unrated and new file-sharing name,domain;suspicious,synthetic
+DOM-035,2026-11-12T13:00:00+00:00,voicenote-access.example,unknown,45,Harbourline Lab Intel (synthetic),simulated,DOMAIN_YOUNG,suspicious,Unrated and young,domain;suspicious,synthetic
+DOM-036,2026-11-12T20:00:00+00:00,tenant-notice-mail-center.example,unknown,,none,unknown,DOMAIN_MANY_HYPHENS,suspicious,Four security-style words chained,domain;suspicious,synthetic
+DOM-037,2026-11-13T03:00:00+00:00,get-your-account-back-now.example,unknown,3,Harbourline Lab Intel (synthetic),simulated,DOMAIN_MANY_HYPHENS;DOMAIN_NEW,suspicious,Chained words and three days old,domain;suspicious,synthetic
+DOM-038,2026-11-13T10:00:00+00:00,xk7qz9vw2pt4.example,unknown,,none,unknown,DOMAIN_RANDOM,suspicious,Machine-generated name,domain;suspicious,synthetic
+DOM-039,2026-11-13T17:00:00+00:00,qzxvbnmtrwplk.example,unknown,2,Harbourline Lab Intel (synthetic),simulated,DOMAIN_NEW;DOMAIN_RANDOM,suspicious,Machine-generated and two days old,domain;suspicious,synthetic
+DOM-040,2026-11-14T00:00:00+00:00,8f3k2m9x1c7b.example,malicious,4,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION;DOMAIN_NEW;DOMAIN_RANDOM,malicious,"Generated, new and listed",domain;malicious,synthetic
+DOM-041,2026-11-14T07:00:00+00:00,micros0ft.example,malicious,9,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION;DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,Zero replaces the letter o,domain;malicious,synthetic
+DOM-042,2026-11-14T14:00:00+00:00,rnicrosoft.example,unknown,14,Harbourline Lab Intel (synthetic),simulated,DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,rn imitates m,domain;malicious,synthetic
+DOM-043,2026-11-14T21:00:00+00:00,microsoft-verify.example,unknown,11,Harbourline Lab Intel (synthetic),simulated,DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,Brand joined to a lure word,domain;malicious,synthetic
+DOM-044,2026-11-15T04:00:00+00:00,micorsoft.example,unknown,,none,unknown,DOMAIN_LOOKALIKE,malicious,Two letters swapped,domain;malicious,synthetic
+DOM-045,2026-11-15T11:00:00+00:00,northwindbanc.example,malicious,17,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION;DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,One letter changed,domain;malicious,synthetic
+DOM-046,2026-11-15T18:00:00+00:00,northwindbank-alerts.example,unknown,5,Harbourline Lab Intel (synthetic),simulated,DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,Brand joined to a lure word,domain;malicious,synthetic
+DOM-047,2026-11-16T01:00:00+00:00,parce1swift.example,malicious,8,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION;DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,Digit one replaces l,domain;malicious,synthetic
+DOM-048,2026-11-16T08:00:00+00:00,parcelswift-redelivery.example,unknown,2,Harbourline Lab Intel (synthetic),simulated,DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,Brand joined to a lure word,domain;malicious,synthetic
+DOM-049,2026-11-16T15:00:00+00:00,signfl0w.example,unknown,19,Harbourline Lab Intel (synthetic),simulated,DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,Zero replaces o,domain;malicious,synthetic
+DOM-050,2026-11-16T22:00:00+00:00,payledqer.example,unknown,,none,unknown,DOMAIN_LOOKALIKE,malicious,q imitates g,domain;malicious,synthetic
+DOM-051,2026-11-17T05:00:00+00:00,harbour1ine.example,malicious,7,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION;DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,Imitates our own domain,domain;malicious,synthetic
+DOM-052,2026-11-17T12:00:00+00:00,harbourline-hr.example,unknown,10,Harbourline Lab Intel (synthetic),simulated,DOMAIN_LOOKALIKE;DOMAIN_NEW,malicious,Imitates our HR team,domain;malicious,synthetic
+DOM-053,2026-11-17T19:00:00+00:00,xn--micrsoft-qbh.example,unknown,,none,unknown,DOMAIN_HOMOGRAPH,malicious,Cyrillic o in the brand name,domain;malicious,synthetic
+DOM-054,2026-11-18T02:00:00+00:00,xn--pyledger-16g.example,unknown,13,Harbourline Lab Intel (synthetic),simulated,DOMAIN_HOMOGRAPH;DOMAIN_NEW,malicious,Cyrillic a in the brand name,domain;malicious,synthetic
+DOM-055,2026-11-18T09:00:00+00:00,secure-docs-login.example,malicious,16,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION;DOMAIN_NEW,malicious,Listed credential phishing host,domain;malicious,synthetic
+DOM-056,2026-11-18T16:00:00+00:00,invoice-gateway.example,malicious,33,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION;DOMAIN_YOUNG,malicious,Listed malware delivery host,domain;malicious,synthetic
+DOM-057,2026-11-18T23:00:00+00:00,mailbox-quota.example,malicious,6,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION;DOMAIN_NEW,malicious,Listed credential phishing host,domain;malicious,synthetic
+DOM-058,2026-11-19T06:00:00+00:00,crypto-doubler.example,malicious,28,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION;DOMAIN_NEW,malicious,Listed investment fraud host,domain;malicious,synthetic
+DOM-059,2026-11-19T13:00:00+00:00,aged-hijack.example,malicious,2400,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION,malicious,Old genuine site that was compromised,domain;malicious,synthetic
+DOM-060,2026-11-19T20:00:00+00:00,update-center.example,malicious,,Harbourline Lab Intel (synthetic),simulated,DOMAIN_BAD_REPUTATION,malicious,Listed; registration date not available,domain;malicious,synthetic

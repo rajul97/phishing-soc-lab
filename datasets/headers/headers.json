@@ -1,0 +1,698 @@
+[
+ {
+  "record_id": "HDR-001",
+  "timestamp": "2026-11-02T15:00:00+00:00",
+  "raw_headers": "Return-Path: <noreply@microsoft.example>\nReceived: from mail.microsoft.example (mail.microsoft.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab90037978; Mon, 02 Nov 2026 15:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=microsoft.example; dkim=pass header.d=microsoft.example; dmarc=pass header.from=microsoft.example\nFrom: noreply@microsoft.example\nTo: j.mercer@harbourline.example\nSubject: Your monthly summary\nDate: Mon, 02 Nov 2026 15:00:00 +0000\nMessage-ID: <271980271035147@microsoft.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Fully authenticated vendor mail",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-002",
+  "timestamp": "2026-11-02T22:00:00+00:00",
+  "raw_headers": "Return-Path: <service@northwindbank.example>\nReceived: from mail.northwindbank.example (mail.northwindbank.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab35109202; Mon, 02 Nov 2026 22:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=northwindbank.example; dkim=pass header.d=northwindbank.example; dmarc=pass header.from=northwindbank.example\nFrom: \"Northwind Bank\" <service@northwindbank.example>\nTo: j.mercer@harbourline.example\nSubject: Statement ready\nDate: Mon, 02 Nov 2026 22:00:00 +0000\nMessage-ID: <242425604241859@northwindbank.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Authenticated bank mail",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-003",
+  "timestamp": "2026-11-03T05:00:00+00:00",
+  "raw_headers": "Return-Path: <it@harbourline.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab74473737; Tue, 03 Nov 2026 05:00:00 +0000\nReceived: from client.internal by mail.harbourline.example with ESMTPSA; Tue, 03 Nov 2026 04:58:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harbourline.example; dkim=pass header.d=harbourline.example; dmarc=pass header.from=harbourline.example\nFrom: it@harbourline.example\nTo: j.mercer@harbourline.example\nSubject: Patch window\nDate: Tue, 03 Nov 2026 05:00:00 +0000\nMessage-ID: <23212571319608@harbourline.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Internal mail with two hops in order",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-004",
+  "timestamp": "2026-11-03T12:00:00+00:00",
+  "raw_headers": "Return-Path: <notify@deskpilot.example>\nReceived: from mail.deskpilot.example (mail.deskpilot.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab26930545; Tue, 03 Nov 2026 12:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=deskpilot.example; dkim=pass header.d=deskpilot.example; dmarc=pass header.from=deskpilot.example\nFrom: notify@deskpilot.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Tue, 03 Nov 2026 12:00:00 +0000\nReply-To: t-91@support.deskpilot.example\nMessage-ID: <90272149869322@deskpilot.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Reply-To on a subdomain of the same organisation",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-005",
+  "timestamp": "2026-11-03T19:00:00+00:00",
+  "raw_headers": "Return-Path: <b@bounce.oakfield-supplies.example>\nReceived: from mail.oakfield-supplies.example (mail.oakfield-supplies.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab27660648; Tue, 03 Nov 2026 19:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=bounce.oakfield-supplies.example; dkim=pass header.d=oakfield-supplies.example; dmarc=pass header.from=oakfield-supplies.example\nFrom: orders@oakfield-supplies.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Tue, 03 Nov 2026 19:00:00 +0000\nMessage-ID: <255567272481282@oakfield-supplies.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Bounce subdomain belongs to the sender",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-006",
+  "timestamp": "2026-11-04T02:00:00+00:00",
+  "raw_headers": "Return-Path: <info@willowcafe.example>\nReceived: from mail.willowcafe.example (mail.willowcafe.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab86982904; Wed, 04 Nov 2026 02:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=willowcafe.example; dkim=pass header.d=willowcafe.example; dmarc=pass header.from=willowcafe.example\nFrom: =?utf-8?q?Caf=C3=A9_Willow?= <info@willowcafe.example>\nTo: j.mercer@harbourline.example\nSubject: =?utf-8?b?TWVuw7wgZsO8ciBNb250YWc=?=\nDate: Wed, 04 Nov 2026 02:00:00 +0000\nMessage-ID: <184686366490088@willowcafe.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Encoded subject and name decode normally",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-007",
+  "timestamp": "2026-11-04T09:00:00+00:00",
+  "raw_headers": "Return-Path: <hello@talentbridge.example>\nReceived: from mail.talentbridge.example (mail.talentbridge.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab83502074; Wed, 04 Nov 2026 09:00:00 +0000\nReceived: from client.internal by mail.talentbridge.example with ESMTPSA; Wed, 04 Nov 2026 09:03:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=talentbridge.example; dkim=pass header.d=talentbridge.example; dmarc=pass header.from=talentbridge.example\nFrom: hello@talentbridge.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Wed, 04 Nov 2026 09:00:00 +0000\nMessage-ID: <134380624790880@talentbridge.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Clock differs by three minutes only",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-008",
+  "timestamp": "2026-11-04T16:00:00+00:00",
+  "raw_headers": "Return-Path: <matters@cedarlegal.example>\nReceived: from mail.cedarlegal.example (mail.cedarlegal.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab35129604; Wed, 04 Nov 2026 16:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=cedarlegal.example; dkim=pass header.d=cedarlegal.example; dmarc=pass header.from=cedarlegal.example\nFrom: matters@cedarlegal.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Wed, 04 Nov 2026 14:00:00 +0000\nMessage-ID: <235165147015828@cedarlegal.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Date header is two hours early, within tolerance",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-009",
+  "timestamp": "2026-11-04T23:00:00+00:00",
+  "raw_headers": "Return-Path: <b1@mailrelay.example>\nReceived: from mail.eventloop.example (mail.eventloop.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab607141; Wed, 04 Nov 2026 23:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=mailrelay.example; dkim=pass header.d=eventloop.example; dmarc=pass header.from=eventloop.example\nFrom: news@eventloop.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Wed, 04 Nov 2026 23:00:00 +0000\nMessage-ID: <115494159750135@eventloop.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "RETURN_PATH_MISMATCH"
+  ],
+  "expected_classification": "benign",
+  "reasoning": "Bulk platform handles bounces; DMARC passes through DKIM",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-010",
+  "timestamp": "2026-11-05T06:00:00+00:00",
+  "raw_headers": "Return-Path: <updates@parcelswift.example>\nReceived: from mail.parcelswift.example (mail.parcelswift.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab87556418; Thu, 05 Nov 2026 06:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=parcelswift.example; dkim=pass header.d=parcelswift.example; dmarc=pass header.from=parcelswift.example\nFrom: updates@parcelswift.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Thu, 05 Nov 2026 06:00:00 +0000\nMessage-ID: <12520650004663@mail.parcelswift.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Message-ID created by the signing domain",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-011",
+  "timestamp": "2026-11-05T13:00:00+00:00",
+  "raw_headers": "Return-Path: <info@tidewater-plumbing.example>\nReceived: from mail.tidewater-plumbing.example (mail.tidewater-plumbing.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab99437530; Thu, 05 Nov 2026 13:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=tidewater-plumbing.example; dkim=pass header.d=tidewater-plumbing.example; dmarc=none header.from=tidewater-plumbing.example\nFrom: info@tidewater-plumbing.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Thu, 05 Nov 2026 13:00:00 +0000\nMessage-ID: <144721299791071@tidewater-plumbing.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DMARC_NONE"
+  ],
+  "expected_classification": "benign",
+  "reasoning": "Small sender with SPF and DKIM but no DMARC",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-012",
+  "timestamp": "2026-11-05T20:00:00+00:00",
+  "raw_headers": "Return-Path: <orders@harlowprint.example>\nReceived: from mail.harlowprint.example (mail.harlowprint.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab63632951; Thu, 05 Nov 2026 20:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harlowprint.example; dkim=none; dmarc=none header.from=harlowprint.example\nFrom: orders@harlowprint.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Thu, 05 Nov 2026 20:00:00 +0000\nMessage-ID: <118285914429882@harlowprint.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_NONE"
+  ],
+  "expected_classification": "benign",
+  "reasoning": "Small sender with SPF only",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-013",
+  "timestamp": "2026-11-06T03:00:00+00:00",
+  "raw_headers": "Return-Path: <courses@brightpath-training.example>\nReceived: from mail.brightpath-training.example (mail.brightpath-training.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab33079310; Fri, 06 Nov 2026 03:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=brightpath-training.example; dkim=pass header.d=brightpath-training.example; dmarc=pass header.from=brightpath-training.example\nFrom: \"BrightPath Training and Professional Development Team\" <courses@brightpath-training.example>\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Fri, 06 Nov 2026 03:00:00 +0000\nMessage-ID: <114973319125434@brightpath-training.example>\nMIME-Version: 1.0",
+  "expected_findings": [],
+  "expected_classification": "benign",
+  "reasoning": "Long display name",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-014",
+  "timestamp": "2026-11-06T10:00:00+00:00",
+  "raw_headers": "Return-Path: <sec-bounces@lists.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab1222725; Fri, 06 Nov 2026 10:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=lists.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: dana@kestrelanalytics.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Fri, 06 Nov 2026 10:00:00 +0000\nMessage-ID: <157632866245517@kestrelanalytics.example>\nList-Id: <sec.lists.example>\nPrecedence: list\nMIME-Version: 1.0",
+  "expected_findings": [
+   "RETURN_PATH_MISMATCH"
+  ],
+  "expected_classification": "benign",
+  "reasoning": "Mailing list post that still passes",
+  "test_labels": "header;benign",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-015",
+  "timestamp": "2026-11-06T17:00:00+00:00",
+  "raw_headers": "Return-Path: <office@northgate-dental.example>\nReceived: from mail.northgate-dental.example (mail.northgate-dental.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab39227208; Fri, 06 Nov 2026 17:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=northgate-dental.example; dkim=pass header.d=northgate-dental.example; dmarc=pass header.from=northgate-dental.example\nFrom: office@northgate-dental.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Fri, 06 Nov 2026 17:00:00 +0000\nMessage-ID: <280037865229994@northgate-dental.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "SPF_SOFTFAIL"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Sender forgot to authorise a new server",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-016",
+  "timestamp": "2026-11-07T00:00:00+00:00",
+  "raw_headers": "Return-Path: <info@willowcafe.example>\nReceived: from mail.willowcafe.example (mail.willowcafe.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab75153604; Sat, 07 Nov 2026 00:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=none smtp.mailfrom=willowcafe.example; dkim=none; dmarc=none header.from=willowcafe.example\nFrom: info@willowcafe.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sat, 07 Nov 2026 00:00:00 +0000\nMessage-ID: <4899245342234@willowcafe.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_NONE",
+   "SPF_NONE"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "No email authentication at all",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-017",
+  "timestamp": "2026-11-07T07:00:00+00:00",
+  "raw_headers": "Return-Path: <info@lumen-studio.example>\nReceived: from mail.lumen-studio.example (mail.lumen-studio.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab80139658; Sat, 07 Nov 2026 07:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=neutral smtp.mailfrom=lumen-studio.example; dkim=pass header.d=lumen-studio.example; dmarc=pass header.from=lumen-studio.example\nFrom: info@lumen-studio.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sat, 07 Nov 2026 07:00:00 +0000\nMessage-ID: <134614459519341@lumen-studio.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "SPF_NONE"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Neutral SPF proves nothing",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-018",
+  "timestamp": "2026-11-07T14:00:00+00:00",
+  "raw_headers": "Return-Path: <hello@lumen-studio.example>\nReceived: from mail.lumen-studio.example (mail.lumen-studio.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab64444939; Sat, 07 Nov 2026 14:00:00 +0000\nFrom: hello@lumen-studio.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sat, 07 Nov 2026 14:00:00 +0000\nMessage-ID: <189023262621707@lumen-studio.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "AUTH_MISSING"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "The gateway added no result",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-019",
+  "timestamp": "2026-11-07T21:00:00+00:00",
+  "raw_headers": "Return-Path: <press@rivermead-council.example>\nReceived: from mail.rivermead-council.example (mail.rivermead-council.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab38635154; Sat, 07 Nov 2026 21:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=rivermead-council.example; dkim=fail header.d=rivermead-council.example; dmarc=pass header.from=rivermead-council.example\nFrom: press@rivermead-council.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sat, 07 Nov 2026 21:00:00 +0000\nMessage-ID: <271477621099031@rivermead-council.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_FAIL"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Signature broken in transit",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-020",
+  "timestamp": "2026-11-08T04:00:00+00:00",
+  "raw_headers": "Return-Path: <scan@kestrelanalytics.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab15436789; Sun, 08 Nov 2026 04:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: scan@kestrelanalytics.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sun, 08 Nov 2026 04:00:00 +0000\nMIME-Version: 1.0",
+  "expected_findings": [
+   "MESSAGE_ID_MISSING"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "No Message-ID",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-021",
+  "timestamp": "2026-11-08T11:00:00+00:00",
+  "raw_headers": "Return-Path: <scan@kestrelanalytics.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab94212184; Sun, 08 Nov 2026 11:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: scan@kestrelanalytics.example\nTo: j.mercer@harbourline.example\nSubject: Scan\nDate: Sun, 08 Nov 2026 11:00:00 +0000\nMessage-ID: <247029944018696@phpmailer.invalid>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "MESSAGE_ID_MISMATCH"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Message-ID from an unrelated domain",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-022",
+  "timestamp": "2026-11-08T18:00:00+00:00",
+  "raw_headers": "Return-Path: <info@harlowprint.example>\nReceived: from mail.harlowprint.example (mail.harlowprint.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab4156829; Sun, 08 Nov 2026 18:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harlowprint.example; dkim=pass header.d=harlowprint.example; dmarc=pass header.from=harlowprint.example\nFrom: info@harlowprint.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Fri, 30 Oct 2026 18:00:00 +0000\nMessage-ID: <225086513134575@harlowprint.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DATE_ANOMALY"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Dated nine days early",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-023",
+  "timestamp": "2026-11-09T01:00:00+00:00",
+  "raw_headers": "Return-Path: <info@harlowprint.example>\nReceived: from mail.harlowprint.example (mail.harlowprint.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab44579240; Mon, 09 Nov 2026 01:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harlowprint.example; dkim=pass header.d=harlowprint.example; dmarc=pass header.from=harlowprint.example\nFrom: info@harlowprint.example\nTo: j.mercer@harbourline.example\nSubject: Future\nDate: Wed, 11 Nov 2026 01:00:00 +0000\nMessage-ID: <29864285671772@harlowprint.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DATE_ANOMALY"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Dated two days in the future",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-024",
+  "timestamp": "2026-11-09T08:00:00+00:00",
+  "raw_headers": "Return-Path: <ops@kestrelanalytics.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab47440531; Mon, 09 Nov 2026 08:00:00 +0000\nReceived: from client.internal by mail.kestrelanalytics.example with ESMTPSA; Mon, 09 Nov 2026 10:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: ops@kestrelanalytics.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Mon, 09 Nov 2026 08:00:00 +0000\nMessage-ID: <204427827248096@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "RECEIVED_ORDER_ANOMALY"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Earlier hop is stamped two hours later",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-025",
+  "timestamp": "2026-11-09T15:00:00+00:00",
+  "raw_headers": "Return-Path: <ops@kestrelanalytics.example>\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: ops@kestrelanalytics.example\nTo: j.mercer@harbourline.example\nSubject: No route\nDate: Mon, 09 Nov 2026 15:00:00 +0000\nMessage-ID: <147303918758781@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "RECEIVED_MISSING"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Route removed",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-026",
+  "timestamp": "2026-11-09T22:00:00+00:00",
+  "raw_headers": "Return-Path: <ops@kestrelanalytics.example>\nReceived: from localhost (localhost [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab47440531; Mon, 09 Nov 2026 22:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: ops@kestrelanalytics.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Mon, 09 Nov 2026 22:00:00 +0000\nMessage-ID: <59250213679706@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "SUSPICIOUS_HELO"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Server calls itself localhost",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-027",
+  "timestamp": "2026-11-10T05:00:00+00:00",
+  "raw_headers": "Return-Path: <ops@kestrelanalytics.example>\nReceived: from DESKTOP-7F2K (DESKTOP-7F2K [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab658461; Tue, 10 Nov 2026 05:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: ops@kestrelanalytics.example\nTo: j.mercer@harbourline.example\nSubject: WS\nDate: Tue, 10 Nov 2026 05:00:00 +0000\nMessage-ID: <1869301927171@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "SUSPICIOUS_HELO"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Server calls itself by a workstation name",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-028",
+  "timestamp": "2026-11-10T12:00:00+00:00",
+  "raw_headers": "Return-Path: <ops@kestrelanalytics.example>\nReceived: from 203.0.113.150 (203.0.113.150 [203.0.113.150]) by mx.harbourline.example with ESMTPS id lab5008; Tue, 10 Nov 2026 12:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: ops@kestrelanalytics.example\nTo: j.mercer@harbourline.example\nSubject: IP\nDate: Tue, 10 Nov 2026 12:00:00 +0000\nMessage-ID: <49165349004729@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "SUSPICIOUS_HELO"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Server gives an IP address as its name",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-029",
+  "timestamp": "2026-11-10T19:00:00+00:00",
+  "raw_headers": "Return-Path: <accounts@harlowprint.example>\nReceived: from mail.harlowprint.example (mail.harlowprint.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab25663818; Tue, 10 Nov 2026 19:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harlowprint.example; dkim=pass header.d=harlowprint.example; dmarc=pass header.from=harlowprint.example\nFrom: accounts@harlowprint.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Tue, 10 Nov 2026 19:00:00 +0000\nReply-To: harlow.print@freemail.example\nMessage-ID: <35046647480597@harlowprint.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "REPLY_TO_MISMATCH"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Replies go to webmail",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-030",
+  "timestamp": "2026-11-11T02:00:00+00:00",
+  "raw_headers": "Return-Path: <b@lists.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab31439340; Wed, 11 Nov 2026 02:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=lists.example; dkim=pass header.d=lists.example; dmarc=fail header.from=kestrelanalytics.example\nFrom: dana@kestrelanalytics.example\nTo: j.mercer@harbourline.example\nSubject: List digest\nDate: Wed, 11 Nov 2026 02:00:00 +0000\nMessage-ID: <235519197934265@kestrelanalytics.example>\nList-Id: <ops.lists.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DMARC_FAIL",
+   "RETURN_PATH_MISMATCH",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Mailing list broke authentication",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-031",
+  "timestamp": "2026-11-11T09:00:00+00:00",
+  "raw_headers": "Return-Path: <hello@talentbridge.example>\nReceived: from mail.talentbridge.example (mail.talentbridge.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab73751557; Wed, 11 Nov 2026 09:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=talentbridge.example; dkim=pass header.d=talentbridge.example; dmarc=pass header.from=talentbridge.example\nFrom: hello@talentbridge.example\nTo: j.mercer@harbourline.example\nSubject: Fwd\nDate: Wed, 11 Nov 2026 09:00:00 +0000\nMessage-ID: <87844126231645@talentbridge.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "SPF_FAIL"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Forwarded mail: SPF fails while DKIM still protects it",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-032",
+  "timestamp": "2026-11-11T16:00:00+00:00",
+  "raw_headers": "Return-Path: <hello@lumen-studio.example>\nReceived: from mail.lumen-studio.example (mail.lumen-studio.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab30729910; Wed, 11 Nov 2026 16:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=permerror smtp.mailfrom=lumen-studio.example; dkim=pass header.d=lumen-studio.example; dmarc=pass header.from=lumen-studio.example\nFrom: hello@lumen-studio.example\nTo: j.mercer@harbourline.example\nSubject: Record\nDate: Wed, 11 Nov 2026 16:00:00 +0000\nMessage-ID: <45361504580463@lumen-studio.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "SPF_FAIL"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Broken SPF record",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-033",
+  "timestamp": "2026-11-11T23:00:00+00:00",
+  "raw_headers": "Return-Path: <info@tidewater-plumbing.example>\nReceived: from mail.tidewater-plumbing.example (mail.tidewater-plumbing.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab41069139; Wed, 11 Nov 2026 23:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=tidewater-plumbing.example; dkim=none; dmarc=none header.from=tidewater-plumbing.example\nFrom: info@tidewater-plumbing.example\nTo: j.mercer@harbourline.example\nSubject: Quote\nDate: Wed, 11 Nov 2026 23:00:00 +0000\nMessage-ID: <248427826526543@tidewater-plumbing.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_NONE",
+   "SPF_SOFTFAIL"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Weak set-up at a small company",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-034",
+  "timestamp": "2026-11-12T06:00:00+00:00",
+  "raw_headers": "Received: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab56174113; Thu, 12 Nov 2026 06:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: Accounts Payable\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Thu, 12 Nov 2026 06:00:00 +0000\nMessage-ID: <18724058966814@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "FROM_MALFORMED"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "From has a name only",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-035",
+  "timestamp": "2026-11-12T13:00:00+00:00",
+  "raw_headers": "Return-Path: <info@lumen-studio.example>\nReceived: from mail.lumen-studio.example (mail.lumen-studio.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab62984787; Thu, 12 Nov 2026 13:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=lumen-studio.example; dkim=pass header.d=lumen-studio.example; dmarc=pass header.from=lumen-studio.example\nAuthentication-Results: mx.unknown-relay.example; spf=pass; dkim=pass; dmarc=pass\nFrom: info@lumen-studio.example\nTo: j.mercer@harbourline.example\nSubject: Two results\nDate: Thu, 12 Nov 2026 13:00:00 +0000\nMessage-ID: <206104389716048@lumen-studio.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "UNTRUSTED_AUTH_RESULTS"
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "A second result was added by an outside server",
+  "test_labels": "header;suspicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-036",
+  "timestamp": "2026-11-12T20:00:00+00:00",
+  "raw_headers": "Return-Path: <security@microsoft.example>\nReceived: from mail.microsoft.example (mail.microsoft.example [203.0.113.66]) by mx.harbourline.example with ESMTPS id lab23093190; Thu, 12 Nov 2026 20:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=microsoft.example; dkim=none; dmarc=fail header.from=microsoft.example\nFrom: security@microsoft.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Thu, 12 Nov 2026 20:00:00 +0000\nMessage-ID: <280781461848991@microsoft.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Exact-domain spoof of the vendor",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-037",
+  "timestamp": "2026-11-13T03:00:00+00:00",
+  "raw_headers": "Return-Path: <service@northwindbank.example>\nReceived: from mail.northwindbank.example (mail.northwindbank.example [203.0.113.45]) by mx.harbourline.example with ESMTPS id lab88403168; Fri, 13 Nov 2026 03:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=northwindbank.example; dkim=fail header.d=northwindbank.example; dmarc=fail header.from=northwindbank.example\nFrom: service@northwindbank.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Fri, 13 Nov 2026 03:00:00 +0000\nMessage-ID: <28947595336062@northwindbank.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_FAIL",
+   "DMARC_FAIL",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Spoof with a forged signature",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-038",
+  "timestamp": "2026-11-13T10:00:00+00:00",
+  "raw_headers": "Return-Path: <m.adeyemi@harbourline.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.213]) by mx.harbourline.example with ESMTPS id lab11702505; Fri, 13 Nov 2026 10:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=harbourline.example; dkim=none; dmarc=fail header.from=harbourline.example\nFrom: m.adeyemi@harbourline.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Fri, 13 Nov 2026 10:00:00 +0000\nReply-To: harbourline.payments@freemail.example\nMessage-ID: <180062110501300@harbourline.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "REPLY_TO_MISMATCH",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Internal spoof with diverted replies",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-039",
+  "timestamp": "2026-11-13T17:00:00+00:00",
+  "raw_headers": "Return-Path: <bounce@kestrelanalytics.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab28578029; Fri, 13 Nov 2026 17:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=kestrelanalytics.example; dkim=none; dmarc=fail header.from=harbourline.example\nFrom: hr@harbourline.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Fri, 13 Nov 2026 17:00:00 +0000\nMessage-ID: <22324046042137@harbourline.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "RETURN_PATH_MISMATCH",
+   "SPF_SOFTFAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Envelope and visible sender differ",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-040",
+  "timestamp": "2026-11-14T00:00:00+00:00",
+  "raw_headers": "Return-Path: <x@secure-docs-login.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab20213729; Sat, 14 Nov 2026 00:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=secure-docs-login.example; dkim=none; dmarc=fail header.from=harbourline.example\nFrom: ceo@harbourline.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sat, 14 Nov 2026 00:00:00 +0000\nMessage-ID: <270644034659370@harbourline.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "RETURN_PATH_MISMATCH"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "SPF passes for the attacker's domain but is not aligned",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-041",
+  "timestamp": "2026-11-14T07:00:00+00:00",
+  "raw_headers": "Return-Path: <security@microsoft.example>\nReceived: from mail.microsoft.example (mail.microsoft.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab67058812; Sat, 14 Nov 2026 07:00:00 +0000\nAuthentication-Results: mx.attacker.invalid; spf=pass; dkim=pass; dmarc=pass\nFrom: security@microsoft.example\nTo: j.mercer@harbourline.example\nSubject: Forged pass\nDate: Sat, 14 Nov 2026 07:00:00 +0000\nMessage-ID: <204437369553928@microsoft.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "AUTH_MISSING",
+   "UNTRUSTED_AUTH_RESULTS"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Attacker supplies their own pass results",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-042",
+  "timestamp": "2026-11-14T14:00:00+00:00",
+  "raw_headers": "Return-Path: <it@harbourline.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab80870868; Sat, 14 Nov 2026 14:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=harbourline.example; dkim=none; dmarc=fail header.from=harbourline.example\nFrom: IT <it@harbourline.example>, x@secure-docs-login.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sat, 14 Nov 2026 14:00:00 +0000\nMessage-ID: <231591622385161@harbourline.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "MULTIPLE_FROM",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Two From addresses in one header",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-043",
+  "timestamp": "2026-11-14T21:00:00+00:00",
+  "raw_headers": "Return-Path: <it@harbourline.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab710935; Sat, 14 Nov 2026 21:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harbourline.example; dkim=pass header.d=harbourline.example; dmarc=pass header.from=harbourline.example\nFrom: it@harbourline.example\nFrom: x@secure-docs-login.example\nTo: j.mercer@harbourline.example\nSubject: Two headers\nDate: Sat, 14 Nov 2026 21:00:00 +0000\nMessage-ID: <204489619896432@harbourline.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "MULTIPLE_FROM"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Two separate From headers",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-044",
+  "timestamp": "2026-11-15T04:00:00+00:00",
+  "raw_headers": "Return-Path: <updates@parcelswift.example>\nReceived: from user (user [203.0.113.121]) by mx.harbourline.example with ESMTPS id lab87556418; Sun, 15 Nov 2026 04:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=parcelswift.example; dkim=none; dmarc=fail header.from=parcelswift.example\nFrom: updates@parcelswift.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sun, 15 Nov 2026 04:00:00 +0000\nMessage-ID: <228554627238890@parcelswift.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "SPF_FAIL",
+   "SUSPICIOUS_HELO"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Spoof from a home computer",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-045",
+  "timestamp": "2026-11-15T11:00:00+00:00",
+  "raw_headers": "Return-Path: <envelopes@signflow.example>\nReceived: from mail.signflow.example (mail.signflow.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab22176374; Sun, 15 Nov 2026 11:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=signflow.example; dkim=none; dmarc=fail header.from=signflow.example\nFrom: envelopes@signflow.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sun, 15 Nov 2026 11:00:00 +0000\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "MESSAGE_ID_MISSING",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Mass-mailer script",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-046",
+  "timestamp": "2026-11-15T18:00:00+00:00",
+  "raw_headers": "Return-Path: <payroll@payledger.example>\nReceived: from mail.payledger.example (mail.payledger.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab14050915; Sun, 15 Nov 2026 18:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=payledger.example; dkim=none; dmarc=fail header.from=payledger.example\nFrom: payroll@payledger.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Sun, 15 Nov 2026 18:00:00 +0000\nMessage-ID: <145528085655619@localhost.localdomain>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "MESSAGE_ID_MISMATCH",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Script leaves its own Message-ID",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-047",
+  "timestamp": "2026-11-16T01:00:00+00:00",
+  "raw_headers": "Return-Path: <service@northwindbank.example>\nReceived: from mail.northwindbank.example (mail.northwindbank.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab94071536; Mon, 16 Nov 2026 01:00:00 +0000\nReceived: from client.internal by mail.northwindbank.example with ESMTPSA; Mon, 16 Nov 2026 06:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=northwindbank.example; dkim=none; dmarc=fail header.from=northwindbank.example\nFrom: service@northwindbank.example\nTo: j.mercer@harbourline.example\nSubject: Hop\nDate: Mon, 16 Nov 2026 01:00:00 +0000\nMessage-ID: <22680955736729@northwindbank.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "RECEIVED_ORDER_ANOMALY",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Forged earlier hop",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-048",
+  "timestamp": "2026-11-16T08:00:00+00:00",
+  "raw_headers": "Return-Path: <billing@cedarlegal.example>\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=cedarlegal.example; dkim=none; dmarc=fail header.from=cedarlegal.example\nFrom: billing@cedarlegal.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Mon, 16 Nov 2026 08:00:00 +0000\nMessage-ID: <70500051189070@cedarlegal.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "RECEIVED_MISSING",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Spoof with the route removed",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-049",
+  "timestamp": "2026-11-16T15:00:00+00:00",
+  "raw_headers": "Return-Path: <orders@oakfield-supplies.example>\nReceived: from mail.oakfield-supplies.example (mail.oakfield-supplies.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab27660648; Mon, 16 Nov 2026 15:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=oakfield-supplies.example; dkim=none; dmarc=fail header.from=oakfield-supplies.example\nFrom: orders@oakfield-supplies.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Mon, 09 Nov 2026 13:00:00 +0000\nMessage-ID: <16156863453101@oakfield-supplies.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DATE_ANOMALY",
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Spoof dated a week early",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-050",
+  "timestamp": "2026-11-16T22:00:00+00:00",
+  "raw_headers": "Return-Path: <p.raman@harbourline.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab95170434; Mon, 16 Nov 2026 22:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=none smtp.mailfrom=harbourline.example; dkim=none; dmarc=fail header.from=harbourline.example\nFrom: p.raman@harbourline.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Mon, 16 Nov 2026 22:00:00 +0000\nReply-To: p.raman@webmail.example\nMessage-ID: <70257936056344@harbourline.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "REPLY_TO_MISMATCH",
+   "SPF_NONE"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "No SPF, failed DMARC, diverted replies",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-051",
+  "timestamp": "2026-11-17T05:00:00+00:00",
+  "raw_headers": "Return-Path: <ap@oakfield-supplies.example>\nReceived: from mail.oakfield-supplies.example (mail.oakfield-supplies.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab69532497; Tue, 17 Nov 2026 05:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=oakfield-supplies.example; dkim=pass header.d=oakfield-supplies.example; dmarc=pass header.from=oakfield-supplies.example\nFrom: ap@oakfield-supplies.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Tue, 17 Nov 2026 05:00:00 +0000\nReply-To: oakfield.ap@freemail.example\nMessage-ID: <236253241770084@mailer.invalid>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "MESSAGE_ID_MISMATCH",
+   "REPLY_TO_MISMATCH"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Compromised account: authentication passes but replies are diverted",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-052",
+  "timestamp": "2026-11-17T12:00:00+00:00",
+  "raw_headers": "Return-Path: <help@secure-docs-login.example>\nReceived: from localhost (localhost [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab7321854; Tue, 17 Nov 2026 12:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=secure-docs-login.example; dkim=pass header.d=secure-docs-login.example; dmarc=pass header.from=secure-docs-login.example\nFrom: help@secure-docs-login.example\nTo: j.mercer@harbourline.example\nSubject: Hello\nDate: Tue, 17 Nov 2026 12:00:00 +0000\nReply-To: m365.helpdesk@webmail.example\nMIME-Version: 1.0",
+  "expected_findings": [
+   "MESSAGE_ID_MISSING",
+   "REPLY_TO_MISMATCH",
+   "SUSPICIOUS_HELO"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Attacker's own domain passes SPF and DKIM",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-053",
+  "timestamp": "2026-11-17T19:00:00+00:00",
+  "raw_headers": "Return-Path: <x1@aged-hijack.example>\nReceived: from mail.microsoft.example (mail.microsoft.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab13178898; Tue, 17 Nov 2026 19:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=aged-hijack.example; dkim=fail header.d=microsoft.example; dmarc=fail header.from=microsoft.example\nFrom: security@microsoft.example\nTo: j.mercer@harbourline.example\nSubject: All differ\nDate: Tue, 17 Nov 2026 19:00:00 +0000\nReply-To: m365.helpdesk@webmail.example\nMessage-ID: <219111806918432@microsoft.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_FAIL",
+   "DMARC_FAIL",
+   "REPLY_TO_MISMATCH",
+   "RETURN_PATH_MISMATCH",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Every identity field disagrees",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-054",
+  "timestamp": "2026-11-18T02:00:00+00:00",
+  "raw_headers": "Return-Path: <security@microsoft.example>\nReceived: from mail.microsoft.example (mail.microsoft.example [IPv6:2001:db8::15]) by mx.harbourline.example with ESMTPS id lab96750126; Wed, 18 Nov 2026 02:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=microsoft.example; dkim=none; dmarc=fail header.from=microsoft.example\nFrom: security@microsoft.example\nTo: j.mercer@harbourline.example\nSubject: IPv6\nDate: Wed, 18 Nov 2026 02:00:00 +0000\nMessage-ID: <241042412438494@microsoft.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_NONE",
+   "DMARC_FAIL",
+   "SPF_FAIL"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "IPv6 delivery path",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "HDR-055",
+  "timestamp": "2026-11-18T09:00:00+00:00",
+  "raw_headers": "Return-Path: <hr@harbourline.example>\nReceived: from unknown (unknown [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab57737952; Wed, 18 Nov 2026 09:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=harbourline.example; dkim=fail header.d=harbourline.example; dmarc=fail header.from=harbourline.example\nFrom: hr@harbourline.example\nTo: j.mercer@harbourline.example\nSubject: Relay\nDate: Wed, 18 Nov 2026 09:00:00 +0000\nMessage-ID: <228929877901303@harbourline.example>\nMIME-Version: 1.0",
+  "expected_findings": [
+   "DKIM_FAIL",
+   "DMARC_FAIL",
+   "SPF_SOFTFAIL",
+   "SUSPICIOUS_HELO"
+  ],
+  "expected_classification": "malicious",
+  "reasoning": "Relay through a misconfigured host",
+  "test_labels": "header;malicious",
+  "data_origin": "synthetic"
+ }
+]

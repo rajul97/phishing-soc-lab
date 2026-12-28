@@ -1,0 +1,98 @@
+# Baseline scoring (v1). Frozen: kept so the effect of tuning stays measurable.
+version: baseline-v1
+thresholds: {phishing: 60, suspicious: 30}
+severity: {Critical: 80, High: 60, Medium: 35, Low: 15}
+corroboration:
+  min_families_for_phishing: 2     # families holding a moderate or strong finding
+  single_family_cap: 50            # score ceiling when only one family has evidence
+  single_weak_cap: 14              # score ceiling when only one weak finding exists
+  strong_pair_counts: false        # two strong findings in one family may stand in for a second family
+family_caps: {header: 30, sender: 30, url: 35, domain: 25, attachment: 40, intel: 35, content: 20}
+mitigation: {known_good_authenticated: 10}
+list_context_discount: 0           # share of points removed from checks that mailing lists break
+review_floor: false                # strong or malicious-intel evidence always reaches an analyst
+spam_override: false
+combinations: []
+points:
+  # header
+  SPF_FAIL: 14
+  SPF_SOFTFAIL: 6
+  SPF_NONE: 4
+  DKIM_FAIL: 8
+  DKIM_NONE: 3
+  DMARC_FAIL: 14
+  DMARC_NONE: 2
+  AUTH_MISSING: 6
+  UNTRUSTED_AUTH_RESULTS: 14
+  RETURN_PATH_MISMATCH: 4
+  MESSAGE_ID_MISSING: 5
+  MESSAGE_ID_MISMATCH: 3
+  RECEIVED_MISSING: 5
+  RECEIVED_ORDER_ANOMALY: 5
+  DATE_ANOMALY: 5
+  SUSPICIOUS_HELO: 5
+  MULTIPLE_FROM: 16
+  FROM_MALFORMED: 8
+  # sender
+  REPLY_TO_MISMATCH: 12
+  BRAND_IMPERSONATION: 20
+  DISPLAY_ADDRESS_MISMATCH: 20
+  VIP_IMPERSONATION: 24
+  SENDER_LOOKALIKE: 24
+  SENDER_NEW_DOMAIN: 12
+  SENDER_YOUNG_DOMAIN: 5
+  SENDER_BAD_REPUTATION: 24
+  SENDER_SUSPICIOUS_REPUTATION: 12
+  SENDER_LOCAL_PATTERN: 4
+  FREEMAIL_SENDER: 3
+  # url
+  URL_IP_HOST: 16
+  URL_SHORTENER: 6
+  URL_USERINFO: 16
+  URL_BRAND_IN_HOST: 16
+  URL_LINK_TEXT_MISMATCH: 18
+  URL_DANGEROUS_SCHEME: 24
+  URL_EXECUTABLE_DOWNLOAD: 14
+  URL_CREDENTIAL_PATH: 6
+  URL_EXCESSIVE_SUBDOMAINS: 5
+  URL_NONSTANDARD_PORT: 5
+  URL_ENCODING: 5
+  URL_LONG: 3
+  URL_OPEN_REDIRECT: 6
+  URL_RECIPIENT_IN_LINK: 6
+  URL_REDIRECT_CROSS_DOMAIN: 6
+  URL_NOT_HTTPS: 3
+  # domain
+  DOMAIN_HOMOGRAPH: 24
+  DOMAIN_LOOKALIKE: 22
+  DOMAIN_NEW: 12
+  DOMAIN_YOUNG: 5
+  DOMAIN_BAD_REPUTATION: 22
+  DOMAIN_SUSPICIOUS_REPUTATION: 12
+  DOMAIN_RANDOM: 6
+  DOMAIN_MANY_HYPHENS: 4
+  # attachment
+  ATT_EXECUTABLE: 28
+  ATT_SCRIPT: 26
+  ATT_DOUBLE_EXTENSION: 24
+  ATT_RTLO: 28
+  ATT_KNOWN_BAD_HASH: 35
+  ATT_DISK_IMAGE: 18
+  ATT_HTML: 14
+  ATT_MACRO: 14
+  ATT_MIME_MISMATCH: 14
+  ATT_ENCRYPTED_ARCHIVE: 14
+  ATT_ARCHIVE: 4
+  ATT_SUSPICIOUS_NAME: 4
+  ATT_SIZE_ANOMALY: 3
+  # intel
+  INTEL_HIGH: 30
+  INTEL_MEDIUM: 18
+  INTEL_LOW: 6
+  # content
+  CONTENT_CREDENTIAL_REQUEST: 12
+  CONTENT_PAYMENT_CHANGE: 14
+  CONTENT_GIFT_CARD: 14
+  CONTENT_URGENCY: 5
+  CONTENT_THREAT: 5
+  CONTENT_SECRECY: 5

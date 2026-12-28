@@ -1,0 +1,57 @@
+record_id,timestamp,url,link_text,redirect_chain,expected_findings,expected_classification,reasoning,test_labels,data_origin
+URL-001,2026-11-02T15:00:00+00:00,https://www.microsoft.example/security,,,,benign,Genuine vendor page,url;benign,synthetic
+URL-002,2026-11-02T22:00:00+00:00,https://login.microsoft.example/signin,Sign in,,,benign,Genuine sign-in page: credential words are expected here,url;benign,synthetic
+URL-003,2026-11-03T05:00:00+00:00,https://parcelswift.example/track/PS10293,Track parcel,,,benign,Genuine courier tracking,url;benign,synthetic
+URL-004,2026-11-03T12:00:00+00:00,https://intranet.harbourline.example/policies/leave,,,,benign,Internal page,url;benign,synthetic
+URL-005,2026-11-03T19:00:00+00:00,https://brightpath-training.example/courses?id=44,View course,,,benign,Supplier page,url;benign,synthetic
+URL-006,2026-11-04T02:00:00+00:00,https://example.com/,,,,benign,Reserved documentation site,url;benign,synthetic
+URL-007,2026-11-04T09:00:00+00:00,https://docs.cloudmeter.example/v2/alerts#cpu,,,,benign,Documentation with a fragment,url;benign,synthetic
+URL-008,2026-11-04T16:00:00+00:00,https://oakfield-supplies.example:443/orders/881,,,,benign,Default port written out,url;benign,synthetic
+URL-009,2026-11-04T23:00:00+00:00,https://cedarlegal.example/,cedarlegal.example,,,benign,Link text matches the destination,url;benign,synthetic
+URL-010,2026-11-05T06:00:00+00:00,https://portal.payledger.example/payslip,portal.payledger.example,,,benign,Text matches the subdomain,url;benign,synthetic
+URL-011,2026-11-05T13:00:00+00:00,http://harlowprint.example/menu,,,URL_NOT_HTTPS,benign,Small site without TLS: weak signal only,url;benign,synthetic
+URL-012,2026-11-05T20:00:00+00:00,https://short.example/aB3x,,,URL_SHORTENER,suspicious,Destination hidden,url;suspicious,synthetic
+URL-013,2026-11-06T03:00:00+00:00,https://lnk.example/q/77,Survey,https://brightpath-training.example/survey,URL_REDIRECT_CROSS_DOMAIN;URL_SHORTENER,suspicious,Shortener with recorded benign destination,url;suspicious,synthetic
+URL-014,2026-11-06T10:00:00+00:00,https://click.mailrelay.example/c/9912,Read more,https://eventloop.example/agenda,URL_REDIRECT_CROSS_DOMAIN,suspicious,"Click tracking, common in genuine newsletters",url;suspicious,synthetic
+URL-015,2026-11-06T17:00:00+00:00,https://eventloop.example/go?next=https%3A%2F%2Fcedarlegal.example%2F,,,URL_OPEN_REDIRECT,suspicious,Forwarding parameter,url;suspicious,synthetic
+URL-016,2026-11-07T00:00:00+00:00,https://eventloop.example/go?next=https%3A%2F%2Fwww.eventloop.example%2Fhome,,,,benign,Redirect stays on the same site,url;benign,synthetic
+URL-017,2026-11-07T07:00:00+00:00,https://lumen-studio.example:8443/preview,,,URL_NONSTANDARD_PORT,suspicious,Unusual port,url;suspicious,synthetic
+URL-018,2026-11-07T14:00:00+00:00,https://a.b.c.d.kestrelanalytics.example/r,,,URL_EXCESSIVE_SUBDOMAINS,suspicious,Four subdomain levels,url;suspicious,synthetic
+URL-019,2026-11-07T21:00:00+00:00,https://willowcafe.example/menu%2520list,,,URL_ENCODING,suspicious,Double encoding,url;suspicious,synthetic
+URL-020,2026-11-08T04:00:00+00:00,https://kestrelanalytics.example/report?data=a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4,,,URL_LONG,suspicious,Very long query,url;suspicious,synthetic
+URL-021,2026-11-08T11:00:00+00:00,https://northgate-dental.example/login,,,URL_CREDENTIAL_PATH,suspicious,Sign-in page on an unknown site,url;suspicious,synthetic
+URL-022,2026-11-08T18:00:00+00:00,https://harlowprint.example/files/catalogue.zip,,,URL_EXECUTABLE_DOWNLOAD,suspicious,Archive download,url;suspicious,synthetic
+URL-023,2026-11-09T01:00:00+00:00,https://kestrelanalytics.example/u?e=j.mercer@harbourline.example,,,URL_RECIPIENT_IN_LINK,suspicious,Recipient address in link,url;suspicious,synthetic
+URL-024,2026-11-09T08:00:00+00:00,http://203.0.113.45/,,,URL_IP_HOST;URL_NOT_HTTPS,suspicious,Raw IP address,url;suspicious,synthetic
+URL-025,2026-11-09T15:00:00+00:00,https://203.0.113.90/account/verify,,,URL_CREDENTIAL_PATH;URL_IP_HOST,malicious,Raw IP with verification path,url;malicious,synthetic
+URL-026,2026-11-09T22:00:00+00:00,http://203.0.113.17:8080/office/login.html,Office sign in,,URL_CREDENTIAL_PATH;URL_IP_HOST;URL_NONSTANDARD_PORT;URL_NOT_HTTPS,malicious,"Raw IP, unusual port and sign-in page",url;malicious,synthetic
+URL-027,2026-11-10T05:00:00+00:00,http://[2001:db8::15]/update,,,URL_IP_HOST;URL_NOT_HTTPS,suspicious,IPv6 documentation address,url;suspicious,synthetic
+URL-028,2026-11-10T12:00:00+00:00,https://microsoft.example@203.0.113.60/login,,,URL_CREDENTIAL_PATH;URL_IP_HOST;URL_USERINFO,malicious,Brand placed before @,url;malicious,synthetic
+URL-029,2026-11-10T19:00:00+00:00,https://northwindbank.example@secure-docs-login.example/,,,URL_USERINFO,malicious,Brand placed before @,url;malicious,synthetic
+URL-030,2026-11-11T02:00:00+00:00,https://microsoft.example.secure-docs-login.example/signin,,,URL_BRAND_IN_HOST;URL_CREDENTIAL_PATH,malicious,Brand as subdomain,url;malicious,synthetic
+URL-031,2026-11-11T09:00:00+00:00,https://northwindbank.mailbox-quota.example/verify,,,URL_BRAND_IN_HOST;URL_CREDENTIAL_PATH,malicious,Bank as subdomain,url;malicious,synthetic
+URL-032,2026-11-11T16:00:00+00:00,https://login-parcelswift.docs-preview.example/fee,,,URL_BRAND_IN_HOST,malicious,Courier as subdomain,url;malicious,synthetic
+URL-033,2026-11-11T23:00:00+00:00,https://signflow.example.a.b.c.fileportal-share.example/doc,,,URL_BRAND_IN_HOST;URL_EXCESSIVE_SUBDOMAINS,malicious,Long deceptive host,url;malicious,synthetic
+URL-034,2026-11-12T06:00:00+00:00,https://secure-docs-login.example/m365,https://login.microsoft.example,,URL_LINK_TEXT_MISMATCH,malicious,Text shows the genuine site,url;malicious,synthetic
+URL-035,2026-11-12T13:00:00+00:00,https://mailbox-quota.example/keep-password,www.harbourline.example/webmail,,URL_CREDENTIAL_PATH;URL_LINK_TEXT_MISMATCH,malicious,Text shows our own site,url;malicious,synthetic
+URL-036,2026-11-12T20:00:00+00:00,https://click.mailrelay.example/c/1,northwindbank.example,https://northwindbanc.example/login,URL_LINK_TEXT_MISMATCH;URL_REDIRECT_CROSS_DOMAIN,malicious,Tracked link ending on a look-alike,url;malicious,synthetic
+URL-037,2026-11-13T03:00:00+00:00,https://short.example/pay,payledger.example/payslip,,URL_LINK_TEXT_MISMATCH;URL_SHORTENER,malicious,Shortener behind genuine-looking text,url;malicious,synthetic
+URL-038,2026-11-13T10:00:00+00:00,javascript:alert(1),Open,,URL_DANGEROUS_SCHEME,malicious,Script link,url;malicious,synthetic
+URL-039,2026-11-13T17:00:00+00:00,"data:text/html;base64,PGgxPkxhYjwvaDE+",View,,URL_DANGEROUS_SCHEME,malicious,Embedded page,url;malicious,synthetic
+URL-040,2026-11-14T00:00:00+00:00,file://203.0.113.4/share/a.lnk,Open share,,URL_DANGEROUS_SCHEME,malicious,Remote file share,url;malicious,synthetic
+URL-041,2026-11-14T07:00:00+00:00,https://invoice-gateway.example/dl/Invoice_889.exe,Download invoice,,URL_EXECUTABLE_DOWNLOAD,malicious,Program download,url;malicious,synthetic
+URL-042,2026-11-14T14:00:00+00:00,http://invoice-gateway.example/a/scan.js,,,URL_EXECUTABLE_DOWNLOAD;URL_NOT_HTTPS,malicious,Script download,url;malicious,synthetic
+URL-043,2026-11-14T21:00:00+00:00,https://fileportal-share.example/x/remittance.xlsm,,,URL_EXECUTABLE_DOWNLOAD,malicious,Macro workbook download,url;malicious,synthetic
+URL-044,2026-11-15T04:00:00+00:00,https://update-center.example/%68%74%74%70%73%2f/unlock,,,URL_CREDENTIAL_PATH;URL_ENCODING,malicious,Encoded path hides text,url;malicious,synthetic
+URL-045,2026-11-15T11:00:00+00:00,https://cloudmeter.example/out?url=http%3A%2F%2F203.0.113.8%2Flogin,,,URL_OPEN_REDIRECT,malicious,Genuine site forwards to a raw IP,url;malicious,synthetic
+URL-046,2026-11-15T18:00:00+00:00,https://mailbox-quota.example/login?user=p.raman@harbourline.example,,,URL_CREDENTIAL_PATH;URL_RECIPIENT_IN_LINK,malicious,Pre-filled victim address,url;malicious,synthetic
+URL-047,2026-11-16T01:00:00+00:00,https://secure-docs-login.example/#j.mercer@harbourline.example,,,URL_RECIPIENT_IN_LINK,malicious,Victim address in fragment,url;malicious,synthetic
+URL-048,2026-11-16T08:00:00+00:00,https://xk7qz9vw2pt4.example/sso/reactivate,,,URL_CREDENTIAL_PATH,malicious,Sign-in wording on a random host,url;malicious,synthetic
+URL-049,2026-11-16T15:00:00+00:00,https://aged-hijack.example/wp-content/webmail/,,,URL_CREDENTIAL_PATH,malicious,Kit on a compromised site,url;malicious,synthetic
+URL-050,2026-11-16T22:00:00+00:00,https://greenline-travel.example/itinerary/verify-email,,,URL_CREDENTIAL_PATH,suspicious,Genuine address check: weak signal only,url;suspicious,synthetic
+URL-051,2026-11-17T05:00:00+00:00,https://rivermead-council.example/council-tax/account,,,,benign,Ordinary public service page,url;benign,synthetic
+URL-052,2026-11-17T12:00:00+00:00,https://talentbridge.example/jobs?ref=https,,,,benign,Parameter is not a URL,url;benign,synthetic
+URL-053,2026-11-17T19:00:00+00:00,mailto:help@harbourline.example,Email us,,,benign,Mail link,url;benign,synthetic
+URL-054,2026-11-18T02:00:00+00:00,https://signflow.example/envelope/7781,Review document,,,benign,Genuine e-signature request,url;benign,synthetic
+URL-055,2026-11-18T09:00:00+00:00,https://deskpilot.example/t/4410,Ticket 4410,,,benign,Text without a domain is not a mismatch,url;benign,synthetic
+URL-056,2026-11-18T16:00:00+00:00,https://cloudmeter.example/status,https://www.cloudmeter.example,,,benign,"Same organisation, different subdomain",url;benign,synthetic

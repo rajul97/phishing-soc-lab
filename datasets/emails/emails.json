@@ -1,0 +1,1556 @@
+[
+ {
+  "record_id": "EML-001",
+  "timestamp": "2026-11-02T15:47:00+00:00",
+  "split": "dev",
+  "scenario": "signature_request",
+  "raw_headers": "Return-Path: <sign@signfl0w.example>\nReceived: from mail.signfl0w.example (mail.signfl0w.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab65367930; Mon, 02 Nov 2026 15:47:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=signfl0w.example; dkim=pass header.d=signfl0w.example; dmarc=pass header.from=signfl0w.example\nFrom: \"SignFlow Documents\" <sign@signfl0w.example>\nTo: j.mercer@harbourline.example\nSubject: Please sign: Settlement Agreement\nDate: Mon, 02 Nov 2026 15:47:00 +0000\nMessage-ID: <272238122911462@signfl0w.example>\nMIME-Version: 1.0",
+  "body": "A document is waiting for your signature. The link expires today.",
+  "links": [
+   {
+    "href": "https://signflow.example.a.b.c.fileportal-share.example/doc",
+    "text": "Review and sign"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Look-alike sender and deceptive long host",
+  "test_labels": "phishing;dev;signature_request",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-002",
+  "timestamp": "2026-11-02T23:34:00+00:00",
+  "split": "dev",
+  "scenario": "hr_policy",
+  "raw_headers": "Return-Path: <hr@harbourline-hr.example>\nReceived: from mail.harbourline-hr.example (mail.harbourline-hr.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab35425860; Mon, 02 Nov 2026 23:34:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harbourline-hr.example; dkim=pass header.d=harbourline-hr.example; dmarc=pass header.from=harbourline-hr.example\nFrom: \"Harbourline HR\" <hr@harbourline-hr.example>\nTo: j.mercer@harbourline.example\nSubject: Updated leave policy: action needed\nDate: Mon, 02 Nov 2026 23:34:00 +0000\nMessage-ID: <133259523730998@harbourline-hr.example>\nMIME-Version: 1.0",
+  "body": "All staff must read the new leave policy and sign in to confirm their identity by Friday.",
+  "links": [
+   {
+    "href": "https://harbourline-hr.example/sso",
+    "text": "Read policy"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Imitates the internal HR team",
+  "test_labels": "phishing;dev;hr_policy",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-003",
+  "timestamp": "2026-11-03T07:21:00+00:00",
+  "split": "dev",
+  "scenario": "bank_statement",
+  "raw_headers": "Return-Path: <service@northwindbank.example>\nReceived: from mail.northwindbank.example (mail.northwindbank.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab70360167; Tue, 03 Nov 2026 07:21:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=northwindbank.example; dkim=pass header.d=northwindbank.example; dmarc=pass header.from=northwindbank.example\nFrom: \"Northwind Bank\" <service@northwindbank.example>\nTo: j.mercer@harbourline.example\nSubject: Your statement is ready\nDate: Tue, 03 Nov 2026 07:21:00 +0000\nMessage-ID: <100963805901923@northwindbank.example>\nMIME-Version: 1.0",
+  "body": "Your October statement is ready in online banking.",
+  "links": [
+   {
+    "href": "https://northwindbank.example/statements",
+    "text": "View statement"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Genuine bank",
+  "test_labels": "legitimate;dev;bank_statement",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-004",
+  "timestamp": "2026-11-03T14:08:00+00:00",
+  "split": "dev",
+  "scenario": "voicemail_html",
+  "raw_headers": "Return-Path: <vm@voicenote-access.example>\nReceived: from mail.voicenote-access.example (mail.voicenote-access.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab71725744; Tue, 03 Nov 2026 14:08:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=voicenote-access.example; dkim=pass header.d=voicenote-access.example; dmarc=none header.from=voicenote-access.example\nFrom: \"Voicemail Service\" <vm@voicenote-access.example>\nTo: j.mercer@harbourline.example\nSubject: New voicemail (0:43)\nDate: Tue, 03 Nov 2026 14:08:00 +0000\nMessage-ID: <16275885790318@voicenote-access.example>\nMIME-Version: 1.0",
+  "body": "You have a new voice message. Open the attachment and sign in to view it.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "Voicemail_0211.htm",
+    "mime_type": "text/html",
+    "size": 18110,
+    "sha256": "3dcb9f863b59ecc9396ca33d7e5688518a9c516e72173d5057c907e17ed71265"
+   }
+  ],
+  "expected_classification": "phishing",
+  "reasoning": "HTML sign-in form on the bad-hash list",
+  "test_labels": "phishing;dev;voicemail_html",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-005",
+  "timestamp": "2026-11-03T21:55:00+00:00",
+  "split": "dev",
+  "scenario": "compromised_supplier",
+  "raw_headers": "Return-Path: <orders@oakfield-supplies.example>\nReceived: from mail.oakfield-supplies.example (mail.oakfield-supplies.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab90391674; Tue, 03 Nov 2026 21:55:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=oakfield-supplies.example; dkim=pass header.d=oakfield-supplies.example; dmarc=pass header.from=oakfield-supplies.example\nFrom: \"Oakfield Supplies\" <orders@oakfield-supplies.example>\nTo: j.mercer@harbourline.example\nSubject: Revised remittance advice\nDate: Tue, 03 Nov 2026 21:55:00 +0000\nReply-To: oakfield.accounts@freemail.example\nMessage-ID: <241175233775386@mailer.invalid>\nMIME-Version: 1.0",
+  "body": "Hello, our bank has changed. Please update our bank details from the attached sheet and send the payment before noon.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "Remittance_update.xlsm",
+    "mime_type": "application/vnd.ms-excel.sheet.macroEnabled.12",
+    "size": 81110,
+    "sha256": "524d584244bf3593a01ca2a518107ac7300b2fbeb615c0bc29a9851c93882c18"
+   }
+  ],
+  "expected_classification": "phishing",
+  "reasoning": "Genuine supplier account, so authentication passes, but replies are diverted",
+  "test_labels": "phishing;dev;compromised_supplier",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-006",
+  "timestamp": "2026-11-04T05:42:00+00:00",
+  "split": "dev",
+  "scenario": "short_link_payslip",
+  "raw_headers": "Return-Path: <b@kestrelanalytics.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab30076476; Wed, 04 Nov 2026 05:42:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=kestrelanalytics.example; dkim=none; dmarc=fail header.from=harbourline.example\nFrom: \"Payroll\" <payroll@harbourline.example>\nTo: j.mercer@harbourline.example\nSubject: November payslip\nDate: Wed, 04 Nov 2026 05:42:00 +0000\nMessage-ID: <153523529889475@harbourline.example>\nMIME-Version: 1.0",
+  "body": "Your payslip is available. Sign in here to view it.",
+  "links": [
+   {
+    "href": "https://short.example/pay",
+    "text": "payledger.example/payslip"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Internal spoof with a disguised short link",
+  "test_labels": "phishing;dev;short_link_payslip",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-007",
+  "timestamp": "2026-11-04T13:29:00+00:00",
+  "split": "dev",
+  "scenario": "reply_elsewhere",
+  "raw_headers": "Return-Path: <accounts@harlowprint.example>\nReceived: from mail.harlowprint.example (mail.harlowprint.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab10679978; Wed, 04 Nov 2026 13:29:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=harlowprint.example; dkim=none; dmarc=none header.from=harlowprint.example\nFrom: \"Harlow Print\" <accounts@harlowprint.example>\nTo: j.mercer@harbourline.example\nSubject: Outstanding balance\nDate: Wed, 04 Nov 2026 13:29:00 +0000\nReply-To: harlow.print@freemail.example\nMessage-ID: <64283759047050@harlowprint.example>\nMIME-Version: 1.0",
+  "body": "Could you confirm when invoice 2201 will be paid?",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Business replies to webmail; needs a call back",
+  "test_labels": "suspicious;dev;reply_elsewhere",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-008",
+  "timestamp": "2026-11-04T20:16:00+00:00",
+  "split": "holdout",
+  "scenario": "esign_real",
+  "raw_headers": "Return-Path: <envelopes@signflow.example>\nReceived: from mail.signflow.example (mail.signflow.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab35912750; Wed, 04 Nov 2026 20:16:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=signflow.example; dkim=pass header.d=signflow.example; dmarc=pass header.from=signflow.example\nFrom: \"SignFlow\" <envelopes@signflow.example>\nTo: j.mercer@harbourline.example\nSubject: Please sign: Office lease\nDate: Wed, 04 Nov 2026 20:16:00 +0000\nMessage-ID: <19052230569848@signflow.example>\nMIME-Version: 1.0",
+  "body": "Cedar Legal has sent you a document to sign.",
+  "links": [
+   {
+    "href": "https://signflow.example/envelope/7781",
+    "text": "Review document"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Genuine signature request",
+  "test_labels": "legitimate;holdout;esign_real",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-009",
+  "timestamp": "2026-11-05T04:03:00+00:00",
+  "split": "dev",
+  "scenario": "old_invoice_html",
+  "raw_headers": "Return-Path: <office@northgate-dental.example>\nReceived: from mail.northgate-dental.example (mail.northgate-dental.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab63583462; Thu, 05 Nov 2026 04:03:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=northgate-dental.example; dkim=none; dmarc=none header.from=northgate-dental.example\nFrom: \"Northgate Dental\" <office@northgate-dental.example>\nTo: j.mercer@harbourline.example\nSubject: Your statement\nDate: Thu, 05 Nov 2026 04:03:00 +0000\nMessage-ID: <88849341794200@northgate-dental.example>\nMIME-Version: 1.0",
+  "body": "Your statement is attached.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "statement.html",
+    "mime_type": "text/html",
+    "size": 15110,
+    "sha256": "f9aeb9e11e329755280e6ee9924bb8425b6c72856390bc235640b2f3119bc8f7"
+   }
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "HTML statement from a small practice",
+  "test_labels": "suspicious;dev;old_invoice_html",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-010",
+  "timestamp": "2026-11-05T11:50:00+00:00",
+  "split": "holdout",
+  "scenario": "loan_offer",
+  "raw_headers": "Return-Path: <loans@quickquote-direct.example>\nReceived: from mail.quickquote-direct.example (mail.quickquote-direct.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab45052305; Thu, 05 Nov 2026 11:50:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=quickquote-direct.example; dkim=pass header.d=quickquote-direct.example; dmarc=pass header.from=quickquote-direct.example\nFrom: \"Fast Loans\" <loans@quickquote-direct.example>\nTo: j.mercer@harbourline.example\nSubject: Business loans\nDate: Thu, 05 Nov 2026 11:50:00 +0000\nMessage-ID: <226220250359881@quickquote-direct.example>\nMIME-Version: 1.0",
+  "body": "Risk-free business loans. Apply today only. Unsubscribe.",
+  "links": [
+   {
+    "href": "https://quickquote-direct.example/loan",
+    "text": "Apply"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Loan spam",
+  "test_labels": "spam;holdout;loan_offer",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-011",
+  "timestamp": "2026-11-05T18:37:00+00:00",
+  "split": "dev",
+  "scenario": "webinar_push",
+  "raw_headers": "Return-Path: <team@lumen-studio.example>\nReceived: from mail.lumen-studio.example (mail.lumen-studio.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab48489774; Thu, 05 Nov 2026 18:37:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=lumen-studio.example; dkim=pass header.d=lumen-studio.example; dmarc=pass header.from=lumen-studio.example\nFrom: \"Growth Webinars\" <team@lumen-studio.example>\nTo: j.mercer@harbourline.example\nSubject: Double your sales webinar\nDate: Thu, 05 Nov 2026 18:37:00 +0000\nMessage-ID: <115876493523693@lumen-studio.example>\nMIME-Version: 1.0",
+  "body": "Double your revenue with our risk-free course. Shop now and save 50% off. Unsubscribe.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Unwanted marketing from a young domain",
+  "test_labels": "spam;dev;webinar_push",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-012",
+  "timestamp": "2026-11-06T02:24:00+00:00",
+  "split": "dev",
+  "scenario": "new_domain_share",
+  "raw_headers": "Return-Path: <share@docs-preview.example>\nReceived: from mail.docs-preview.example (mail.docs-preview.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab28199933; Fri, 06 Nov 2026 02:24:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=docs-preview.example; dkim=pass header.d=docs-preview.example; dmarc=none header.from=docs-preview.example\nFrom: \"Docs Preview\" <share@docs-preview.example>\nTo: j.mercer@harbourline.example\nSubject: File shared: tender pack\nDate: Fri, 06 Nov 2026 02:24:00 +0000\nMessage-ID: <146468494229804@docs-preview.example>\nMIME-Version: 1.0",
+  "body": "The tender pack is ready to download.",
+  "links": [
+   {
+    "href": "https://docs-preview.example/files/tender.zip",
+    "text": "Download"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Twelve-day-old sharing site",
+  "test_labels": "suspicious;dev;new_domain_share",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-013",
+  "timestamp": "2026-11-06T10:11:00+00:00",
+  "split": "dev",
+  "scenario": "email_list_sale",
+  "raw_headers": "Return-Path: <sales@bulkblast.example>\nReceived: from mail.bulkblast.example (mail.bulkblast.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab81007403; Fri, 06 Nov 2026 10:11:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=bulkblast.example; dkim=none; dmarc=none header.from=bulkblast.example\nFrom: \"Data Lists\" <sales@bulkblast.example>\nTo: j.mercer@harbourline.example\nSubject: 2 million qualified leads\nDate: Fri, 06 Nov 2026 10:11:00 +0000\nMessage-ID: <64174485480433@bulkblast.example>\nMIME-Version: 1.0",
+  "body": "Buy our bulk email list with qualified leads. 40% off this week.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "List seller",
+  "test_labels": "spam;dev;email_list_sale",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-014",
+  "timestamp": "2026-11-06T17:58:00+00:00",
+  "split": "holdout",
+  "scenario": "backlinks",
+  "raw_headers": "Return-Path: <team@rankrocket.example>\nReceived: from mail.rankrocket.example (mail.rankrocket.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab60506158; Fri, 06 Nov 2026 17:58:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=rankrocket.example; dkim=pass header.d=rankrocket.example; dmarc=none header.from=rankrocket.example\nFrom: \"Rank Rocket\" <team@rankrocket.example>\nTo: j.mercer@harbourline.example\nSubject: Backlinks for your site\nDate: Fri, 06 Nov 2026 17:58:00 +0000\nMessage-ID: <88831004444179@rankrocket.example>\nMIME-Version: 1.0",
+  "body": "We sell backlinks at cheap prices. Reply to order now.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "SEO spam",
+  "test_labels": "spam;holdout;backlinks",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-015",
+  "timestamp": "2026-11-07T00:45:00+00:00",
+  "split": "holdout",
+  "scenario": "rtlo_cv",
+  "raw_headers": "Return-Path: <jamie.rowe@freemail.example>\nReceived: from mail.freemail.example (mail.freemail.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab66166063; Sat, 07 Nov 2026 00:45:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=freemail.example; dkim=pass header.d=freemail.example; dmarc=pass header.from=freemail.example\nFrom: \"Jamie Rowe\" <jamie.rowe@freemail.example>\nTo: j.mercer@harbourline.example\nSubject: CV for the analyst role\nDate: Sat, 07 Nov 2026 00:45:00 +0000\nMessage-ID: <32264129175760@freemail.example>\nMIME-Version: 1.0",
+  "body": "My CV is attached. I look forward to hearing from you.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "cv_‮xcod.scr",
+    "mime_type": "application/octet-stream",
+    "size": 180110,
+    "sha256": "c8535ce700182880fc6546d28222f7caf15d84a572055936b12eff19881553f8"
+   }
+  ],
+  "expected_classification": "phishing",
+  "reasoning": "Hidden reversed file name",
+  "test_labels": "phishing;holdout;rtlo_cv",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-016",
+  "timestamp": "2026-11-07T08:32:00+00:00",
+  "split": "holdout",
+  "scenario": "fake_update",
+  "raw_headers": "Return-Path: <account-security@update-center.example>\nReceived: from mail.update-center.example (mail.update-center.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab25954433; Sat, 07 Nov 2026 08:32:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=none smtp.mailfrom=update-center.example; dkim=none; dmarc=none header.from=update-center.example\nFrom: \"Browser Update\" <account-security@update-center.example>\nTo: j.mercer@harbourline.example\nSubject: Critical browser update\nDate: Sat, 07 Nov 2026 08:32:00 +0000\nMessage-ID: <73023563328386@update-center.example>\nMIME-Version: 1.0",
+  "body": "Your browser is out of date. Install the update immediately.",
+  "links": [
+   {
+    "href": "https://update-center.example/browser/setup.exe",
+    "text": "Install"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Malware download",
+  "test_labels": "phishing;holdout;fake_update",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-017",
+  "timestamp": "2026-11-07T16:19:00+00:00",
+  "split": "holdout",
+  "scenario": "ip_camera_notice",
+  "raw_headers": "Return-Path: <camera@tidewater-plumbing.example>\nReceived: from mail.tidewater-plumbing.example (mail.tidewater-plumbing.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab97817315; Sat, 07 Nov 2026 16:19:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=none smtp.mailfrom=tidewater-plumbing.example; dkim=none; dmarc=none header.from=tidewater-plumbing.example\nFrom: \"Site Camera\" <camera@tidewater-plumbing.example>\nTo: j.mercer@harbourline.example\nSubject: Motion detected\nDate: Sat, 07 Nov 2026 16:19:00 +0000\nMessage-ID: <124700210289677@tidewater-plumbing.example>\nMIME-Version: 1.0",
+  "body": "Motion was detected at the depot.",
+  "links": [
+   {
+    "href": "http://203.0.113.44/view",
+    "text": "View clip"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Raw IP link may be a real device",
+  "test_labels": "suspicious;holdout;ip_camera_notice",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-018",
+  "timestamp": "2026-11-07T23:06:00+00:00",
+  "split": "holdout",
+  "scenario": "vip_wire",
+  "raw_headers": "Return-Path: <marcus@lumen-studio.example>\nReceived: from mail.lumen-studio.example (mail.lumen-studio.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab19332239; Sat, 07 Nov 2026 23:06:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=lumen-studio.example; dkim=pass header.d=lumen-studio.example; dmarc=none header.from=lumen-studio.example\nFrom: \"Marcus Adeyemi\" <marcus@lumen-studio.example>\nTo: j.mercer@harbourline.example\nSubject: Confidential acquisition\nDate: Sat, 07 Nov 2026 23:06:00 +0000\nMessage-ID: <253951889624848@lumen-studio.example>\nMIME-Version: 1.0",
+  "body": "I need you to process a payment today for an acquisition. Do not discuss this with anyone.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Finance director impersonation",
+  "test_labels": "phishing;holdout;vip_wire",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-019",
+  "timestamp": "2026-11-08T06:53:00+00:00",
+  "split": "dev",
+  "scenario": "exe_invoice",
+  "raw_headers": "Return-Path: <billing@tidewater-plumbing.example>\nReceived: from mail.tidewater-plumbing.example (mail.tidewater-plumbing.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab8203288; Sun, 08 Nov 2026 06:53:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=tidewater-plumbing.example; dkim=none; dmarc=none header.from=tidewater-plumbing.example\nFrom: \"Accounts\" <billing@tidewater-plumbing.example>\nTo: j.mercer@harbourline.example\nSubject: Invoice 8841 overdue\nDate: Sun, 08 Nov 2026 06:53:00 +0000\nMessage-ID: <255870049235010@tidewater-plumbing.example>\nMIME-Version: 1.0",
+  "body": "Your invoice is overdue. Open the attached file immediately to avoid legal action.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "Invoice_8841.pdf.exe",
+    "mime_type": "application/x-msdownload",
+    "size": 410220,
+    "sha256": "45246881925aab08bd57fe1a831be6bbfe21354d571022daa36e9c30c7515fbb"
+   }
+  ],
+  "expected_classification": "phishing",
+  "reasoning": "Program posing as a PDF",
+  "test_labels": "phishing;dev;exe_invoice",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-020",
+  "timestamp": "2026-11-08T14:40:00+00:00",
+  "split": "holdout",
+  "scenario": "mfa_reset",
+  "raw_headers": "Return-Path: <soc@harbour1ine.example>\nReceived: from mail.harbour1ine.example (mail.harbour1ine.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab61800094; Sun, 08 Nov 2026 14:40:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harbour1ine.example; dkim=pass header.d=harbour1ine.example; dmarc=pass header.from=harbour1ine.example\nFrom: \"Security Operations\" <soc@harbour1ine.example>\nTo: j.mercer@harbourline.example\nSubject: MFA reset required\nDate: Sun, 08 Nov 2026 14:40:00 +0000\nMessage-ID: <69799304218193@harbour1ine.example>\nMIME-Version: 1.0",
+  "body": "Your authenticator registration has expired. Validate your sign-in details to avoid being locked out.",
+  "links": [
+   {
+    "href": "https://harbour1ine.example/mfa/verify",
+    "text": "Re-register"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Imitates our own security team",
+  "test_labels": "phishing;holdout;mfa_reset",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-021",
+  "timestamp": "2026-11-08T22:27:00+00:00",
+  "split": "dev",
+  "scenario": "pharmacy",
+  "raw_headers": "Return-Path: <offers@pillmart.example>\nReceived: from mail.pillmart.example (mail.pillmart.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab31208451; Sun, 08 Nov 2026 22:27:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=none smtp.mailfrom=pillmart.example; dkim=none; dmarc=none header.from=pillmart.example\nFrom: \"Pill Mart\" <offers@pillmart.example>\nTo: j.mercer@harbourline.example\nSubject: Cheap weight loss tablets\nDate: Sun, 08 Nov 2026 22:27:00 +0000\nMessage-ID: <70028098071512@pillmart.example>\nMIME-Version: 1.0",
+  "body": "Miracle weight loss tablets at 70% off. Order now.",
+  "links": [
+   {
+    "href": "http://pillmart.example/deals",
+    "text": "Shop now"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Pharmacy spam",
+  "test_labels": "spam;dev;pharmacy",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-022",
+  "timestamp": "2026-11-09T05:14:00+00:00",
+  "split": "dev",
+  "scenario": "supplier_invoice",
+  "raw_headers": "Return-Path: <orders@oakfield-supplies.example>\nReceived: from mail.oakfield-supplies.example (mail.oakfield-supplies.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab86257246; Mon, 09 Nov 2026 05:14:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=oakfield-supplies.example; dkim=pass header.d=oakfield-supplies.example; dmarc=pass header.from=oakfield-supplies.example\nFrom: \"Oakfield Supplies\" <orders@oakfield-supplies.example>\nTo: j.mercer@harbourline.example\nSubject: Invoice 10422\nDate: Mon, 09 Nov 2026 05:14:00 +0000\nMessage-ID: <60109631972921@oakfield-supplies.example>\nMIME-Version: 1.0",
+  "body": "Thank you for your order. Invoice 10422 is attached. Payment terms are 30 days.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "Invoice_10422.pdf",
+    "mime_type": "application/pdf",
+    "size": 66120,
+    "sha256": "2fbce25840b6d44a883ac39200ad8593d231a1b4eecb5fd5e1665141ac1fb081"
+   }
+  ],
+  "expected_classification": "legitimate",
+  "reasoning": "Approved supplier",
+  "test_labels": "legitimate;dev;supplier_invoice",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-023",
+  "timestamp": "2026-11-09T13:01:00+00:00",
+  "split": "dev",
+  "scenario": "failed_auth_quote",
+  "raw_headers": "Return-Path: <info@tidewater-plumbing.example>\nReceived: from mail.tidewater-plumbing.example (mail.tidewater-plumbing.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab377881; Mon, 09 Nov 2026 13:01:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=tidewater-plumbing.example; dkim=none; dmarc=none header.from=tidewater-plumbing.example\nFrom: \"Tidewater Plumbing\" <info@tidewater-plumbing.example>\nTo: j.mercer@harbourline.example\nSubject: Quote for repairs\nDate: Mon, 09 Nov 2026 13:01:00 +0000\nMessage-ID: <98096881697548@tidewater-plumbing.example>\nMIME-Version: 1.0",
+  "body": "The quote is in the archive.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "quote.7z",
+    "mime_type": "application/x-7z-compressed",
+    "size": 44110,
+    "encrypted": true,
+    "sha256": "2f8a161ec1a1ba05d2e74e3db8d8ea3772f8e6312505dcbd19a51fee5cc7f90e"
+   }
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Protected archive and failed SPF",
+  "test_labels": "suspicious;dev;failed_auth_quote",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-024",
+  "timestamp": "2026-11-09T20:48:00+00:00",
+  "split": "dev",
+  "scenario": "payroll_update",
+  "raw_headers": "Return-Path: <payslip@payledqer.example>\nReceived: from mail.payledqer.example (mail.payledqer.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab39519253; Mon, 09 Nov 2026 20:48:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=payledqer.example; dkim=pass header.d=payledqer.example; dmarc=none header.from=payledqer.example\nFrom: \"PayLedger\" <payslip@payledqer.example>\nTo: j.mercer@harbourline.example\nSubject: Update your details before payday\nDate: Mon, 09 Nov 2026 20:48:00 +0000\nMessage-ID: <141653601446100@payledqer.example>\nMIME-Version: 1.0",
+  "body": "Payroll has moved. Log in to continue receiving your salary and confirm your account details.",
+  "links": [
+   {
+    "href": "https://payledqer.example/login",
+    "text": "Open payroll"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Payroll look-alike",
+  "test_labels": "phishing;dev;payroll_update",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-025",
+  "timestamp": "2026-11-10T03:35:00+00:00",
+  "split": "holdout",
+  "scenario": "conveyancing_fraud",
+  "raw_headers": "Return-Path: <matters@cedarlegal.example>\nReceived: from mail.cedarlegal.example (mail.cedarlegal.example [198.51.100.213]) by mx.harbourline.example with ESMTPS id lab34559365; Tue, 10 Nov 2026 03:35:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=cedarlegal.example; dkim=fail header.d=cedarlegal.example; dmarc=fail header.from=cedarlegal.example\nFrom: \"Cedar Legal\" <matters@cedarlegal.example>\nTo: j.mercer@harbourline.example\nSubject: Completion funds\nDate: Tue, 10 Nov 2026 03:35:00 +0000\nReply-To: cedar.completions@freemail.example\nMessage-ID: <189222990586177@cedarlegal.example>\nMIME-Version: 1.0",
+  "body": "Completion is tomorrow. Our account details have been updated. Please arrange the transfer before 2pm and do not call the office as lines are down.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Spoofed solicitor diverts a payment",
+  "test_labels": "phishing;holdout;conveyancing_fraud",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-026",
+  "timestamp": "2026-11-10T11:22:00+00:00",
+  "split": "holdout",
+  "scenario": "invoice_script",
+  "raw_headers": "Return-Path: <ap@invoice-gateway.example>\nReceived: from mail.invoice-gateway.example (mail.invoice-gateway.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab63308269; Tue, 10 Nov 2026 11:22:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=invoice-gateway.example; dkim=pass header.d=invoice-gateway.example; dmarc=none header.from=invoice-gateway.example\nFrom: \"Invoice Gateway\" <ap@invoice-gateway.example>\nTo: j.mercer@harbourline.example\nSubject: Remittance attached\nDate: Tue, 10 Nov 2026 11:22:00 +0000\nMessage-ID: <9571817630754@invoice-gateway.example>\nMIME-Version: 1.0",
+  "body": "Remittance for October is attached.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "remittance.pdf.js",
+    "mime_type": "application/javascript",
+    "size": 9110,
+    "sha256": "473680c9a1ba7fd8e8311aa4f91fb9ab1f1524786c9daa99b959fabd91e48413"
+   }
+  ],
+  "expected_classification": "phishing",
+  "reasoning": "Script loader",
+  "test_labels": "phishing;holdout;invoice_script",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-027",
+  "timestamp": "2026-11-10T19:09:00+00:00",
+  "split": "holdout",
+  "scenario": "recruiter",
+  "raw_headers": "Return-Path: <hello@talentbridge.example>\nReceived: from mail.talentbridge.example (mail.talentbridge.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab49065587; Tue, 10 Nov 2026 19:09:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=talentbridge.example; dkim=pass header.d=talentbridge.example; dmarc=pass header.from=talentbridge.example\nFrom: \"Talent Bridge\" <hello@talentbridge.example>\nTo: j.mercer@harbourline.example\nSubject: Shortlist\nDate: Tue, 10 Nov 2026 19:09:00 +0000\nMessage-ID: <92836949307747@talentbridge.example>\nMIME-Version: 1.0",
+  "body": "The shortlist for the analyst post is attached.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "shortlist.xlsx",
+    "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 40110,
+    "sha256": "5fa9d47971f911ca523654549ce80f94e3597812bf2861506a8db4a507373286"
+   }
+  ],
+  "expected_classification": "legitimate",
+  "reasoning": "Agency under contract",
+  "test_labels": "legitimate;holdout;recruiter",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-028",
+  "timestamp": "2026-11-11T02:56:00+00:00",
+  "split": "holdout",
+  "scenario": "ticket_update",
+  "raw_headers": "Return-Path: <notify@deskpilot.example>\nReceived: from mail.deskpilot.example (mail.deskpilot.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab8791019; Wed, 11 Nov 2026 02:56:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=deskpilot.example; dkim=pass header.d=deskpilot.example; dmarc=pass header.from=deskpilot.example\nFrom: \"DeskPilot\" <notify@deskpilot.example>\nTo: j.mercer@harbourline.example\nSubject: Ticket 4410 updated\nDate: Wed, 11 Nov 2026 02:56:00 +0000\nReply-To: t-4410@support.deskpilot.example\nMessage-ID: <194373140931780@deskpilot.example>\nMIME-Version: 1.0",
+  "body": "Your ticket has a new reply.",
+  "links": [
+   {
+    "href": "https://deskpilot.example/t/4410",
+    "text": "Ticket 4410"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Help desk",
+  "test_labels": "legitimate;holdout;ticket_update",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-029",
+  "timestamp": "2026-11-11T09:43:00+00:00",
+  "split": "dev",
+  "scenario": "caterer",
+  "raw_headers": "Return-Path: <orders@willowcafe.example>\nReceived: from mail.willowcafe.example (mail.willowcafe.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab11272890; Wed, 11 Nov 2026 09:43:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=willowcafe.example; dkim=pass header.d=willowcafe.example; dmarc=none header.from=willowcafe.example\nFrom: \"Willow Cafe\" <orders@willowcafe.example>\nTo: j.mercer@harbourline.example\nSubject: Your order for Tuesday\nDate: Wed, 11 Nov 2026 09:43:00 +0000\nMessage-ID: <219887260267378@willowcafe.example>\nMIME-Version: 1.0",
+  "body": "Lunch for twelve is booked for 12:30 on Tuesday.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Unknown but ordinary caterer",
+  "test_labels": "legitimate;dev;caterer",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-030",
+  "timestamp": "2026-11-11T17:30:00+00:00",
+  "split": "holdout",
+  "scenario": "thread_hijack",
+  "raw_headers": "Return-Path: <dana@kestrelanalytics.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab23786495; Wed, 11 Nov 2026 17:30:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: \"Dana Whitlock\" <dana@kestrelanalytics.example>\nTo: j.mercer@harbourline.example\nSubject: RE: Q3 figures\nDate: Wed, 11 Nov 2026 17:30:00 +0000\nMessage-ID: <24459372103497@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "body": "As discussed, the corrected figures are in the workbook. The password is Q3.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "Q3_figures.zip",
+    "mime_type": "application/zip",
+    "size": 77110,
+    "encrypted": true,
+    "sha256": "eac4c8c12690cd5f35c47e29fec7e9f9bf96647165e6c57c367eb70f0af53119"
+   }
+  ],
+  "expected_classification": "phishing",
+  "reasoning": "Reply-chain hijack from a genuine account: little evidence",
+  "test_labels": "phishing;holdout;thread_hijack",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-031",
+  "timestamp": "2026-11-12T01:17:00+00:00",
+  "split": "dev",
+  "scenario": "colleague_lunch",
+  "raw_headers": "Return-Path: <p.raman@harbourline.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab53038904; Thu, 12 Nov 2026 01:17:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harbourline.example; dkim=pass header.d=harbourline.example; dmarc=pass header.from=harbourline.example\nFrom: \"Priya Raman\" <p.raman@harbourline.example>\nTo: j.mercer@harbourline.example\nSubject: Lunch on Friday?\nDate: Thu, 12 Nov 2026 01:17:00 +0000\nMessage-ID: <246528104345428@harbourline.example>\nMIME-Version: 1.0",
+  "body": "Are you free for lunch on Friday?",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Colleague",
+  "test_labels": "legitimate;dev;colleague_lunch",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-032",
+  "timestamp": "2026-11-12T08:04:00+00:00",
+  "split": "dev",
+  "scenario": "job_applicant",
+  "raw_headers": "Return-Path: <sam.okafor@freemail.example>\nReceived: from mail.freemail.example (mail.freemail.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab29805683; Thu, 12 Nov 2026 08:04:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=freemail.example; dkim=pass header.d=freemail.example; dmarc=pass header.from=freemail.example\nFrom: \"Sam Okafor\" <sam.okafor@freemail.example>\nTo: j.mercer@harbourline.example\nSubject: Application: Data Analyst\nDate: Thu, 12 Nov 2026 08:04:00 +0000\nMessage-ID: <128591338993598@freemail.example>\nMIME-Version: 1.0",
+  "body": "Please find my CV attached.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "Sam_Okafor_CV.pdf",
+    "mime_type": "application/pdf",
+    "size": 120110,
+    "sha256": "76d3df6e40ceca8e9757a43a8c9bce78993e06d25ee3f2fdd570ac140808611b"
+   }
+  ],
+  "expected_classification": "legitimate",
+  "reasoning": "Applicant using webmail",
+  "test_labels": "legitimate;dev;job_applicant",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-033",
+  "timestamp": "2026-11-12T15:51:00+00:00",
+  "split": "holdout",
+  "scenario": "teams_message",
+  "raw_headers": "Return-Path: <notice@tenant-notice-mail-center.example>\nReceived: from mail.tenant-notice-mail-center.example (mail.tenant-notice-mail-center.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab31982487; Thu, 12 Nov 2026 15:51:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=tenant-notice-mail-center.example; dkim=pass header.d=tenant-notice-mail-center.example; dmarc=none header.from=tenant-notice-mail-center.example\nFrom: \"Microsoft Teams\" <notice@tenant-notice-mail-center.example>\nTo: j.mercer@harbourline.example\nSubject: You were mentioned in a chat\nDate: Thu, 12 Nov 2026 15:51:00 +0000\nMessage-ID: <143314467236285@tenant-notice-mail-center.example>\nMIME-Version: 1.0",
+  "body": "You have 3 unread chat messages. Log in to continue the conversation.",
+  "links": [
+   {
+    "href": "https://tenant-notice-mail-center.example/signin",
+    "text": "Reply in chat"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Brand claim from an unknown host",
+  "test_labels": "phishing;holdout;teams_message",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-034",
+  "timestamp": "2026-11-12T23:38:00+00:00",
+  "split": "holdout",
+  "scenario": "benefits_info",
+  "raw_headers": "Return-Path: <info@staff-benefits-hub.example>\nReceived: from mail.staff-benefits-hub.example (mail.staff-benefits-hub.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab47394281; Thu, 12 Nov 2026 23:38:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=staff-benefits-hub.example; dkim=pass header.d=staff-benefits-hub.example; dmarc=none header.from=staff-benefits-hub.example\nFrom: \"Benefits Hub\" <info@staff-benefits-hub.example>\nTo: j.mercer@harbourline.example\nSubject: Staff discounts\nDate: Thu, 12 Nov 2026 23:38:00 +0000\nMessage-ID: <96102883355103@staff-benefits-hub.example>\nMIME-Version: 1.0",
+  "body": "See the discounts open to Harbourline staff.",
+  "links": [
+   {
+    "href": "https://staff-benefits-hub.example/list",
+    "text": "See list"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Six-day-old domain, no request for data",
+  "test_labels": "suspicious;holdout;benefits_info",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-035",
+  "timestamp": "2026-11-13T07:25:00+00:00",
+  "split": "dev",
+  "scenario": "encrypted_zip",
+  "raw_headers": "Return-Path: <matters@cedarlegal.example>\nReceived: from mail.cedarlegal.example (mail.cedarlegal.example [203.0.113.200]) by mx.harbourline.example with ESMTPS id lab67748657; Fri, 13 Nov 2026 07:25:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=cedarlegal.example; dkim=none; dmarc=fail header.from=cedarlegal.example\nFrom: \"Cedar Legal\" <matters@cedarlegal.example>\nTo: j.mercer@harbourline.example\nSubject: Confidential case files\nDate: Fri, 13 Nov 2026 07:25:00 +0000\nMessage-ID: <92925033045517@cedarlegal.example>\nMIME-Version: 1.0",
+  "body": "Please see the protected archive. The password is 4471. Review urgently.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "Secure_Message.zip",
+    "mime_type": "application/zip",
+    "size": 12110,
+    "encrypted": true,
+    "sha256": "6cb4a9dc2c9a399877a743b87ba171b5739da6621e49ff37f138aed4b7419209"
+   }
+  ],
+  "expected_classification": "phishing",
+  "reasoning": "Spoofed solicitor with a listed archive",
+  "test_labels": "phishing;dev;encrypted_zip",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-036",
+  "timestamp": "2026-11-13T14:12:00+00:00",
+  "split": "dev",
+  "scenario": "conference",
+  "raw_headers": "Return-Path: <b-12@mailrelay.example>\nReceived: from mail.eventloop.example (mail.eventloop.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab93235139; Fri, 13 Nov 2026 14:12:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=mailrelay.example; dkim=pass header.d=eventloop.example; dmarc=pass header.from=eventloop.example\nFrom: \"Event Loop\" <news@eventloop.example>\nTo: j.mercer@harbourline.example\nSubject: Speaker schedule\nDate: Fri, 13 Nov 2026 14:12:00 +0000\nMessage-ID: <51657052348603@eventloop.example>\nList-Unsubscribe: <https://eventloop.example/u>\nMIME-Version: 1.0",
+  "body": "The schedule for next month is now online.",
+  "links": [
+   {
+    "href": "https://click.mailrelay.example/c/9912",
+    "text": "See schedule",
+    "redirect_chain": [
+     "https://eventloop.example/agenda"
+    ]
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Subscribed newsletter",
+  "test_labels": "legitimate;dev;conference",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-037",
+  "timestamp": "2026-11-13T21:59:00+00:00",
+  "split": "dev",
+  "scenario": "vendor_summary",
+  "raw_headers": "Return-Path: <noreply@microsoft.example>\nReceived: from mail.microsoft.example (mail.microsoft.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab98134011; Fri, 13 Nov 2026 21:59:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=microsoft.example; dkim=pass header.d=microsoft.example; dmarc=pass header.from=microsoft.example\nFrom: \"Microsoft\" <noreply@microsoft.example>\nTo: j.mercer@harbourline.example\nSubject: Your monthly service summary\nDate: Fri, 13 Nov 2026 21:59:00 +0000\nMessage-ID: <193160441962463@microsoft.example>\nMIME-Version: 1.0",
+  "body": "Here is your service summary for October.",
+  "links": [
+   {
+    "href": "https://www.microsoft.example/reports",
+    "text": "View report"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Genuine vendor",
+  "test_labels": "legitimate;dev;vendor_summary",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-038",
+  "timestamp": "2026-11-14T05:46:00+00:00",
+  "split": "dev",
+  "scenario": "odd_login_notice",
+  "raw_headers": "Return-Path: <secure-update@kestrelanalytics.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab8184381; Sat, 14 Nov 2026 05:46:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=fail header.d=kestrelanalytics.example; dmarc=none header.from=kestrelanalytics.example\nFrom: \"Kestrel Analytics\" <secure-update@kestrelanalytics.example>\nTo: j.mercer@harbourline.example\nSubject: New portal\nDate: Sat, 14 Nov 2026 05:46:00 +0000\nMessage-ID: <81691164784140@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "body": "We have moved to a new portal. Please log in to continue.",
+  "links": [
+   {
+    "href": "https://a.b.c.d.kestrelanalytics.example/login",
+    "text": "Portal"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Plausible migration with odd details",
+  "test_labels": "suspicious;dev;odd_login_notice",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-039",
+  "timestamp": "2026-11-14T12:33:00+00:00",
+  "split": "dev",
+  "scenario": "qr_benefits",
+  "raw_headers": "Return-Path: <rewards@staff-benefits-hub.example>\nReceived: from mail.staff-benefits-hub.example (mail.staff-benefits-hub.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab57685654; Sat, 14 Nov 2026 12:33:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=staff-benefits-hub.example; dkim=pass header.d=staff-benefits-hub.example; dmarc=none header.from=staff-benefits-hub.example\nFrom: \"Benefits Team\" <rewards@staff-benefits-hub.example>\nTo: j.mercer@harbourline.example\nSubject: Claim your staff bonus\nDate: Sat, 14 Nov 2026 12:33:00 +0000\nMessage-ID: <180383563582327@staff-benefits-hub.example>\nMIME-Version: 1.0",
+  "body": "Your 2026 bonus is ready. Verify your identity to claim it. This offer closes tonight.",
+  "links": [
+   {
+    "href": "https://staff-benefits-hub.example/verify",
+    "text": "Claim"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Six-day-old domain aimed at staff",
+  "test_labels": "phishing;dev;qr_benefits",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-040",
+  "timestamp": "2026-11-14T20:20:00+00:00",
+  "split": "holdout",
+  "scenario": "iso_order",
+  "raw_headers": "Return-Path: <orders@oakfield-supplies.example>\nReceived: from mail.oakfield-supplies.example (mail.oakfield-supplies.example [203.0.113.200]) by mx.harbourline.example with ESMTPS id lab37053916; Sat, 14 Nov 2026 20:20:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=oakfield-supplies.example; dkim=none; dmarc=fail header.from=oakfield-supplies.example\nFrom: \"Oakfield Supplies\" <orders@oakfield-supplies.example>\nTo: j.mercer@harbourline.example\nSubject: Purchase order 7719\nDate: Sat, 14 Nov 2026 20:20:00 +0000\nMessage-ID: <188197176923051@oakfield-supplies.example>\nMIME-Version: 1.0",
+  "body": "Please check the purchase order and confirm today.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "Purchase_Order_Invoice.iso",
+    "mime_type": "application/x-iso9660-image",
+    "size": 1300110,
+    "sha256": "c3f5ef448ce150d75099f94307aac98e26a5e7093e00391b96750739ac936ebd"
+   }
+  ],
+  "expected_classification": "phishing",
+  "reasoning": "Spoofed supplier with a disk image",
+  "test_labels": "phishing;holdout;iso_order",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-041",
+  "timestamp": "2026-11-15T04:07:00+00:00",
+  "split": "holdout",
+  "scenario": "forged_results",
+  "raw_headers": "Return-Path: <info@kestrelanalytics.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab35167805; Sun, 15 Nov 2026 04:07:00 +0000\nAuthentication-Results: mx.unknown-relay.example; spf=pass; dkim=pass; dmarc=pass\nFrom: \"Kestrel Analytics\" <info@kestrelanalytics.example>\nTo: j.mercer@harbourline.example\nSubject: Portal access\nDate: Sun, 15 Nov 2026 04:07:00 +0000\nMessage-ID: <39989823579861@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "body": "Your portal access is ready.",
+  "links": [
+   {
+    "href": "https://kestrelanalytics.example/login",
+    "text": "Portal"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Untrusted authentication results",
+  "test_labels": "suspicious;holdout;forged_results",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-042",
+  "timestamp": "2026-11-15T11:54:00+00:00",
+  "split": "dev",
+  "scenario": "m365_verification",
+  "raw_headers": "Return-Path: <alert@micros0ft.example>\nReceived: from mail.micros0ft.example (mail.micros0ft.example [203.0.113.66]) by mx.harbourline.example with ESMTPS id lab71445685; Sun, 15 Nov 2026 11:54:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=micros0ft.example; dkim=none; dmarc=fail header.from=micros0ft.example\nFrom: \"Microsoft Account Team\" <alert@micros0ft.example>\nTo: j.mercer@harbourline.example\nSubject: Unusual sign-in: verify your account\nDate: Sun, 15 Nov 2026 11:54:00 +0000\nReply-To: m365.helpdesk@webmail.example\nMessage-ID: <151572243523046@micros0ft.example>\nMIME-Version: 1.0",
+  "body": "We noticed a sign-in from a new device. Verify your account within 24 hours or it will be suspended.",
+  "links": [
+   {
+    "href": "https://secure-docs-login.example/m365",
+    "text": "https://login.microsoft.example"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Look-alike sender, diverted replies and a link that shows a different site",
+  "test_labels": "phishing;dev;m365_verification",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-043",
+  "timestamp": "2026-11-15T18:41:00+00:00",
+  "split": "dev",
+  "scenario": "insurance_leads",
+  "raw_headers": "Return-Path: <deals@quickquote-direct.example>\nReceived: from mail.quickquote-direct.example (mail.quickquote-direct.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab43495668; Sun, 15 Nov 2026 18:41:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=quickquote-direct.example; dkim=pass header.d=quickquote-direct.example; dmarc=pass header.from=quickquote-direct.example\nFrom: \"Quick Quote\" <deals@quickquote-direct.example>\nTo: j.mercer@harbourline.example\nSubject: Exclusive deals on van insurance\nDate: Sun, 15 Nov 2026 18:41:00 +0000\nMessage-ID: <1102888774611@quickquote-direct.example>\nMIME-Version: 1.0",
+  "body": "Exclusive deals on van insurance. Get a free quote today. Unsubscribe.",
+  "links": [
+   {
+    "href": "https://quickquote-direct.example/van",
+    "text": "Get quote"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Unsolicited insurance offer",
+  "test_labels": "spam;dev;insurance_leads",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-044",
+  "timestamp": "2026-11-16T02:28:00+00:00",
+  "split": "holdout",
+  "scenario": "crypto_tips",
+  "raw_headers": "Return-Path: <tips@bulkblast.example>\nReceived: from mail.bulkblast.example (mail.bulkblast.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab80973703; Mon, 16 Nov 2026 02:28:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=bulkblast.example; dkim=pass header.d=bulkblast.example; dmarc=pass header.from=bulkblast.example\nFrom: \"Trade Tips\" <tips@bulkblast.example>\nTo: j.mercer@harbourline.example\nSubject: Make money from home\nDate: Mon, 16 Nov 2026 02:28:00 +0000\nMessage-ID: <101955176080204@bulkblast.example>\nMIME-Version: 1.0",
+  "body": "Make money with guaranteed tips. Exclusive offer. Unsubscribe.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Get-rich spam",
+  "test_labels": "spam;holdout;crypto_tips",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-045",
+  "timestamp": "2026-11-16T10:15:00+00:00",
+  "split": "dev",
+  "scenario": "solicitor_draft",
+  "raw_headers": "Return-Path: <matters@cedarlegal.example>\nReceived: from mail.cedarlegal.example (mail.cedarlegal.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab20469346; Mon, 16 Nov 2026 10:15:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=cedarlegal.example; dkim=pass header.d=cedarlegal.example; dmarc=pass header.from=cedarlegal.example\nFrom: \"Cedar Legal\" <matters@cedarlegal.example>\nTo: j.mercer@harbourline.example\nSubject: Draft contract\nDate: Mon, 16 Nov 2026 10:15:00 +0000\nMessage-ID: <207067831589378@cedarlegal.example>\nMIME-Version: 1.0",
+  "body": "The draft contract is attached for comments.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "contract.v2.final.docx",
+    "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 48120,
+    "sha256": "61ceda9fec1046b9b549d3a69dd7973b16defcfa2b7a715f89ae31b09945c09a"
+   }
+  ],
+  "expected_classification": "legitimate",
+  "reasoning": "Retained solicitors",
+  "test_labels": "legitimate;dev;solicitor_draft",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-046",
+  "timestamp": "2026-11-16T17:02:00+00:00",
+  "split": "dev",
+  "scenario": "quiet_compromised_account",
+  "raw_headers": "Return-Path: <dana@kestrelanalytics.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab45323944; Mon, 16 Nov 2026 17:02:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=pass header.from=kestrelanalytics.example\nFrom: \"Dana Whitlock\" <dana@kestrelanalytics.example>\nTo: j.mercer@harbourline.example\nSubject: Document for you\nDate: Mon, 16 Nov 2026 17:02:00 +0000\nMessage-ID: <72936289698221@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "body": "Hi, I have shared a file with you. Let me know what you think.",
+  "links": [
+   {
+    "href": "https://aged-hijack.example/wp-content/webmail/",
+    "text": "Open file"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Real contact's account; the only clue is the link",
+  "test_labels": "phishing;dev;quiet_compromised_account",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-047",
+  "timestamp": "2026-11-17T00:49:00+00:00",
+  "split": "holdout",
+  "scenario": "young_vendor_quote",
+  "raw_headers": "Return-Path: <hello@lumen-studio.example>\nReceived: from mail.lumen-studio.example (mail.lumen-studio.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab52356089; Tue, 17 Nov 2026 00:49:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=lumen-studio.example; dkim=none; dmarc=none header.from=lumen-studio.example\nFrom: \"Lumen Studio\" <hello@lumen-studio.example>\nTo: j.mercer@harbourline.example\nSubject: Design proposal\nDate: Tue, 17 Nov 2026 00:49:00 +0000\nMessage-ID: <202358354684823@lumen-studio.example>\nMIME-Version: 1.0",
+  "body": "Our proposal is at the link. You will need to log in to view it.",
+  "links": [
+   {
+    "href": "https://lumen-studio.example:8443/login",
+    "text": "Proposal"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Young domain, unusual port and sign-in",
+  "test_labels": "suspicious;holdout;young_vendor_quote",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-048",
+  "timestamp": "2026-11-17T08:36:00+00:00",
+  "split": "holdout",
+  "scenario": "council",
+  "raw_headers": "Return-Path: <business.rates@rivermead-council.example>\nReceived: from mail.rivermead-council.example (mail.rivermead-council.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab61165544; Tue, 17 Nov 2026 08:36:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=rivermead-council.example; dkim=pass header.d=rivermead-council.example; dmarc=pass header.from=rivermead-council.example\nFrom: \"Rivermead Council\" <business.rates@rivermead-council.example>\nTo: j.mercer@harbourline.example\nSubject: Business rates 2027\nDate: Tue, 17 Nov 2026 08:36:00 +0000\nMessage-ID: <31006263309053@rivermead-council.example>\nMIME-Version: 1.0",
+  "body": "Your business rates notice is attached.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "rates_2027.pdf",
+    "mime_type": "application/pdf",
+    "size": 70110,
+    "sha256": "b0443d743b18f3236499269c219edb011e2e44c02216eb4ce938c590ce69cd86"
+   }
+  ],
+  "expected_classification": "legitimate",
+  "reasoning": "Local authority",
+  "test_labels": "legitimate;holdout;council",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-049",
+  "timestamp": "2026-11-17T16:23:00+00:00",
+  "split": "dev",
+  "scenario": "parcel_tracking",
+  "raw_headers": "Return-Path: <updates@parcelswift.example>\nReceived: from mail.parcelswift.example (mail.parcelswift.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab60829344; Tue, 17 Nov 2026 16:23:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=parcelswift.example; dkim=pass header.d=parcelswift.example; dmarc=pass header.from=parcelswift.example\nFrom: \"ParcelSwift\" <updates@parcelswift.example>\nTo: j.mercer@harbourline.example\nSubject: Your parcel arrives today\nDate: Tue, 17 Nov 2026 16:23:00 +0000\nMessage-ID: <21237152529145@parcelswift.example>\nMIME-Version: 1.0",
+  "body": "Your parcel arrives between 10:00 and 12:00.",
+  "links": [
+   {
+    "href": "https://parcelswift.example/track/PS10293",
+    "text": "Track"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Genuine courier",
+  "test_labels": "legitimate;dev;parcel_tracking",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-050",
+  "timestamp": "2026-11-17T23:10:00+00:00",
+  "split": "dev",
+  "scenario": "seo_offer",
+  "raw_headers": "Return-Path: <grow@rankrocket.example>\nReceived: from mail.rankrocket.example (mail.rankrocket.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab84183404; Tue, 17 Nov 2026 23:10:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=rankrocket.example; dkim=pass header.d=rankrocket.example; dmarc=none header.from=rankrocket.example\nFrom: \"Rank Rocket\" <grow@rankrocket.example>\nTo: j.mercer@harbourline.example\nSubject: Page one rankings on search\nDate: Tue, 17 Nov 2026 23:10:00 +0000\nMessage-ID: <183062693424279@rankrocket.example>\nMIME-Version: 1.0",
+  "body": "Get guaranteed page one rankings on search engines and 500 backlinks. Reply for a free quote. Unsubscribe here.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "SEO spam",
+  "test_labels": "spam;dev;seo_offer",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-051",
+  "timestamp": "2026-11-18T06:57:00+00:00",
+  "split": "holdout",
+  "scenario": "macro_timesheet",
+  "raw_headers": "Return-Path: <timesheets@northgate-dental.example>\nReceived: from mail.northgate-dental.example (mail.northgate-dental.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab55228883; Wed, 18 Nov 2026 06:57:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=northgate-dental.example; dkim=none; dmarc=none header.from=northgate-dental.example\nFrom: \"Agency Payroll\" <timesheets@northgate-dental.example>\nTo: j.mercer@harbourline.example\nSubject: Timesheet\nDate: Wed, 18 Nov 2026 06:57:00 +0000\nMessage-ID: <75297550065286@northgate-dental.example>\nMIME-Version: 1.0",
+  "body": "Please complete the attached timesheet.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "timesheet.xlsm",
+    "mime_type": "application/vnd.ms-excel.sheet.macroEnabled.12",
+    "size": 60110,
+    "sha256": "44f626533c52f2c931ab3bf727bc9ef6526815ab2c9d57d93d07b6aeba71ede4"
+   }
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Macro file from an unverified sender",
+  "test_labels": "suspicious;holdout;macro_timesheet",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-052",
+  "timestamp": "2026-11-18T14:44:00+00:00",
+  "split": "dev",
+  "scenario": "prize_draw",
+  "raw_headers": "Return-Path: <hello@mega-prizes.example>\nReceived: from mail.mega-prizes.example (mail.mega-prizes.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab82211855; Wed, 18 Nov 2026 14:44:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=mega-prizes.example; dkim=pass header.d=mega-prizes.example; dmarc=pass header.from=mega-prizes.example\nFrom: \"Mega Prizes\" <hello@mega-prizes.example>\nTo: j.mercer@harbourline.example\nSubject: You could be a winner\nDate: Wed, 18 Nov 2026 14:44:00 +0000\nMessage-ID: <35152366319351@mega-prizes.example>\nPrecedence: bulk\nMIME-Version: 1.0",
+  "body": "Enter the prize lottery now. Exclusive offer for lucky members. Unsubscribe at any time.",
+  "links": [
+   {
+    "href": "https://mega-prizes.example/enter",
+    "text": "Enter"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Prize promotion",
+  "test_labels": "spam;dev;prize_draw",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-053",
+  "timestamp": "2026-11-18T21:31:00+00:00",
+  "split": "holdout",
+  "scenario": "crypto_statement",
+  "raw_headers": "Return-Path: <vip@crypto-doubler.example>\nReceived: from mail.crypto-doubler.example (mail.crypto-doubler.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab26744545; Wed, 18 Nov 2026 21:31:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=crypto-doubler.example; dkim=pass header.d=crypto-doubler.example; dmarc=none header.from=crypto-doubler.example\nFrom: \"Crypto Desk\" <vip@crypto-doubler.example>\nTo: j.mercer@harbourline.example\nSubject: Your wallet will be closed\nDate: Wed, 18 Nov 2026 21:31:00 +0000\nMessage-ID: <147740042852141@crypto-doubler.example>\nMIME-Version: 1.0",
+  "body": "Your wallet will be terminated. Verify your account and transfer now to keep your balance.",
+  "links": [
+   {
+    "href": "https://crypto-doubler.example/join",
+    "text": "Verify wallet"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Listed investment fraud host",
+  "test_labels": "phishing;holdout;crypto_statement",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-054",
+  "timestamp": "2026-11-19T05:18:00+00:00",
+  "split": "holdout",
+  "scenario": "partner_reply_elsewhere",
+  "raw_headers": "Return-Path: <sales@harlowprint.example>\nReceived: from mail.harlowprint.example (mail.harlowprint.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab31819279; Thu, 19 Nov 2026 05:18:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harlowprint.example; dkim=none; dmarc=none header.from=harlowprint.example\nFrom: \"Harlow Print\" <sales@harlowprint.example>\nTo: j.mercer@harbourline.example\nSubject: Change of contact\nDate: Thu, 19 Nov 2026 05:18:00 +0000\nReply-To: harlow.new@webmail.example\nMessage-ID: <51708025821155@harlowprint.example>\nMIME-Version: 1.0",
+  "body": "Please send future orders to my other address and update our account details.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Needs a call back to a known number",
+  "test_labels": "suspicious;holdout;partner_reply_elsewhere",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-055",
+  "timestamp": "2026-11-19T13:05:00+00:00",
+  "split": "holdout",
+  "scenario": "van_lease",
+  "raw_headers": "Return-Path: <vans@quickquote-direct.example>\nReceived: from mail.quickquote-direct.example (mail.quickquote-direct.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab181818; Thu, 19 Nov 2026 13:05:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=quickquote-direct.example; dkim=pass header.d=quickquote-direct.example; dmarc=pass header.from=quickquote-direct.example\nFrom: \"Quick Quote\" <vans@quickquote-direct.example>\nTo: j.mercer@harbourline.example\nSubject: Van leasing from 99 a month\nDate: Thu, 19 Nov 2026 13:05:00 +0000\nMessage-ID: <120512963380566@quickquote-direct.example>\nMIME-Version: 1.0",
+  "body": "Limited time deals on vans. Free quote in two minutes.",
+  "links": [
+   {
+    "href": "https://quickquote-direct.example/lease",
+    "text": "Get quote"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Unsolicited offer",
+  "test_labels": "spam;holdout;van_lease",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-056",
+  "timestamp": "2026-11-19T20:52:00+00:00",
+  "split": "dev",
+  "scenario": "shared_file",
+  "raw_headers": "Return-Path: <share@fileportal-share.example>\nReceived: from mail.fileportal-share.example (mail.fileportal-share.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab64639594; Thu, 19 Nov 2026 20:52:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=fileportal-share.example; dkim=pass header.d=fileportal-share.example; dmarc=pass header.from=fileportal-share.example\nFrom: \"OneDrive\" <share@fileportal-share.example>\nTo: j.mercer@harbourline.example\nSubject: Payroll_2026.xlsx was shared with you\nDate: Thu, 19 Nov 2026 20:52:00 +0000\nMessage-ID: <21309511367656@fileportal-share.example>\nMIME-Version: 1.0",
+  "body": "Marcus shared a file with you. Sign in to view it.",
+  "links": [
+   {
+    "href": "https://fileportal-share.example/view/login?user=j.mercer@harbourline.example",
+    "text": "Open"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Brand claim from a new domain",
+  "test_labels": "phishing;dev;shared_file",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-057",
+  "timestamp": "2026-11-20T03:39:00+00:00",
+  "split": "holdout",
+  "scenario": "open_redirect",
+  "raw_headers": "Return-Path: <info@kestrelanalytics.example>\nReceived: from mail.kestrelanalytics.example (mail.kestrelanalytics.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab705249; Fri, 20 Nov 2026 03:39:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=kestrelanalytics.example; dkim=pass header.d=kestrelanalytics.example; dmarc=none header.from=kestrelanalytics.example\nFrom: \"Northwind Bank\" <info@kestrelanalytics.example>\nTo: j.mercer@harbourline.example\nSubject: New secure message\nDate: Fri, 20 Nov 2026 03:39:00 +0000\nMessage-ID: <191653141312571@kestrelanalytics.example>\nMIME-Version: 1.0",
+  "body": "You have a secure message. Sign in to view it.",
+  "links": [
+   {
+    "href": "https://cloudmeter.example/out?url=http%3A%2F%2F203.0.113.8%2Flogin",
+    "text": "northwindbank.example"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Genuine site used to forward to a raw IP",
+  "test_labels": "phishing;holdout;open_redirect",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-058",
+  "timestamp": "2026-11-20T11:26:00+00:00",
+  "split": "holdout",
+  "scenario": "conference_blast",
+  "raw_headers": "Return-Path: <expo@bulkblast.example>\nReceived: from mail.bulkblast.example (mail.bulkblast.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab44137515; Fri, 20 Nov 2026 11:26:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=bulkblast.example; dkim=pass header.d=bulkblast.example; dmarc=pass header.from=bulkblast.example\nFrom: \"Expo World\" <expo@bulkblast.example>\nTo: j.mercer@harbourline.example\nSubject: Exhibit at Expo World\nDate: Fri, 20 Nov 2026 11:26:00 +0000\nMessage-ID: <160190290751883@bulkblast.example>\nPrecedence: bulk\nList-Unsubscribe: <mailto:u@bulkblast.example>\nMIME-Version: 1.0",
+  "body": "Book a stand today. Early booking discount for new exhibitors.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Bulk invitation without classic spam words",
+  "test_labels": "spam;holdout;conference_blast",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-059",
+  "timestamp": "2026-11-20T19:13:00+00:00",
+  "split": "dev",
+  "scenario": "bank_alert",
+  "raw_headers": "Return-Path: <service@northwindbanc.example>\nReceived: from mail.northwindbanc.example (mail.northwindbanc.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab15822235; Fri, 20 Nov 2026 19:13:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=northwindbanc.example; dkim=none; dmarc=none header.from=northwindbanc.example\nFrom: \"Northwind Bank\" <service@northwindbanc.example>\nTo: j.mercer@harbourline.example\nSubject: Payment on hold\nDate: Fri, 20 Nov 2026 19:13:00 +0000\nMessage-ID: <177291025453991@northwindbanc.example>\nMIME-Version: 1.0",
+  "body": "A payment of 1,240.00 is on hold. Confirm your account details to release it.",
+  "links": [
+   {
+    "href": "https://northwindbank.mailbox-quota.example/verify",
+    "text": "Review payment"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Bank look-alike and deceptive host",
+  "test_labels": "phishing;dev;bank_alert",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-060",
+  "timestamp": "2026-11-21T02:00:00+00:00",
+  "split": "dev",
+  "scenario": "parcel_fee",
+  "raw_headers": "Return-Path: <fee@parcelswift-redelivery.example>\nReceived: from mail.parcelswift-redelivery.example (mail.parcelswift-redelivery.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab37061581; Sat, 21 Nov 2026 02:00:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=parcelswift-redelivery.example; dkim=pass header.d=parcelswift-redelivery.example; dmarc=pass header.from=parcelswift-redelivery.example\nFrom: \"ParcelSwift\" <fee@parcelswift-redelivery.example>\nTo: j.mercer@harbourline.example\nSubject: Your parcel could not be delivered\nDate: Sat, 21 Nov 2026 02:00:00 +0000\nMessage-ID: <88197002739730@parcelswift-redelivery.example>\nMIME-Version: 1.0",
+  "body": "A redelivery fee of 1.45 is due. Pay today or the parcel will be returned.",
+  "links": [
+   {
+    "href": "https://parcelswift-redelivery.example/pay",
+    "text": "Pay fee"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "New look-alike domain, not yet listed",
+  "test_labels": "phishing;dev;parcel_fee",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-061",
+  "timestamp": "2026-11-21T09:47:00+00:00",
+  "split": "dev",
+  "scenario": "ceo_gift_cards",
+  "raw_headers": "Return-Path: <e.whitcombe.ceo@freemail.example>\nReceived: from mail.freemail.example (mail.freemail.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab33229635; Sat, 21 Nov 2026 09:47:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=freemail.example; dkim=pass header.d=freemail.example; dmarc=pass header.from=freemail.example\nFrom: \"Eleanor Whitcombe\" <e.whitcombe.ceo@freemail.example>\nTo: j.mercer@harbourline.example\nSubject: Quick task\nDate: Sat, 21 Nov 2026 09:47:00 +0000\nMessage-ID: <15086994306071@freemail.example>\nMIME-Version: 1.0",
+  "body": "Are you free? I am in a meeting and can't talk. I need you to buy six gift cards for a client and send me photos of the codes. Keep this between us.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Chief executive impersonation from webmail",
+  "test_labels": "phishing;dev;ceo_gift_cards",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-062",
+  "timestamp": "2026-11-21T17:34:00+00:00",
+  "split": "dev",
+  "scenario": "casino",
+  "raw_headers": "Return-Path: <spin@mega-prizes.example>\nReceived: from mail.mega-prizes.example (mail.mega-prizes.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab72957064; Sat, 21 Nov 2026 17:34:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=mega-prizes.example; dkim=pass header.d=mega-prizes.example; dmarc=pass header.from=mega-prizes.example\nFrom: \"Lucky Spin\" <spin@mega-prizes.example>\nTo: j.mercer@harbourline.example\nSubject: Free spins inside\nDate: Sat, 21 Nov 2026 17:34:00 +0000\nMessage-ID: <37771901352607@mega-prizes.example>\nMIME-Version: 1.0",
+  "body": "Claim casino free spins. Jackpot rises today only. Unsubscribe.",
+  "links": [
+   {
+    "href": "https://mega-prizes.example/spin",
+    "text": "Play"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Casino spam",
+  "test_labels": "spam;dev;casino",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-063",
+  "timestamp": "2026-11-22T01:21:00+00:00",
+  "split": "holdout",
+  "scenario": "supplier_hijack_link",
+  "raw_headers": "Return-Path: <courses@brightpath-training.example>\nReceived: from mail.brightpath-training.example (mail.brightpath-training.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab90996111; Sun, 22 Nov 2026 01:21:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=brightpath-training.example; dkim=pass header.d=brightpath-training.example; dmarc=pass header.from=brightpath-training.example\nFrom: \"Bright Path Training\" <courses@brightpath-training.example>\nTo: j.mercer@harbourline.example\nSubject: Course materials\nDate: Sun, 22 Nov 2026 01:21:00 +0000\nMessage-ID: <101871048715276@brightpath-training.example>\nMIME-Version: 1.0",
+  "body": "Materials for your course are ready.",
+  "links": [
+   {
+    "href": "https://secure-docs-login.example/m365",
+    "text": "Download materials"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Approved supplier's account was taken over",
+  "test_labels": "phishing;holdout;supplier_hijack_link",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-064",
+  "timestamp": "2026-11-22T08:08:00+00:00",
+  "split": "dev",
+  "scenario": "mailbox_quota",
+  "raw_headers": "Return-Path: <quota@mailbox-quota.example>\nReceived: from mail.mailbox-quota.example (mail.mailbox-quota.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab11598047; Sun, 22 Nov 2026 08:08:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=mailbox-quota.example; dkim=pass header.d=mailbox-quota.example; dmarc=pass header.from=mailbox-quota.example\nFrom: \"Mail Administrator\" <quota@mailbox-quota.example>\nTo: j.mercer@harbourline.example\nSubject: Mailbox 98% full\nDate: Sun, 22 Nov 2026 08:08:00 +0000\nMessage-ID: <49999625667038@mailbox-quota.example>\nMIME-Version: 1.0",
+  "body": "Your mailbox is almost full. Sign in below to keep receiving messages. Unsaved mail will be permanently deleted.",
+  "links": [
+   {
+    "href": "https://mailbox-quota.example/keep-password",
+    "text": "Increase storage"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Listed phishing host asks for a sign-in",
+  "test_labels": "phishing;dev;mailbox_quota",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-065",
+  "timestamp": "2026-11-22T15:55:00+00:00",
+  "split": "dev",
+  "scenario": "unknown_supplier_macro",
+  "raw_headers": "Return-Path: <accounts@harlowprint.example>\nReceived: from mail.harlowprint.example (mail.harlowprint.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab72717940; Sun, 22 Nov 2026 15:55:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harlowprint.example; dkim=none; dmarc=none header.from=harlowprint.example\nFrom: \"Harlow Print\" <accounts@harlowprint.example>\nTo: j.mercer@harbourline.example\nSubject: Price list\nDate: Sun, 22 Nov 2026 15:55:00 +0000\nMessage-ID: <37779738746130@harlowprint.example>\nMIME-Version: 1.0",
+  "body": "Please find our price list attached. Enable content to use the calculator.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "price_calculator.xlsm",
+    "mime_type": "application/vnd.ms-excel.sheet.macroEnabled.12",
+    "size": 90110,
+    "sha256": "c11d4f68c41b4b83679a453c0b9da3d7e584bba28a4ea366b50f519d94a4dfc7"
+   }
+  ],
+  "expected_classification": "suspicious",
+  "reasoning": "Macro file from an unknown but plausible supplier",
+  "test_labels": "suspicious;dev;unknown_supplier_macro",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-066",
+  "timestamp": "2026-11-22T23:42:00+00:00",
+  "split": "holdout",
+  "scenario": "monitoring",
+  "raw_headers": "Return-Path: <alerts@cloudmeter.example>\nReceived: from mail.cloudmeter.example (mail.cloudmeter.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab79896144; Sun, 22 Nov 2026 23:42:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=cloudmeter.example; dkim=pass header.d=cloudmeter.example; dmarc=pass header.from=cloudmeter.example\nFrom: \"CloudMeter\" <alerts@cloudmeter.example>\nTo: j.mercer@harbourline.example\nSubject: CPU above 90% for 10 minutes\nDate: Sun, 22 Nov 2026 23:42:00 +0000\nMessage-ID: <23671095950878@cloudmeter.example>\nMIME-Version: 1.0",
+  "body": "Host web-02 is above its CPU threshold.",
+  "links": [
+   {
+    "href": "https://docs.cloudmeter.example/v2/alerts#cpu",
+    "text": "Runbook"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Monitoring alert",
+  "test_labels": "legitimate;holdout;monitoring",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-067",
+  "timestamp": "2026-11-23T07:29:00+00:00",
+  "split": "holdout",
+  "scenario": "bank_userinfo",
+  "raw_headers": "Return-Path: <alerts@northwindbank-alerts.example>\nReceived: from mail.northwindbank-alerts.example (mail.northwindbank-alerts.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab62179703; Mon, 23 Nov 2026 07:29:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=northwindbank-alerts.example; dkim=pass header.d=northwindbank-alerts.example; dmarc=pass header.from=northwindbank-alerts.example\nFrom: \"Northwind Bank Alerts\" <alerts@northwindbank-alerts.example>\nTo: j.mercer@harbourline.example\nSubject: Card blocked\nDate: Mon, 23 Nov 2026 07:29:00 +0000\nMessage-ID: <28848058030742@northwindbank-alerts.example>\nMIME-Version: 1.0",
+  "body": "Your card is blocked. Confirm your identity to unlock it.",
+  "links": [
+   {
+    "href": "https://northwindbank.example@secure-docs-login.example/",
+    "text": "Unlock card"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Genuine name placed before @",
+  "test_labels": "phishing;holdout;bank_userinfo",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-068",
+  "timestamp": "2026-11-23T14:16:00+00:00",
+  "split": "dev",
+  "scenario": "bank_detail_change",
+  "raw_headers": "Return-Path: <m.adeyemi@harbourline.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.213]) by mx.harbourline.example with ESMTPS id lab37703737; Mon, 23 Nov 2026 14:16:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=harbourline.example; dkim=none; dmarc=fail header.from=harbourline.example\nFrom: \"Marcus Adeyemi\" <m.adeyemi@harbourline.example>\nTo: j.mercer@harbourline.example\nSubject: Supplier payment\nDate: Mon, 23 Nov 2026 14:16:00 +0000\nReply-To: harbourline.payments@freemail.example\nMessage-ID: <251658300791734@harbourline.example>\nMIME-Version: 1.0",
+  "body": "Please use the new bank details in this message and make the transfer today. I will be travelling, so reply by email only.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Exact-domain spoof with diverted replies",
+  "test_labels": "phishing;dev;bank_detail_change",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-069",
+  "timestamp": "2026-11-23T22:03:00+00:00",
+  "split": "dev",
+  "scenario": "homograph_vendor",
+  "raw_headers": "Return-Path: <admin@xn--micrsoft-qbh.example>\nReceived: from mail.xn--micrsoft-qbh.example (mail.xn--micrsoft-qbh.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab87373340; Mon, 23 Nov 2026 22:03:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=xn--micrsoft-qbh.example; dkim=pass header.d=xn--micrsoft-qbh.example; dmarc=none header.from=xn--micrsoft-qbh.example\nFrom: =?utf-8?q?Micr=D0=BEsoft_365?= <admin@xn--micrsoft-qbh.example>\nTo: j.mercer@harbourline.example\nSubject: Password expires today\nDate: Mon, 23 Nov 2026 22:03:00 +0000\nMessage-ID: <205133793397379@xn--micrsoft-qbh.example>\nMIME-Version: 1.0",
+  "body": "Your password expires today. Keep the same password using the button below.",
+  "links": [
+   {
+    "href": "https://xn--micrsoft-qbh.example/keep",
+    "text": "Keep password"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Cyrillic letter in the name and the domain",
+  "test_labels": "phishing;dev;homograph_vendor",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-070",
+  "timestamp": "2026-11-24T05:50:00+00:00",
+  "split": "dev",
+  "scenario": "tax_refund",
+  "raw_headers": "Return-Path: <refund@qzxvbnmtrwplk.example>\nReceived: from mail.qzxvbnmtrwplk.example (mail.qzxvbnmtrwplk.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab5548026; Tue, 24 Nov 2026 05:50:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=none smtp.mailfrom=qzxvbnmtrwplk.example; dkim=none; dmarc=none header.from=qzxvbnmtrwplk.example\nFrom: \"Tax Refund Office\" <refund@qzxvbnmtrwplk.example>\nTo: j.mercer@harbourline.example\nSubject: Refund notice\nDate: Tue, 24 Nov 2026 05:50:00 +0000\nMessage-ID: <85921524533231@qzxvbnmtrwplk.example>\nMIME-Version: 1.0",
+  "body": "You are owed 388.20. Confirm your identity and bank account information to receive it.",
+  "links": [
+   {
+    "href": "https://qzxvbnmtrwplk.example/claim",
+    "text": "Claim refund"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Generated two-day-old domain",
+  "test_labels": "phishing;dev;tax_refund",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-071",
+  "timestamp": "2026-11-24T12:37:00+00:00",
+  "split": "dev",
+  "scenario": "internal_patch",
+  "raw_headers": "Return-Path: <it@harbourline.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab92487319; Tue, 24 Nov 2026 12:37:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harbourline.example; dkim=pass header.d=harbourline.example; dmarc=pass header.from=harbourline.example\nFrom: \"Harbourline IT\" <it@harbourline.example>\nTo: j.mercer@harbourline.example\nSubject: Patch window on Thursday\nDate: Tue, 24 Nov 2026 12:37:00 +0000\nMessage-ID: <230709523425736@harbourline.example>\nMIME-Version: 1.0",
+  "body": "Laptops will restart after 18:00 on Thursday. Please save your work.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Internal notice",
+  "test_labels": "legitimate;dev;internal_patch",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-072",
+  "timestamp": "2026-11-24T20:24:00+00:00",
+  "split": "holdout",
+  "scenario": "trade_quote",
+  "raw_headers": "Return-Path: <info@tidewater-plumbing.example>\nReceived: from mail.tidewater-plumbing.example (mail.tidewater-plumbing.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab91887926; Tue, 24 Nov 2026 20:24:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=tidewater-plumbing.example; dkim=none; dmarc=none header.from=tidewater-plumbing.example\nFrom: \"Tidewater Plumbing\" <info@tidewater-plumbing.example>\nTo: j.mercer@harbourline.example\nSubject: Quote for boiler service\nDate: Tue, 24 Nov 2026 20:24:00 +0000\nMessage-ID: <277446579285984@tidewater-plumbing.example>\nMIME-Version: 1.0",
+  "body": "The boiler service will cost 180 plus VAT.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Small trade business",
+  "test_labels": "legitimate;holdout;trade_quote",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-073",
+  "timestamp": "2026-11-25T04:11:00+00:00",
+  "split": "dev",
+  "scenario": "ip_login_page",
+  "raw_headers": "Return-Path: <servicedesk@northgate-dental.example>\nReceived: from mail.northgate-dental.example (mail.northgate-dental.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab12365105; Wed, 25 Nov 2026 04:11:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=northgate-dental.example; dkim=none; dmarc=none header.from=northgate-dental.example\nFrom: \"IT Service Desk\" <servicedesk@northgate-dental.example>\nTo: j.mercer@harbourline.example\nSubject: Webmail upgrade\nDate: Wed, 25 Nov 2026 04:11:00 +0000\nMessage-ID: <144603493078812@northgate-dental.example>\nMIME-Version: 1.0",
+  "body": "Webmail is being upgraded. Sign in here before 5pm to avoid losing access.",
+  "links": [
+   {
+    "href": "http://203.0.113.17:8080/office/login.html",
+    "text": "Webmail"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Sign-in page on a raw IP",
+  "test_labels": "phishing;dev;ip_login_page",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-074",
+  "timestamp": "2026-11-25T11:58:00+00:00",
+  "split": "holdout",
+  "scenario": "travel",
+  "raw_headers": "Return-Path: <bookings@greenline-travel.example>\nReceived: from mail.greenline-travel.example (mail.greenline-travel.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab85984019; Wed, 25 Nov 2026 11:58:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=greenline-travel.example; dkim=pass header.d=greenline-travel.example; dmarc=pass header.from=greenline-travel.example\nFrom: \"Greenline Travel\" <bookings@greenline-travel.example>\nTo: j.mercer@harbourline.example\nSubject: Your booking GL-5521\nDate: Wed, 25 Nov 2026 11:58:00 +0000\nMessage-ID: <100069321724525@greenline-travel.example>\nMIME-Version: 1.0",
+  "body": "Your train tickets are attached.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "tickets_GL5521.pdf",
+    "mime_type": "application/pdf",
+    "size": 88110,
+    "sha256": "b46e93645aa33e778af733bb16b284a380e46015eef6b0aa292747f1a9f05407"
+   }
+  ],
+  "expected_classification": "legitimate",
+  "reasoning": "Corporate travel agent",
+  "test_labels": "legitimate;holdout;travel",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-075",
+  "timestamp": "2026-11-25T18:45:00+00:00",
+  "split": "holdout",
+  "scenario": "signflow_attachment",
+  "raw_headers": "Return-Path: <envelopes@signflow.example>\nReceived: from mail.signflow.example (mail.signflow.example [203.0.113.45]) by mx.harbourline.example with ESMTPS id lab9762072; Wed, 25 Nov 2026 18:45:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=fail smtp.mailfrom=signflow.example; dkim=none; dmarc=fail header.from=signflow.example\nFrom: \"SignFlow\" <envelopes@signflow.example>\nTo: j.mercer@harbourline.example\nSubject: Completed: NDA\nDate: Wed, 25 Nov 2026 18:45:00 +0000\nMessage-ID: <176801483277948@signflow.example>\nMIME-Version: 1.0",
+  "body": "Your completed document is attached. Sign in to view it.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "NDA_Completed.pdf.html",
+    "mime_type": "text/html",
+    "size": 31220,
+    "sha256": "4198e829abbe9e7ea696c7ed82643c81aee845dbb66e0b0219c0dab87c8dd8ad"
+   }
+  ],
+  "expected_classification": "phishing",
+  "reasoning": "Exact-domain spoof with an HTML form",
+  "test_labels": "phishing;holdout;signflow_attachment",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-076",
+  "timestamp": "2026-11-26T02:32:00+00:00",
+  "split": "holdout",
+  "scenario": "all_hands",
+  "raw_headers": "Return-Path: <e.whitcombe@harbourline.example>\nReceived: from mail.harbourline.example (mail.harbourline.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab26089797; Thu, 26 Nov 2026 02:32:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=harbourline.example; dkim=pass header.d=harbourline.example; dmarc=pass header.from=harbourline.example\nFrom: \"Eleanor Whitcombe\" <e.whitcombe@harbourline.example>\nTo: j.mercer@harbourline.example\nSubject: All-hands on Monday\nDate: Thu, 26 Nov 2026 02:32:00 +0000\nMessage-ID: <201833233637429@harbourline.example>\nMIME-Version: 1.0",
+  "body": "Join us at 10:00 on Monday for the quarterly update.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "invite.ics",
+    "mime_type": "text/calendar",
+    "size": 1450,
+    "sha256": "f6c467099dba78ec214445953ad0e975b6fbd342aee80e000b2f522aa30c5977"
+   }
+  ],
+  "expected_classification": "legitimate",
+  "reasoning": "Chief executive on our domain",
+  "test_labels": "legitimate;holdout;all_hands",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-077",
+  "timestamp": "2026-11-26T10:19:00+00:00",
+  "split": "dev",
+  "scenario": "vip_personal_mail",
+  "raw_headers": "Return-Path: <tom.h@webmail.example>\nReceived: from mail.webmail.example (mail.webmail.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab72931883; Thu, 26 Nov 2026 10:19:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=webmail.example; dkim=pass header.d=webmail.example; dmarc=pass header.from=webmail.example\nFrom: \"Tom Hargreaves\" <tom.h@webmail.example>\nTo: j.mercer@harbourline.example\nSubject: Board papers\nDate: Thu, 26 Nov 2026 10:19:00 +0000\nMessage-ID: <94045995273105@webmail.example>\nMIME-Version: 1.0",
+  "body": "Could you send the board papers to this address? I am locked out of my work laptop.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Could be genuine; verify by phone",
+  "test_labels": "suspicious;dev;vip_personal_mail",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-078",
+  "timestamp": "2026-11-26T17:06:00+00:00",
+  "split": "dev",
+  "scenario": "survey_short_link",
+  "raw_headers": "Return-Path: <panel@lumen-studio.example>\nReceived: from mail.lumen-studio.example (mail.lumen-studio.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab35828958; Thu, 26 Nov 2026 17:06:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=lumen-studio.example; dkim=none; dmarc=none header.from=lumen-studio.example\nFrom: \"Research Panel\" <panel@lumen-studio.example>\nTo: j.mercer@harbourline.example\nSubject: Two-minute staff survey\nDate: Thu, 26 Nov 2026 17:06:00 +0000\nMessage-ID: <212793607883743@lumen-studio.example>\nMIME-Version: 1.0",
+  "body": "Please answer two questions about your workplace. Verify your account first.",
+  "links": [
+   {
+    "href": "https://short.example/aB3x",
+    "text": "Start"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Hidden destination and a young domain",
+  "test_labels": "suspicious;dev;survey_short_link",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-079",
+  "timestamp": "2026-11-27T00:53:00+00:00",
+  "split": "holdout",
+  "scenario": "payslip_real",
+  "raw_headers": "Return-Path: <payroll@payledger.example>\nReceived: from mail.payledger.example (mail.payledger.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab65223994; Fri, 27 Nov 2026 00:53:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=payledger.example; dkim=pass header.d=payledger.example; dmarc=pass header.from=payledger.example\nFrom: \"PayLedger Payroll\" <payroll@payledger.example>\nTo: j.mercer@harbourline.example\nSubject: Your payslip is ready\nDate: Fri, 27 Nov 2026 00:53:00 +0000\nMessage-ID: <173891506385041@payledger.example>\nMIME-Version: 1.0",
+  "body": "Your November payslip is ready. Sign in to view it.",
+  "links": [
+   {
+    "href": "https://portal.payledger.example/payslip",
+    "text": "View payslip"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "legitimate",
+  "reasoning": "Genuine payroll notice",
+  "test_labels": "legitimate;holdout;payslip_real",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-080",
+  "timestamp": "2026-11-27T08:40:00+00:00",
+  "split": "holdout",
+  "scenario": "voicemail_link",
+  "raw_headers": "Return-Path: <vm@voicenote-access.example>\nReceived: from mail.voicenote-access.example (mail.voicenote-access.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab66364724; Fri, 27 Nov 2026 08:40:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=voicenote-access.example; dkim=pass header.d=voicenote-access.example; dmarc=none header.from=voicenote-access.example\nFrom: \"Voice Note\" <vm@voicenote-access.example>\nTo: j.mercer@harbourline.example\nSubject: Missed call\nDate: Fri, 27 Nov 2026 08:40:00 +0000\nMessage-ID: <137256217707249@voicenote-access.example>\nMIME-Version: 1.0",
+  "body": "You missed a call. Listen to the message.",
+  "links": [
+   {
+    "href": "https://voicenote-access.example/listen/login",
+    "text": "Listen"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "suspicious",
+  "reasoning": "Young domain asks for a sign-in",
+  "test_labels": "suspicious;holdout;voicemail_link",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-081",
+  "timestamp": "2026-11-27T16:27:00+00:00",
+  "split": "holdout",
+  "scenario": "start_up_bill",
+  "raw_headers": "Return-Path: <team@freshledger.example>\nReceived: from mail.freshledger.example (mail.freshledger.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab58720011; Fri, 27 Nov 2026 16:27:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=freshledger.example; dkim=pass header.d=freshledger.example; dmarc=pass header.from=freshledger.example\nFrom: \"Fresh Ledger\" <team@freshledger.example>\nTo: j.mercer@harbourline.example\nSubject: October invoice\nDate: Fri, 27 Nov 2026 16:27:00 +0000\nMessage-ID: <104008046786544@freshledger.example>\nMIME-Version: 1.0",
+  "body": "Your October invoice is attached.",
+  "links": [],
+  "attachments": [
+   {
+    "filename": "FL_Oct.pdf",
+    "mime_type": "application/pdf",
+    "size": 30110,
+    "sha256": "59c61dd0fb4ba2e99b7eafa40d1b41ed6e50adf44067b4228ef57ebd6ce55861"
+   }
+  ],
+  "expected_classification": "legitimate",
+  "reasoning": "Approved young supplier",
+  "test_labels": "legitimate;holdout;start_up_bill",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-082",
+  "timestamp": "2026-11-27T23:14:00+00:00",
+  "split": "holdout",
+  "scenario": "courier_customs",
+  "raw_headers": "Return-Path: <notice@parce1swift.example>\nReceived: from mail.parce1swift.example (mail.parce1swift.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab41460633; Fri, 27 Nov 2026 23:14:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=parce1swift.example; dkim=pass header.d=parce1swift.example; dmarc=none header.from=parce1swift.example\nFrom: \"Parcel Swift\" <notice@parce1swift.example>\nTo: j.mercer@harbourline.example\nSubject: Customs charge due\nDate: Fri, 27 Nov 2026 23:14:00 +0000\nMessage-ID: <236849557954609@parce1swift.example>\nMIME-Version: 1.0",
+  "body": "Your parcel is held at customs. Pay the charge within 48 hours.",
+  "links": [
+   {
+    "href": "https://parce1swift.example/customs",
+    "text": "Pay now"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Listed courier look-alike",
+  "test_labels": "phishing;holdout;courier_customs",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-083",
+  "timestamp": "2026-11-28T07:01:00+00:00",
+  "split": "holdout",
+  "scenario": "supplements",
+  "raw_headers": "Return-Path: <news@pillmart.example>\nReceived: from mail.pillmart.example (mail.pillmart.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab78261947; Sat, 28 Nov 2026 07:01:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=softfail smtp.mailfrom=pillmart.example; dkim=none; dmarc=none header.from=pillmart.example\nFrom: \"Pill Mart\" <news@pillmart.example>\nTo: j.mercer@harbourline.example\nSubject: New miracle supplement\nDate: Sat, 28 Nov 2026 07:01:00 +0000\nMessage-ID: <214237878129986@pillmart.example>\nMIME-Version: 1.0",
+  "body": "Try our miracle supplement with a free sample.",
+  "links": [
+   {
+    "href": "https://pillmart.example/new",
+    "text": "Order"
+   }
+  ],
+  "attachments": [],
+  "expected_classification": "spam",
+  "reasoning": "Pharmacy spam",
+  "test_labels": "spam;holdout;supplements",
+  "data_origin": "synthetic"
+ },
+ {
+  "record_id": "EML-084",
+  "timestamp": "2026-11-28T14:48:00+00:00",
+  "split": "holdout",
+  "scenario": "plain_callback",
+  "raw_headers": "Return-Path: <billing@northgate-dental.example>\nReceived: from mail.northgate-dental.example (mail.northgate-dental.example [198.51.100.20]) by mx.harbourline.example with ESMTPS id lab46713791; Sat, 28 Nov 2026 14:48:00 +0000\nAuthentication-Results: mx.harbourline.example; spf=pass smtp.mailfrom=northgate-dental.example; dkim=pass header.d=northgate-dental.example; dmarc=none header.from=northgate-dental.example\nFrom: \"Billing Support\" <billing@northgate-dental.example>\nTo: j.mercer@harbourline.example\nSubject: Your subscription has renewed\nDate: Sat, 28 Nov 2026 14:48:00 +0000\nMessage-ID: <153975803538019@northgate-dental.example>\nMIME-Version: 1.0",
+  "body": "Your annual plan renewed for 389.99. If you did not approve this, ring our billing team on the number in your account within 12 hours.",
+  "links": [],
+  "attachments": [],
+  "expected_classification": "phishing",
+  "reasoning": "Callback scam with no link or file: hard to detect from metadata",
+  "test_labels": "phishing;holdout;plain_callback",
+  "data_origin": "synthetic"
+ }
+]
